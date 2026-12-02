@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover" />
+  <title>A32NX</title>
+  <link rel="stylesheet" href="../../libs/css/uspi.css">
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector" onsubmit="return false">
+      <div class="uspi-item">
+        <div class="uspi-item-label">Control</div>
+        <select class="uspi-item-value select" id="control" name="control">
+          <option value="auto">Auto (follow page layout)</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label">Slot</div>
+        <div class="uspi-item-value" id="slot">-</div>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label">Bridge</div>
+        <div class="uspi-item-value" id="bridge">checking...</div>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-value no-label" style="opacity:.7;font-size:12px">
+          Auto: the key shows whatever the current page of your layout assigns to this position.
+          Pick a control to pin this key to it permanently. Manage layouts at http://localhost:7878.
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/timers.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanziApi.js"></script>
+  <script src="./inspector.js"></script>
+</body>
+</html>

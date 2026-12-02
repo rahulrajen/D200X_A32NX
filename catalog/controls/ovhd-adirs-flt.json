@@ -1,0 +1,782 @@
+[
+  {
+    "id": "ovhd.adirs.knob1",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 1 MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "IR",
+        "1"
+      ],
+      "positions": [
+        "OFF",
+        "NAV",
+        "ATT"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_1_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.ir1",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 1",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_IR_1_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_IR_1_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IR",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_1_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Docs list the ADIRS PB vars only partly; names confirmed in FBW_Airbus_ADIRS_IR_Button.",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.adr1",
+    "panel": "Overhead / ADIRS",
+    "label": "ADR 1",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_ADR_1_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_ADR_1_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ADR",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_ADR_1_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.knob2",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 2 MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_OVHD_ADIRS_IR_2_MODE_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "IR",
+        "2"
+      ],
+      "positions": [
+        "OFF",
+        "NAV",
+        "ATT"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_2_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_2_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_2_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.ir2",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 2",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_IR_2_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_IR_2_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IR",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_2_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Docs list the ADIRS PB vars only partly; names confirmed in FBW_Airbus_ADIRS_IR_Button.",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.adr2",
+    "panel": "Overhead / ADIRS",
+    "label": "ADR 2",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_ADR_2_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_ADR_2_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ADR",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_ADR_2_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.knob3",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 3 MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_OVHD_ADIRS_IR_3_MODE_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "IR",
+        "3"
+      ],
+      "positions": [
+        "OFF",
+        "NAV",
+        "ATT"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_3_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_3_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_3_MODE_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.ir3",
+    "panel": "Overhead / ADIRS",
+    "label": "IR 3",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_IR_3_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_IR_3_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IR",
+        "3"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_IR_3_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Docs list the ADIRS PB vars only partly; names confirmed in FBW_Airbus_ADIRS_IR_Button.",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.adr3",
+    "panel": "Overhead / ADIRS",
+    "label": "ADR 3",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ADIRS_ADR_3_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_ADIRS_ADR_3_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ADR",
+        "3"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ADIRS_ADR_3_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.adirs.onbat",
+    "panel": "Overhead / ADIRS",
+    "label": "ADIRS ON BAT",
+    "input": "key",
+    "vars": {
+      "ill": "L:A32NX_OVHD_ADIRS_ON_BAT_IS_ILLUMINATED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ON BAT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON BAT",
+          "color": "amber",
+          "on": "ill"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Annunciator only.",
+    "tags": [
+      "adirs"
+    ]
+  },
+  {
+    "id": "ovhd.flt.elac1",
+    "panel": "Overhead / FLT CTL",
+    "label": "ELAC 1",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_ELAC_1_PUSHBUTTON_PRESSED",
+      "ok": "L:A32NX_ELAC_1_DIGITAL_OP_VALIDATED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ELAC",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "!ok && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ELAC_1_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_ELAC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.elac2",
+    "panel": "Overhead / FLT CTL",
+    "label": "ELAC 2",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_ELAC_2_PUSHBUTTON_PRESSED",
+      "ok": "L:A32NX_ELAC_2_DIGITAL_OP_VALIDATED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ELAC",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "!ok && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ELAC_2_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_ELAC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.sec1",
+    "panel": "Overhead / FLT CTL",
+    "label": "SEC 1",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_SEC_1_PUSHBUTTON_PRESSED",
+      "flt": "L:A32NX_SEC_1_FAULT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "SEC",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "flt && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SEC_1_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_SEC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.sec2",
+    "panel": "Overhead / FLT CTL",
+    "label": "SEC 2",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_SEC_2_PUSHBUTTON_PRESSED",
+      "flt": "L:A32NX_SEC_2_FAULT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "SEC",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "flt && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SEC_2_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_SEC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.sec3",
+    "panel": "Overhead / FLT CTL",
+    "label": "SEC 3",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_SEC_3_PUSHBUTTON_PRESSED",
+      "flt": "L:A32NX_SEC_3_FAULT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "SEC",
+        "3"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "flt && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SEC_3_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_SEC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.fac1",
+    "panel": "Overhead / FLT CTL",
+    "label": "FAC 1",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_FAC_1_PUSHBUTTON_PRESSED",
+      "ok": "L:A32NX_FAC_1_HEALTHY"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "FAC",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "!ok && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FAC_1_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_FAC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  },
+  {
+    "id": "ovhd.flt.fac2",
+    "panel": "Overhead / FLT CTL",
+    "label": "FAC 2",
+    "input": "key",
+    "vars": {
+      "pressed": "L:A32NX_FAC_2_PUSHBUTTON_PRESSED",
+      "ok": "L:A32NX_FAC_2_HEALTHY"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "FAC",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "!ok && pressed"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!pressed"
+        }
+      ],
+      "latched": "pressed"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FAC_2_PUSHBUTTON_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_AIRBUS_Push_FAC_Template (A32NX_Interior_EFCS.xml). PUSHBUTTON_PRESSED=1 means button in (normal operation); OFF light lit when released.",
+    "tags": [
+      "flt-ctl"
+    ]
+  }
+]

@@ -1,0 +1,768 @@
+[
+  {
+    "id": "ovhd.air.pack1",
+    "panel": "Overhead / AIR COND",
+    "label": "PACK 1",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_COND_PACK_1_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_COND_PACK_1_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PACK",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_PACK_1_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "air"
+    ]
+  },
+  {
+    "id": "ovhd.air.pack2",
+    "panel": "Overhead / AIR COND",
+    "label": "PACK 2",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_COND_PACK_2_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_COND_PACK_2_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PACK",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_PACK_2_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "air"
+    ]
+  },
+  {
+    "id": "ovhd.air.hotair",
+    "panel": "Overhead / AIR COND",
+    "label": "HOT AIR",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_COND_HOT_AIR_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_COND_HOT_AIR_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "HOT",
+        "AIR"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_HOT_AIR_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "air"
+    ]
+  },
+  {
+    "id": "ovhd.air.ramair",
+    "panel": "Overhead / AIR COND",
+    "label": "RAM AIR",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_AIRCOND_RAMAIR_TOGGLE",
+      "fault": "L:A32NX_AIRCOND_RAMAIR_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAM",
+        "AIR"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_AIRCOND_RAMAIR_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Guarded; cover not modelled.",
+    "tags": [
+      "air",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.pneu.eng1bleed",
+    "panel": "Overhead / PNEU",
+    "label": "ENG 1 BLEED",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 1",
+        "BLEED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PNEU_ENG_1_BLEED_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Names confirmed in FBW_Airbus_Engine_Bleed_Switch.",
+    "tags": [
+      "pneu"
+    ]
+  },
+  {
+    "id": "ovhd.pneu.eng2bleed",
+    "panel": "Overhead / PNEU",
+    "label": "ENG 2 BLEED",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 2",
+        "BLEED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PNEU_ENG_2_BLEED_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Names confirmed in FBW_Airbus_Engine_Bleed_Switch.",
+    "tags": [
+      "pneu"
+    ]
+  },
+  {
+    "id": "ovhd.pneu.apubleed",
+    "panel": "Overhead / PNEU",
+    "label": "APU BLEED",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_PNEU_APU_BLEED_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_PNEU_APU_BLEED_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "BLEED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PNEU_APU_BLEED_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "pneu"
+    ]
+  },
+  {
+    "id": "ovhd.pneu.xbleed",
+    "panel": "Overhead / PNEU",
+    "label": "X BLEED",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_KNOB_OVHD_AIRCOND_XBLEED_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "X BLEED"
+      ],
+      "positions": [
+        "SHUT",
+        "AUTO",
+        "OPEN"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_XBLEED_Position",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_XBLEED_Position",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_XBLEED_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "pneu"
+    ]
+  },
+  {
+    "id": "ovhd.air.packflow",
+    "panel": "Overhead / AIR COND",
+    "label": "PACK FLOW",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_KNOB_OVHD_AIRCOND_PACKFLOW_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "PACK",
+        "FLOW"
+      ],
+      "positions": [
+        "LO",
+        "NORM",
+        "HI"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_PACKFLOW_Position",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_PACKFLOW_Position",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_KNOB_OVHD_AIRCOND_PACKFLOW_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "air"
+    ]
+  },
+  {
+    "id": "ovhd.press.modesel",
+    "panel": "Overhead / PRESS",
+    "label": "CAB PRESS MODE SEL",
+    "input": "key",
+    "vars": {
+      "auto": "L:A32NX_OVHD_PRESS_MODE_SEL_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_PRESS_MODE_SEL_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "MODE",
+        "SEL"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "MAN",
+          "color": "white",
+          "on": "!auto"
+        }
+      ],
+      "latched": "auto"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_MODE_SEL_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "press"
+    ]
+  },
+  {
+    "id": "ovhd.press.ditching",
+    "panel": "Overhead / PRESS",
+    "label": "DITCHING",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OVHD_PRESS_DITCHING_PB_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "DITCHING"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_DITCHING_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded; cover not modelled.",
+    "tags": [
+      "press",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.press.vs_up",
+    "panel": "Overhead / PRESS",
+    "label": "MAN V/S UP",
+    "input": "key",
+    "vars": {
+      "sw": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "MAN V/S",
+        "UP"
+      ],
+      "positions": [
+        "UP",
+        "NEUTRAL",
+        "DN"
+      ],
+      "position": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH",
+          "op": "set",
+          "value": 0
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Spring-loaded 3-position switch: hold = UP/DN, release returns to neutral (1). 0 = up, 1 = neutral, 2 = down (docs).",
+    "tags": [
+      "press"
+    ]
+  },
+  {
+    "id": "ovhd.press.vs_dn",
+    "panel": "Overhead / PRESS",
+    "label": "MAN V/S DN",
+    "input": "key",
+    "vars": {
+      "sw": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "MAN V/S",
+        "DN"
+      ],
+      "positions": [
+        "UP",
+        "NEUTRAL",
+        "DN"
+      ],
+      "position": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH",
+          "op": "set",
+          "value": 2
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_MAN_VS_CTL_SWITCH",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Spring-loaded 3-position switch: hold = UP/DN, release returns to neutral (1). 0 = up, 1 = neutral, 2 = down (docs).",
+    "tags": [
+      "press"
+    ]
+  },
+  {
+    "id": "ovhd.press.ldgelev",
+    "panel": "Overhead / PRESS",
+    "label": "LDG ELEV",
+    "input": "dial",
+    "vars": {
+      "elev": "L:A32NX_OVHD_PRESS_LDG_ELEV_KNOB"
+    },
+    "icon": {
+      "kind": "readout",
+      "legend": [
+        "LDG ELEV"
+      ],
+      "value": {
+        "expr": "elev",
+        "format": "%d",
+        "unit": "ft",
+        "color": "green"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_LDG_ELEV_KNOB",
+          "op": "set",
+          "value": "min(14000, elev + 100)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_PRESS_LDG_ELEV_KNOB",
+          "op": "set",
+          "value": "max(-2000, elev - 100)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Docs: manual landing elevation in feet. The real knob is a rotary (AUTO position and mapping to -2000..14000 ft) - written directly here; the AUTO position (value representing auto) is unverified.",
+    "tags": [
+      "press"
+    ]
+  },
+  {
+    "id": "ovhd.vent.blower",
+    "panel": "Overhead / VENT",
+    "label": "BLOWER",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_VENTILATION_BLOWER_TOGGLE",
+      "fault": "L:A32NX_VENTILATION_BLOWER_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BLOWER"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OVRD",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_VENTILATION_BLOWER_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "vent"
+    ]
+  },
+  {
+    "id": "ovhd.vent.extract",
+    "panel": "Overhead / VENT",
+    "label": "EXTRACT",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_VENTILATION_EXTRACT_TOGGLE",
+      "fault": "L:A32NX_VENTILATION_EXTRACT_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "EXTRACT"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OVRD",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_VENTILATION_EXTRACT_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "vent"
+    ]
+  },
+  {
+    "id": "ovhd.vent.cabfans",
+    "panel": "Overhead / VENT",
+    "label": "CAB FANS",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_VENT_CAB_FANS_PB_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CAB",
+        "FANS"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_VENT_CAB_FANS_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "vent"
+    ]
+  }
+]

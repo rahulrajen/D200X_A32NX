@@ -1,0 +1,25 @@
+{
+  "name": "@a32nx-d200x/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "a32nx-d200x-bridge": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@a32nx-d200x/shared": "0.1.0",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "node-simconnect": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.13"
+  }
+}

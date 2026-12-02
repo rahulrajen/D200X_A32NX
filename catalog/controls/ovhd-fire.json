@@ -1,0 +1,552 @@
+[
+  {
+    "id": "ovhd.fire.eng1",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 1 FIRE",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG1",
+      "guard": "L:A32NX_FIRE_GUARD_ENG1",
+      "test": "L:A32NX_FIRE_TEST_ENG1",
+      "fire": {
+        "name": "A:ENG ON FIRE:1",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 1",
+        "FIRE"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FIRE",
+          "color": "red",
+          "on": "fire || test",
+          "flash": "test"
+        }
+      ],
+      "latched": "btn && guard"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "guard == 0",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_GUARD_ENG1",
+              "op": "set",
+              "value": 1
+            }
+          ],
+          "else": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_BUTTON_ENG1",
+              "op": "toggle"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Combines FBW_Airbus_FIRE_GUARD and FBW_Airbus_FIRE_BUTTON: first press lifts the guard, next press pushes the fire button (the model only allows the button while the guard is open). ",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng2",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 2 FIRE",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG2",
+      "guard": "L:A32NX_FIRE_GUARD_ENG2",
+      "test": "L:A32NX_FIRE_TEST_ENG2",
+      "fire": {
+        "name": "A:ENG ON FIRE:2",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 2",
+        "FIRE"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FIRE",
+          "color": "red",
+          "on": "fire || test",
+          "flash": "test"
+        }
+      ],
+      "latched": "btn && guard"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "guard == 0",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_GUARD_ENG2",
+              "op": "set",
+              "value": 1
+            }
+          ],
+          "else": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_BUTTON_ENG2",
+              "op": "toggle"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Combines FBW_Airbus_FIRE_GUARD and FBW_Airbus_FIRE_BUTTON: first press lifts the guard, next press pushes the fire button (the model only allows the button while the guard is open). ",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.apu",
+    "panel": "Overhead / FIRE",
+    "label": "APU FIRE",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_APU",
+      "guard": "L:A32NX_FIRE_GUARD_APU",
+      "test": "L:A32NX_FIRE_TEST_APU"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "FIRE"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FIRE",
+          "color": "red",
+          "on": "test",
+          "flash": "test"
+        }
+      ],
+      "latched": "btn && guard"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "guard == 0",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_GUARD_APU",
+              "op": "set",
+              "value": 1
+            }
+          ],
+          "else": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_BUTTON_APU",
+              "op": "toggle"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Combines FBW_Airbus_FIRE_GUARD and FBW_Airbus_FIRE_BUTTON: first press lifts the guard, next press pushes the fire button (the model only allows the button while the guard is open). APU variable names derived from template (TYPE=APU, empty ID); L:A32NX_FIRE_BUTTON_APU is in the docs.",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng1_agent1",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 1 AGENT 1",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG1",
+      "test": "L:A32NX_FIRE_TEST_ENG1",
+      "disch": "L:A32NX_FIRE_ENG1_AGENT1_Discharge"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AGENT 1",
+        "ENG 1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "SQUIB",
+          "color": "white",
+          "on": "test || btn"
+        },
+        {
+          "pos": "bottom",
+          "label": "DISCH",
+          "color": "amber",
+          "on": "test || disch"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "btn",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_ENG1_AGENT1_Discharge",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_FIRE_AGENT. Only discharges while the fire button is pushed (as in the model).",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng1_agent2",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 1 AGENT 2",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG1",
+      "test": "L:A32NX_FIRE_TEST_ENG1",
+      "disch": "L:A32NX_FIRE_ENG1_AGENT2_Discharge"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AGENT 2",
+        "ENG 1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "SQUIB",
+          "color": "white",
+          "on": "test || btn"
+        },
+        {
+          "pos": "bottom",
+          "label": "DISCH",
+          "color": "amber",
+          "on": "test || disch"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "btn",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_ENG1_AGENT2_Discharge",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_FIRE_AGENT. Only discharges while the fire button is pushed (as in the model).",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng2_agent1",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 2 AGENT 1",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG2",
+      "test": "L:A32NX_FIRE_TEST_ENG2",
+      "disch": "L:A32NX_FIRE_ENG2_AGENT1_Discharge"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AGENT 1",
+        "ENG 2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "SQUIB",
+          "color": "white",
+          "on": "test || btn"
+        },
+        {
+          "pos": "bottom",
+          "label": "DISCH",
+          "color": "amber",
+          "on": "test || disch"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "btn",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_ENG2_AGENT1_Discharge",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_FIRE_AGENT. Only discharges while the fire button is pushed (as in the model).",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng2_agent2",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 2 AGENT 2",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_ENG2",
+      "test": "L:A32NX_FIRE_TEST_ENG2",
+      "disch": "L:A32NX_FIRE_ENG2_AGENT2_Discharge"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AGENT 2",
+        "ENG 2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "SQUIB",
+          "color": "white",
+          "on": "test || btn"
+        },
+        {
+          "pos": "bottom",
+          "label": "DISCH",
+          "color": "amber",
+          "on": "test || disch"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "btn",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_ENG2_AGENT2_Discharge",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_FIRE_AGENT. Only discharges while the fire button is pushed (as in the model).",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.apu_agent1",
+    "panel": "Overhead / FIRE",
+    "label": "APU AGENT 1",
+    "input": "key",
+    "vars": {
+      "btn": "L:A32NX_FIRE_BUTTON_APU",
+      "test": "L:A32NX_FIRE_TEST_APU",
+      "disch": "L:A32NX_FIRE_APU_AGENT1_Discharge"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AGENT 1",
+        "APU "
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "SQUIB",
+          "color": "white",
+          "on": "test || btn"
+        },
+        {
+          "pos": "bottom",
+          "label": "DISCH",
+          "color": "amber",
+          "on": "test || disch"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "btn",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_FIRE_APU_AGENT1_Discharge",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_FIRE_AGENT. Only discharges while the fire button is pushed (as in the model).",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng1_test",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 1 FIRE TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "TEST",
+        "ENG 1"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FIRE_TEST_ENG1",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FIRE_TEST_ENG1",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.eng2_test",
+    "panel": "Overhead / FIRE",
+    "label": "ENG 2 FIRE TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "TEST",
+        "ENG 2"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FIRE_TEST_ENG2",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FIRE_TEST_ENG2",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "fire"
+    ]
+  },
+  {
+    "id": "ovhd.fire.apu_test",
+    "panel": "Overhead / FIRE",
+    "label": "APU FIRE TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "TEST",
+        "APU FIRE"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:FIRE_TEST_APU",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:FIRE_TEST_APU",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Template explicitly uses HOLD_SIMVAR=L:FIRE_TEST_APU (no A32NX_ prefix) while the lights read L:A32NX_FIRE_TEST_APU. Verify which one the model honours.",
+    "tags": [
+      "fire"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+The files in libs/ (js, css, assets) are copied unmodified from the official UlanziDeckPlugin SDK
+(https://github.com/UlanziTechnology/UlanziDeckPlugin-SDK), licensed under the Apache License 2.0
+(see LICENSE-UlanziDeckPlugin-SDK.txt).

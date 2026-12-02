@@ -1,0 +1,605 @@
+[
+  {
+    "id": "glare.ap1",
+    "panel": "Glareshield / FCU",
+    "label": "AP1",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_AP_1_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "AP1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_AP_1_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_AP_1_PUSH, light A32NX_FCU_AP_1_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.ap2",
+    "panel": "Glareshield / FCU",
+    "label": "AP2",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_AP_2_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "AP2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_AP_2_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_AP_2_PUSH, light A32NX_FCU_AP_2_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.athr",
+    "panel": "Glareshield / FCU",
+    "label": "A/THR",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_ATHR_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "A/THR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ATHR_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_ATHR_PUSH, light A32NX_FCU_ATHR_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.loc",
+    "panel": "Glareshield / FCU",
+    "label": "LOC",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_LOC_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "LOC"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_LOC_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_LOC_PUSH, light A32NX_FCU_LOC_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.appr",
+    "panel": "Glareshield / FCU",
+    "label": "APPR",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_APPR_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "APPR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_APPR_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_APPR_PUSH, light A32NX_FCU_APPR_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.exped",
+    "panel": "Glareshield / FCU",
+    "label": "EXPED",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EXPED_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "EXPED"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EXPED_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EXPED_PUSH, light A32NX_FCU_EXPED_LIGHT_ON (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.spd_mach",
+    "panel": "Glareshield / FCU",
+    "label": "SPD/MACH",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_AFS_DISPLAY_MACH_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "SPD",
+        "MACH"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_SPD_MACH_TOGGLE_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_SPD_MACH_TOGGLE_PUSH, light A32NX_FCU_AFS_DISPLAY_MACH_MODE (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.trk_fpa",
+    "panel": "Glareshield / FCU",
+    "label": "TRK/FPA",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_AFS_DISPLAY_TRK_FPA_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "TRK",
+        "FPA"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_TRK_FPA_TOGGLE_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_TRK_FPA_TOGGLE_PUSH, light A32NX_FCU_AFS_DISPLAY_TRK_FPA_MODE (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.metric_alt",
+    "panel": "Glareshield / FCU",
+    "label": "METRIC ALT",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "METRIC",
+        "ALT"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_METRIC_ALT_TOGGLE_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_METRIC_ALT_TOGGLE_PUSH (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.dir_to",
+    "panel": "Glareshield / FCU",
+    "label": "DIR TO",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "DIR",
+        "TO"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FMGC_DIR_TO_TRIGGER"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FMGC_DIR_TO_TRIGGER (docs: a320-events.md / a320-simvars.md)."
+  },
+  {
+    "id": "glare.alt_incr",
+    "panel": "Glareshield / FCU",
+    "label": "ALT increment 100/1000",
+    "input": "key",
+    "vars": {
+      "k": "L:A32NX_FCU_ALT_INCREMENT_1000"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "ALT",
+        "INCR"
+      ],
+      "positions": [
+        "100",
+        "1000"
+      ],
+      "position": "k"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ALT_INCREMENT_TOGGLE"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_ALT_INCREMENT_TOGGLE, state A32NX_FCU_ALT_INCREMENT_1000."
+  },
+  {
+    "id": "glare.ap_disc",
+    "panel": "Glareshield / FCU",
+    "label": "AP disconnect",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "AP",
+        "DISC"
+      ],
+      "legendColor": "#ff5a5a"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_AP_DISCONNECT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Red sidestick AP disconnect (event A32NX.FCU_AP_DISCONNECT_PUSH)."
+  },
+  {
+    "id": "glare.athr_disc",
+    "panel": "Glareshield / FCU",
+    "label": "A/THR disconnect",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "A/THR",
+        "DISC"
+      ],
+      "legendColor": "#ff5a5a"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ATHR_DISCONNECT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Red throttle A/THR disconnect (event A32NX.FCU_ATHR_DISCONNECT_PUSH)."
+  },
+  {
+    "id": "fcu.spd",
+    "panel": "Glareshield / FCU",
+    "label": "FCU SPD/MACH knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_VALUE",
+      "m": "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_MANAGED",
+      "d": "L:A32NX_FCU_AFS_DISPLAY_SPD_MACH_DASHES",
+      "mach": "L:A32NX_FCU_AFS_DISPLAY_MACH_MODE"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "SPD",
+        "MACH"
+      ],
+      "value": {
+        "expr": "mach ? v * 100 : v",
+        "format": "%03d",
+        "unit": "",
+        "managed": "m",
+        "dashes": "d"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_SPD_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_SPD_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_SPD_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_SPD_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Rotate: A32NX.FCU_SPD_INC/DEC. Single press = PUSH (managed), double press = PULL (selected). Display vars A32NX_FCU_AFS_DISPLAY_SPD_MACH_*."
+  },
+  {
+    "id": "fcu.hdg",
+    "panel": "Glareshield / FCU",
+    "label": "FCU HDG/TRK knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_VALUE",
+      "m": "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_MANAGED",
+      "d": "L:A32NX_FCU_AFS_DISPLAY_HDG_TRK_DASHES"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "HDG",
+        "TRK"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%03d",
+        "unit": "",
+        "managed": "m",
+        "dashes": "d"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_HDG_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_HDG_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_HDG_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_HDG_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Rotate: A32NX.FCU_HDG_INC/DEC. Single press = PUSH (managed), double press = PULL (selected). Display vars A32NX_FCU_AFS_DISPLAY_HDG_TRK_*."
+  },
+  {
+    "id": "fcu.alt",
+    "panel": "Glareshield / FCU",
+    "label": "FCU ALT knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_AFS_DISPLAY_ALT_VALUE",
+      "m": "L:A32NX_FCU_AFS_DISPLAY_LVL_CH_MANAGED"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ALT"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%05d",
+        "unit": "ft",
+        "managed": "m"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ALT_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ALT_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ALT_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_ALT_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Rotate: A32NX.FCU_ALT_INC/DEC. Single press = PUSH (managed), double press = PULL (selected). Display vars A32NX_FCU_AFS_DISPLAY_ALT_*. Managed dot = LVL/CH managed. Increment (100/1000) via the ALT INCR button."
+  },
+  {
+    "id": "fcu.vs",
+    "panel": "Glareshield / FCU",
+    "label": "FCU V/S-FPA knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_VALUE",
+      "d": "L:A32NX_FCU_AFS_DISPLAY_VS_FPA_DASHES"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "V/S",
+        "FPA"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%04d",
+        "unit": "",
+        "dashes": "d"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_VS_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_VS_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_VS_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_VS_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Rotate: A32NX.FCU_VS_INC/DEC. Single press = PUSH (managed), double press = PULL (selected). Display vars A32NX_FCU_AFS_DISPLAY_VS_FPA_*."
+  }
+]

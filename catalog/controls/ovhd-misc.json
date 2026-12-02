@@ -1,0 +1,822 @@
+[
+  {
+    "id": "ovhd.gpws.terr",
+    "panel": "Overhead / GPWS",
+    "label": "GPWS TERR",
+    "input": "key",
+    "vars": {
+      "off": "L:A32NX_GPWS_TERR_OFF",
+      "fault": "L:A32NX_GPWS_TERR_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GPWS",
+        "TERR"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault && !off"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "off"
+        }
+      ],
+      "latched": "!off"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_GPWS_TERR_OFF",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Push_Toggle TOGGLE_SIMVAR=L:A32NX_GPWS_TERR_OFF. Pressed-in is the NORMAL state (DOWN_CODE = !var).",
+    "tags": [
+      "gpws"
+    ]
+  },
+  {
+    "id": "ovhd.gpws.sys",
+    "panel": "Overhead / GPWS",
+    "label": "GPWS SYS",
+    "input": "key",
+    "vars": {
+      "off": "L:A32NX_GPWS_SYS_OFF",
+      "fault": "L:A32NX_GPWS_SYS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GPWS",
+        "SYS"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault && !off"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "off"
+        }
+      ],
+      "latched": "!off"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_GPWS_SYS_OFF",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Push_Toggle TOGGLE_SIMVAR=L:A32NX_GPWS_SYS_OFF. Pressed-in is the NORMAL state (DOWN_CODE = !var).",
+    "tags": [
+      "gpws"
+    ]
+  },
+  {
+    "id": "ovhd.gpws.gsmode",
+    "panel": "Overhead / GPWS",
+    "label": "GPWS G/S MODE",
+    "input": "key",
+    "vars": {
+      "off": "L:A32NX_GPWS_GS_OFF"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GPWS",
+        "G/S",
+        "MODE"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "off"
+        }
+      ],
+      "latched": "!off"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_GPWS_GS_OFF",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Push_Toggle TOGGLE_SIMVAR=L:A32NX_GPWS_GS_OFF. Pressed-in is the NORMAL state (DOWN_CODE = !var).",
+    "tags": [
+      "gpws"
+    ]
+  },
+  {
+    "id": "ovhd.gpws.flap",
+    "panel": "Overhead / GPWS",
+    "label": "GPWS FLAP MODE",
+    "input": "key",
+    "vars": {
+      "off": "L:A32NX_GPWS_FLAP_OFF"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GPWS",
+        "FLAP",
+        "MODE"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "off"
+        }
+      ],
+      "latched": "!off"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_GPWS_FLAP_OFF",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Push_Toggle TOGGLE_SIMVAR=L:A32NX_GPWS_FLAP_OFF. Pressed-in is the NORMAL state (DOWN_CODE = !var).",
+    "tags": [
+      "gpws"
+    ]
+  },
+  {
+    "id": "ovhd.gpws.ldgflap3",
+    "panel": "Overhead / GPWS",
+    "label": "GPWS LDG FLAP 3",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_GPWS_FLAPS3"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "LDG",
+        "FLAP 3"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_GPWS_FLAPS3",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "gpws"
+    ]
+  },
+  {
+    "id": "ovhd.rcdr.gndctl",
+    "panel": "Overhead / CVR",
+    "label": "RCDR GND CTL",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_RCDR_GROUND_CONTROL_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GND",
+        "CTL"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RCDR_GROUND_CONTROL_ON",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RCDR_GROUND_CONTROL_ON",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Model only latches it when both engines are off (oil pressure < 18 psi) and DC ESS SHED powered, and clears it otherwise; writing the var directly bypasses the permissive but the model's 2 Hz updater will reset it if the permissive is false.",
+    "tags": [
+      "cvr"
+    ]
+  },
+  {
+    "id": "ovhd.rcdr.test",
+    "panel": "Overhead / CVR",
+    "label": "RCDR TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RCDR",
+        "TEST"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RCDR_TEST",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RCDR_TEST",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "cvr"
+    ]
+  },
+  {
+    "id": "ovhd.misc.svgeint",
+    "panel": "Overhead / MISC",
+    "label": "SVGE INT OVRD",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_SVGEINT_OVRD_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "SVGE INT",
+        "OVRD"
+      ],
+      "lights": [],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SVGEINT_OVRD_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Toggle var from template; ON light not modelled.",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.misc.avionics_complt",
+    "panel": "Overhead / MISC",
+    "label": "AVIONICS COMPT",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_AVIONICS_COMPLT_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AVNCS",
+        "COMPT"
+      ],
+      "lights": [],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_AVIONICS_COMPLT_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.misc.cockpitdoorvideo",
+    "panel": "Overhead / MISC",
+    "label": "COCKPIT DOOR VIDEO",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_COCKPITDOORVIDEO_TOGGLE"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "DOOR",
+        "VIDEO"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COCKPITDOORVIDEO_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.misc.elt_on",
+    "panel": "Overhead / MISC",
+    "label": "ELT ON",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ELT",
+        "ON"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ELT_ON",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Push_Held; template sets L:A32NX_ELT_ON=1 on press only.",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.misc.elt_test",
+    "panel": "Overhead / MISC",
+    "label": "ELT TEST/RESET",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ELT",
+        "TEST"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ELT_TEST_RESET",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ELT_TEST_RESET",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.misc.headset",
+    "panel": "Overhead / MISC",
+    "label": "CREW HEADSET",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "HEADSET"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_CREW_HEAD_SET",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_CREW_HEAD_SET",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "misc"
+    ]
+  },
+  {
+    "id": "ovhd.calls.mech",
+    "panel": "Overhead / CALLS",
+    "label": "CALLS MECH",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CALLS",
+        "MECH"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_MECH",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_MECH",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "calls"
+    ]
+  },
+  {
+    "id": "ovhd.calls.all",
+    "panel": "Overhead / CALLS",
+    "label": "CALLS ALL",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CALLS",
+        "ALL"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_ALL",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_ALL",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "calls"
+    ]
+  },
+  {
+    "id": "ovhd.calls.fwd",
+    "panel": "Overhead / CALLS",
+    "label": "CALLS FWD",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CALLS",
+        "FWD"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_FWD",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_FWD",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "calls"
+    ]
+  },
+  {
+    "id": "ovhd.calls.aft",
+    "panel": "Overhead / CALLS",
+    "label": "CALLS AFT",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CALLS",
+        "AFT"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_AFT",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_CALLS_AFT",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "calls"
+    ]
+  },
+  {
+    "id": "ovhd.calls.emer",
+    "panel": "Overhead / CALLS",
+    "label": "CALLS EMER",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_CALLS_EMER_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "EMER"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "white",
+          "on": "on",
+          "flash": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_CALLS_EMER_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded.",
+    "tags": [
+      "calls",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.oxy.crew",
+    "panel": "Overhead / OXYGEN",
+    "label": "CREW SUPPLY",
+    "input": "key",
+    "vars": {
+      "on": "L:PUSH_OVHD_OXYGEN_CREW"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CREW",
+        "SUPPLY"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!on"
+        }
+      ],
+      "latched": "!on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_OXYGEN_CREW",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "DOWN_CODE = !var (pressed-in = ON, the normal state).",
+    "tags": [
+      "oxy"
+    ]
+  },
+  {
+    "id": "ovhd.oxy.pax",
+    "panel": "Overhead / OXYGEN",
+    "label": "PASSENGER SYS ON",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OXYGEN_PASSENGER_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PASS",
+        "SYS ON"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "white",
+          "on": "on"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OXYGEN_MASKS_DEPLOYED",
+          "op": "set",
+          "value": 1
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OXYGEN_PASSENGER_LIGHT_ON",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded (PUSH_OVHD_OXYGEN_RATMANON); deploys passenger masks.",
+    "tags": [
+      "oxy",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.oxy.tmrreset",
+    "panel": "Overhead / OXYGEN",
+    "label": "TMR RESET",
+    "input": "key",
+    "vars": {
+      "rst": "L:A32NX_OXYGEN_TMR_RESET",
+      "flt": "L:A32NX_OXYGEN_TMR_RESET_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "TMR",
+        "RESET"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "flt"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "white",
+          "on": "rst"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OXYGEN_TMR_RESET",
+          "op": "toggle"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OXYGEN_MASKS_DEPLOYED",
+          "op": "toggle"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OXYGEN_PASSENGER_LIGHT_ON",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Mirrors the model's LEFT_SINGLE_CODE (toggle TMR_RESET, toggle MASKS_DEPLOYED, passenger light off). Light assignment is an approximation.",
+    "tags": [
+      "oxy"
+    ]
+  }
+]

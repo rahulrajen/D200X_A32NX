@@ -1,0 +1,32 @@
+{
+  "name": "a32nx-d200x",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlyByWire A32NX (MSFS 2020) control plugin for the Ulanzi D200X",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @a32nx-d200x/shared && npm run build -w @a32nx-d200x/gui && npm run build -w @a32nx-d200x/bridge",
+    "dev:mock": "npm run dev -w @a32nx-d200x/bridge -- --mock",
+    "start": "npm run start -w @a32nx-d200x/bridge",
+    "start:mock": "npm run start -w @a32nx-d200x/bridge -- --mock",
+    "test": "npm run test -w @a32nx-d200x/shared && npm run test -w @a32nx-d200x/bridge",
+    "typecheck": "tsc -b packages/shared packages/bridge packages/gui",
+    "validate:catalog": "node scripts/validate-catalog.mjs",
+    "install:plugin": "node scripts/install-plugin.mjs",
+    "fake-studio": "node scripts/fake-studio.mjs",
+    "icon-sheet": "npm run build -w @a32nx-d200x/shared && node scripts/render-sheet.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

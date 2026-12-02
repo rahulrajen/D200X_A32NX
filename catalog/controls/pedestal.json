@@ -1,0 +1,2575 @@
+[
+  {
+    "id": "ped.ecp.eng",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP ENG",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_ENG"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ENG",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ENG_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ENG_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_ENG_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_ENG is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.bleed",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP BLEED",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_BLEED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BLEED"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "BLEED",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_BLEED_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_BLEED_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_BLEED_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_BLEED is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.apu",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP APU",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_APU"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "APU",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_APU_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_APU_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_APU_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_APU is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.hyd",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP HYD",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_HYD"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "HYD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "HYD",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_HYD_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_HYD_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_HYD_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_HYD is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.elec",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP ELEC",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_ELEC"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ELEC"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ELEC",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ELEC_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ELEC_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_ELEC_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_ELEC is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.cond",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP COND",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_COND"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "COND"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "COND",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_COND_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_COND_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_COND_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_COND is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.press",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP PRESS",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_PRESS"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PRESS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "PRESS",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_PRESS_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_PRESS_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_PRESS_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_PRESS is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.fuel",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP FUEL",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_FUEL"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "FUEL"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FUEL",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_FUEL_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_FUEL_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_FUEL_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_FUEL is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.flt_ctl",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP FLT CTL",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_FLT_CTL"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "F/CTL"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "F/CTL",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_FLT_CTL_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_FLT_CTL_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_FLT_CTL_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_FLT_CTL is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.door",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP DOOR",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_DOOR"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "DOOR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "DOOR",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_DOOR_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_DOOR_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_DOOR_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_DOOR is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.brakes",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP BRAKES",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_BRAKES"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "WHEEL"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "WHEEL",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_BRAKES_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_BRAKES_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_BRAKES_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_BRAKES is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.all",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP ALL",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ALL"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ALL_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_ALL_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_ALL_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_ALL is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.clr_1",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP CLR 1",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_CLR_1"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CLR",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "CLR",
+          "color": "amber",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_CLR_1_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_CLR_1_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_CLR_1_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_CLR_1 is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.clr_2",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP CLR 2",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_CLR_2"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CLR",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "CLR",
+          "color": "amber",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_CLR_2_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_CLR_2_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_CLR_2_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_CLR_2 is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.sts",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP STS",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_ECP_LIGHT_STS"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "STS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "STS",
+          "color": "white",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_STS_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_STS_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_STS_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_STS is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.rcl",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP RCL",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RCL"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_RCL_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_RCL_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_RCL_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_RCL is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.to_conf_test",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP TO CONF_TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "T.O",
+        "CONFIG"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_TO_CONF_TEST_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_TO_CONF_TEST_PB_Release"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Input: documented B: input events B:A32NX_PED_ECP_TO_CONF_TEST_PB_{Push,Release} (a32nx-input-events.md); the SimConnect adapter must run B: events. Light var L:A32NX_ECP_LIGHT_TO_CONF_TEST is taken from the ECP model template (FBW_A32NX_ECP_Button SEQ2_EMISSIVE_CODE) and is not in the public docs - the docs only expose L:A32NX_ECP_LIGHT_STATUS_WORD (ARINC bits). If the per-button var is not populated, decode the status word instead.",
+    "tags": [
+      "ecp",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ped.ecp.emer_cancel",
+    "panel": "Pedestal / ECAM CP",
+    "label": "ECP EMER CANC",
+    "input": "key",
+    "vars": {
+      "cover": "B:A32NX_PED_ECP_EMER_CANCEL_COVER"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "EMER",
+        "CANC"
+      ],
+      "latched": "cover"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_EMER_CANCEL_PB_Push"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_EMER_CANCEL_PB_Release"
+        }
+      ],
+      "long": [
+        {
+          "type": "event",
+          "name": "B:A32NX_PED_ECP_EMER_CANCEL_COVER_Toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Documented input events. Guarded by a cover: long-press toggles the cover (B:..._COVER_Toggle), a short press pushes the button (the button only acts while the cover is open). The B: variable read for the cover state needs B: var support in the adapter.",
+    "tags": [
+      "ecp",
+      "input-event",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ped.eng.master1",
+    "panel": "Pedestal / ENGINE",
+    "label": "ENG MASTER 1",
+    "input": "both",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM VALVE SWITCH:1",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "ENG",
+        "MASTER 1"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "sw",
+          "then": [
+            {
+              "type": "event",
+              "name": "FUELSYSTEM_VALVE_CLOSE",
+              "param": 1
+            }
+          ],
+          "else": [
+            {
+              "type": "event",
+              "name": "FUELSYSTEM_VALVE_OPEN",
+              "param": 1
+            }
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_OPEN",
+          "param": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_CLOSE",
+          "param": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_ENGINE_Switch_Master_Template: K:FUELSYSTEM_VALVE_OPEN/CLOSE with valve index 1 as parameter.",
+    "tags": [
+      "eng"
+    ]
+  },
+  {
+    "id": "ped.eng.master2",
+    "panel": "Pedestal / ENGINE",
+    "label": "ENG MASTER 2",
+    "input": "both",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM VALVE SWITCH:2",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "ENG",
+        "MASTER 2"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "sw",
+          "then": [
+            {
+              "type": "event",
+              "name": "FUELSYSTEM_VALVE_CLOSE",
+              "param": 2
+            }
+          ],
+          "else": [
+            {
+              "type": "event",
+              "name": "FUELSYSTEM_VALVE_OPEN",
+              "param": 2
+            }
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_OPEN",
+          "param": 2
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_CLOSE",
+          "param": 2
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_ENGINE_Switch_Master_Template: K:FUELSYSTEM_VALVE_OPEN/CLOSE with valve index 2 as parameter.",
+    "tags": [
+      "eng"
+    ]
+  },
+  {
+    "id": "ped.eng.mode",
+    "panel": "Pedestal / ENGINE",
+    "label": "ENG MODE SEL",
+    "input": "both",
+    "vars": {
+      "pos": {
+        "name": "A:TURB ENG IGNITION SWITCH EX1:1",
+        "unit": "Enum"
+      }
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ENG",
+        "MODE"
+      ],
+      "positions": [
+        "CRANK",
+        "NORM",
+        "IGN/START"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET1",
+          "param": "(pos + 1) % 3"
+        },
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET2",
+          "param": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET1",
+          "param": "min(2, pos + 1)"
+        },
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET2",
+          "param": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET1",
+          "param": "max(0, pos - 1)"
+        },
+        {
+          "type": "event",
+          "name": "TURBINE_IGNITION_SWITCH_SET2",
+          "param": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ENGINE_MODE_SELECTOR_SUBTEMPLATE: for each engine N it calls K:TURBINE_IGNITION_SWITCH_SET<N> with 0/1/2 and reads A:TURB ENG IGNITION SWITCH EX1:<N>. Param is an expression evaluated by the bridge.",
+    "tags": [
+      "eng"
+    ]
+  },
+  {
+    "id": "ped.park_brake",
+    "panel": "Pedestal / BRAKES",
+    "label": "PARKING BRAKE",
+    "input": "both",
+    "vars": {
+      "on": "L:A32NX_PARK_BRAKE_LEVER_POS"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "PARK",
+        "BRK"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "PARKING_BRAKES"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "PARKING_BRAKES"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "PARKING_BRAKES"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_LANDING_GEAR_Switch_ParkingBrake_Template: K:PARKING_BRAKES; state L:A32NX_PARK_BRAKE_LEVER_POS (in docs).",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.autobrk.lo",
+    "panel": "Instrument Panel / AUTOBRK",
+    "label": "AUTO BRK LO",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_AUTOBRAKES_ARMED_MODE",
+      "decel": "L:A32NX_AUTOBRAKES_DECEL_LIGHT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AUTO BRK",
+        "LO"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "DECEL",
+          "color": "green",
+          "on": "decel && mode == 1"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "mode == 1"
+        }
+      ],
+      "latched": "mode == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.AUTOBRAKE_BUTTON_LO"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Uses the documented event A32NX.AUTOBRAKE_BUTTON_LO (as if pressed in the cockpit). Light logic from the model (SEQ1 = DECEL && armed==mode, SEQ2 = armed==mode). Alternative direct button var: L:A32NX_OVHD_AUTOBRK_LOW_ON_IS_PRESSED (momentary 1/0).",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.autobrk.med",
+    "panel": "Instrument Panel / AUTOBRK",
+    "label": "AUTO BRK MED",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_AUTOBRAKES_ARMED_MODE",
+      "decel": "L:A32NX_AUTOBRAKES_DECEL_LIGHT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AUTO BRK",
+        "MED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "DECEL",
+          "color": "green",
+          "on": "decel && mode == 2"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "mode == 2"
+        }
+      ],
+      "latched": "mode == 2"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.AUTOBRAKE_BUTTON_MED"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Uses the documented event A32NX.AUTOBRAKE_BUTTON_MED (as if pressed in the cockpit). Light logic from the model (SEQ1 = DECEL && armed==mode, SEQ2 = armed==mode). Alternative direct button var: L:A32NX_OVHD_AUTOBRK_MED_ON_IS_PRESSED (momentary 1/0).",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.autobrk.max",
+    "panel": "Instrument Panel / AUTOBRK",
+    "label": "AUTO BRK MAX",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_AUTOBRAKES_ARMED_MODE",
+      "decel": "L:A32NX_AUTOBRAKES_DECEL_LIGHT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AUTO BRK",
+        "MAX"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "DECEL",
+          "color": "green",
+          "on": "decel && mode == 3"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "mode == 3"
+        }
+      ],
+      "latched": "mode == 3"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.AUTOBRAKE_BUTTON_MAX"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Uses the documented event A32NX.AUTOBRAKE_BUTTON_MAX (as if pressed in the cockpit). Light logic from the model (SEQ1 = DECEL && armed==mode, SEQ2 = armed==mode). Alternative direct button var: L:A32NX_OVHD_AUTOBRK_MAX_ON_IS_PRESSED (momentary 1/0).",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.antiskid",
+    "panel": "Instrument Panel / BRAKES",
+    "label": "ANTI SKID / NWS",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:ANTISKID BRAKES ACTIVE",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "A/SKID",
+        "& N/W STRG"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "ANTISKID_BRAKES_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "ANTISKID_BRAKES_TOGGLE"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "ANTISKID_BRAKES_TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.brakefan",
+    "panel": "Instrument Panel / BRAKES",
+    "label": "BRK FAN",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_BRAKE_FAN_BTN_PRESSED",
+      "hot": "L:A32NX_BRAKES_HOT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BRK",
+        "FAN"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "HOT",
+          "color": "amber",
+          "on": "hot"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_BRAKE_FAN_BTN_PRESSED",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "brakes"
+    ]
+  },
+  {
+    "id": "ip.gear.lever",
+    "panel": "Instrument Panel / GEAR",
+    "label": "GEAR LEVER",
+    "input": "both",
+    "vars": {
+      "h": "L:A32NX_GEAR_HANDLE_POSITION",
+      "arrow": "L:A32NX_FWC_1_LG_RED_ARROW",
+      "arrow2": "L:A32NX_FWC_2_LG_RED_ARROW"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "L/G"
+      ],
+      "positions": [
+        "UP",
+        "DOWN"
+      ],
+      "position": "h > 0.5 ? 1 : 0",
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ARROW",
+          "color": "red",
+          "on": "arrow || arrow2"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "h > 0.5",
+          "then": [
+            {
+              "type": "event",
+              "name": "GEAR_UP"
+            }
+          ],
+          "else": [
+            {
+              "type": "event",
+              "name": "GEAR_DOWN"
+            }
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "GEAR_DOWN"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "GEAR_UP"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_HANDLING_Gear_Lever_Template uses K:GEAR_UP / K:GEAR_DOWN; handle position L:A32NX_GEAR_HANDLE_POSITION (docs; scale assumed 0..1, 1 = down). Red arrow from FBW_HANDLING_Gear_Red_Arrow_Template (L:A32NX_FWC_1_LG_RED_ARROW / _2_).",
+    "tags": [
+      "gear"
+    ]
+  },
+  {
+    "id": "ip.gear.nose",
+    "panel": "Instrument Panel / GEAR",
+    "label": "GEAR NOSE",
+    "input": "key",
+    "vars": {
+      "dl": "L:A32NX_LGCIU_1_NOSE_GEAR_DOWNLOCKED",
+      "ul": "L:A32NX_LGCIU_1_NOSE_GEAR_UNLOCKED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "NOSE"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "UNLK",
+          "color": "red",
+          "on": "ul"
+        },
+        {
+          "pos": "bottom",
+          "label": "DOWN",
+          "color": "green",
+          "on": "dl"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Gear indicator light (FBW_Airbus_LANDING_GEAR_Light_Template, LGCIU 1): red UNLK when unlocked, green DOWN when downlocked. Annunciator only.",
+    "tags": [
+      "gear"
+    ]
+  },
+  {
+    "id": "ip.gear.left",
+    "panel": "Instrument Panel / GEAR",
+    "label": "GEAR LEFT",
+    "input": "key",
+    "vars": {
+      "dl": "L:A32NX_LGCIU_1_LEFT_GEAR_DOWNLOCKED",
+      "ul": "L:A32NX_LGCIU_1_LEFT_GEAR_UNLOCKED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "LEFT"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "UNLK",
+          "color": "red",
+          "on": "ul"
+        },
+        {
+          "pos": "bottom",
+          "label": "DOWN",
+          "color": "green",
+          "on": "dl"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Gear indicator light (FBW_Airbus_LANDING_GEAR_Light_Template, LGCIU 1): red UNLK when unlocked, green DOWN when downlocked. Annunciator only.",
+    "tags": [
+      "gear"
+    ]
+  },
+  {
+    "id": "ip.gear.right",
+    "panel": "Instrument Panel / GEAR",
+    "label": "GEAR RIGHT",
+    "input": "key",
+    "vars": {
+      "dl": "L:A32NX_LGCIU_1_RIGHT_GEAR_DOWNLOCKED",
+      "ul": "L:A32NX_LGCIU_1_RIGHT_GEAR_UNLOCKED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RIGHT"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "UNLK",
+          "color": "red",
+          "on": "ul"
+        },
+        {
+          "pos": "bottom",
+          "label": "DOWN",
+          "color": "green",
+          "on": "dl"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Gear indicator light (FBW_Airbus_LANDING_GEAR_Light_Template, LGCIU 1): red UNLK when unlocked, green DOWN when downlocked. Annunciator only.",
+    "tags": [
+      "gear"
+    ]
+  },
+  {
+    "id": "ped.flaps",
+    "panel": "Pedestal / HANDLING",
+    "label": "FLAPS LEVER",
+    "input": "both",
+    "vars": {
+      "idx": "L:A32NX_FLAPS_HANDLE_INDEX"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "FLAPS"
+      ],
+      "positions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "FULL"
+      ],
+      "position": "idx"
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "FLAPS_INCR"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "FLAPS_DECR"
+        }
+      ],
+      "press": [
+        {
+          "type": "event",
+          "name": "FLAPS_INCR"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Standard sim events FLAPS_INCR/FLAPS_DECR (the FBW model drives the lever from the sim flaps handle; handle state L:A32NX_FLAPS_HANDLE_INDEX is in docs). Press cycles up; there is no wrap.",
+    "tags": [
+      "flaps"
+    ]
+  },
+  {
+    "id": "ped.speedbrake",
+    "panel": "Pedestal / HANDLING",
+    "label": "SPEED BRAKE",
+    "input": "both",
+    "vars": {
+      "hnd": "L:A32NX_SPOILERS_HANDLE_POSITION",
+      "armed": "L:A32NX_SPOILERS_ARMED"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "SPD",
+        "BRK"
+      ],
+      "positions": [
+        "RET",
+        "1/4",
+        "1/2",
+        "3/4",
+        "FULL"
+      ],
+      "position": "round(hnd * 4)",
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ARM",
+          "color": "green",
+          "on": "armed"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "SPOILERS_ARM_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "SPOILERS_SET",
+          "param": "min(16384, round(hnd * 16384) + 4096)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "SPOILERS_SET",
+          "param": "max(0, round(hnd * 16384) - 4096)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_HANDLING_Lever_Spoilers_Template uses K:SPOILERS_ARM_ON/OFF and K:SPOILERS_SET (0..16384, 4 steps). The scaling of L:A32NX_SPOILERS_HANDLE_POSITION (assumed 0..1, docs list it) and whether the ARM detent is part of that range is unverified - check with the variable explorer. Press toggles ARM via K:SPOILERS_ARM_TOGGLE.",
+    "tags": [
+      "speedbrake"
+    ]
+  },
+  {
+    "id": "ped.rudder_trim",
+    "panel": "Pedestal / HANDLING",
+    "label": "RUDDER TRIM",
+    "input": "dial",
+    "vars": {
+      "t": {
+        "name": "A:RUDDER TRIM PCT",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "readout",
+      "legend": [
+        "RUD",
+        "TRIM"
+      ],
+      "value": {
+        "expr": "t",
+        "format": "%.1f",
+        "unit": "%",
+        "color": "green"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "RUDDER_TRIM_RIGHT"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "RUDDER_TRIM_LEFT"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_HANDLING_Knob_RudderTrim_Template: K:RUDDER_TRIM_LEFT / RIGHT (3-state switch). Readout from A:RUDDER TRIM PCT. The real RESET button is not mapped (no known single event).",
+    "tags": [
+      "trim"
+    ]
+  },
+  {
+    "id": "ped.rudder_left",
+    "panel": "Pedestal / HANDLING",
+    "label": "RUD TRIM L",
+    "input": "key",
+    "vars": {
+      "t": {
+        "name": "A:RUDDER TRIM PCT",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "readout",
+      "legend": [
+        "RUD TRIM",
+        "L"
+      ],
+      "value": {
+        "expr": "t",
+        "format": "%.0f",
+        "unit": "%",
+        "color": "green"
+      }
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "RUDDER_TRIM_LEFT"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Key variant: one press = one step.",
+    "tags": [
+      "trim"
+    ]
+  },
+  {
+    "id": "ped.rudder_right",
+    "panel": "Pedestal / HANDLING",
+    "label": "RUD TRIM R",
+    "input": "key",
+    "vars": {
+      "t": {
+        "name": "A:RUDDER TRIM PCT",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "readout",
+      "legend": [
+        "RUD TRIM",
+        "R"
+      ],
+      "value": {
+        "expr": "t",
+        "format": "%.0f",
+        "unit": "%",
+        "color": "green"
+      }
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "RUDDER_TRIM_RIGHT"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Key variant: one press = one step.",
+    "tags": [
+      "trim"
+    ]
+  },
+  {
+    "id": "ped.elev_trim",
+    "panel": "Pedestal / HANDLING",
+    "label": "PITCH TRIM",
+    "input": "dial",
+    "vars": {
+      "t": {
+        "name": "A:ELEVATOR TRIM PCT",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "readout",
+      "legend": [
+        "PITCH",
+        "TRIM"
+      ],
+      "value": {
+        "expr": "t",
+        "format": "%.1f",
+        "unit": "%",
+        "color": "green"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "ELEV_TRIM_DN"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "ELEV_TRIM_UP"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "FBW_HANDLING_Wheel_ElevatorTrim_Template drives the wheel with dragging code; standard K:ELEV_TRIM_UP/DN and A:ELEVATOR TRIM PCT are assumed to work. Direction (cw = nose down) is a guess.",
+    "tags": [
+      "trim"
+    ]
+  },
+  {
+    "id": "ped.atc.mode",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "XPDR MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_TRANSPONDER_MODE"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ATC",
+        "MODE"
+      ],
+      "positions": [
+        "STBY",
+        "AUTO",
+        "ON"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_MODE",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_MODE",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_MODE",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "L:A32NX_TRANSPONDER_MODE 0/1/2 (docs). The model also runs UPDATE_TRANSPONDER_STATE code (K events) after changing it; writing only the L var may not update the sim transponder state - verify.",
+    "tags": [
+      "atc"
+    ]
+  },
+  {
+    "id": "ped.atc.system",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "XPDR SYSTEM",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_TRANSPONDER_SYSTEM"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ATC",
+        "SYS"
+      ],
+      "positions": [
+        "1",
+        "2"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_SYSTEM",
+          "op": "set",
+          "value": "(pos + 1) % 2"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_SYSTEM",
+          "op": "set",
+          "value": "min(1, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_TRANSPONDER_SYSTEM",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "L:A32NX_TRANSPONDER_SYSTEM 0 = XPDR 1, 1 = XPDR 2 (docs). Same caveat as XPDR MODE.",
+    "tags": [
+      "atc"
+    ]
+  },
+  {
+    "id": "ped.atc.alt",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ALT RPTG",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_SWITCH_ATC_ALT"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ALT",
+        "RPTG"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_ATC_ALT",
+          "op": "set",
+          "value": "(pos + 1) % 2"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_ATC_ALT",
+          "op": "set",
+          "value": "min(1, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_ATC_ALT",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "L:A32NX_SWITCH_ATC_ALT bool (docs); template also runs UPDATE_TRANSPONDER_STATE.",
+    "tags": [
+      "atc"
+    ]
+  },
+  {
+    "id": "ped.atc.tcas",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "TCAS MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_SWITCH_TCAS_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "TCAS"
+      ],
+      "positions": [
+        "STBY",
+        "TA",
+        "TA/RA"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Position",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Position",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Docs mark A32NX_SWITCH_TCAS_Position as read-only (animation var of the knob). Writing it may do nothing; interacting with the model knob is the supported route.",
+    "tags": [
+      "atc",
+      "tcas"
+    ]
+  },
+  {
+    "id": "ped.atc.traffic",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "TCAS TRAFFIC",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_SWITCH_TCAS_Traffic_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "TCAS",
+        "TRAFFIC"
+      ],
+      "positions": [
+        "THRT",
+        "ALL",
+        "ABV",
+        "BLW"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Traffic_Position",
+          "op": "set",
+          "value": "(pos + 1) % 4"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Traffic_Position",
+          "op": "set",
+          "value": "min(3, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_TCAS_Traffic_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Read-only per docs; see TCAS MODE.",
+    "tags": [
+      "atc",
+      "tcas"
+    ]
+  },
+  {
+    "id": "ped.atc.key0",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 0",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "0"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_0"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_0 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key1",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 1",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "1"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_1"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_1 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key2",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 2",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "2"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_2"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_2 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key3",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 3",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "3"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_3"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_3 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key4",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 4",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "4"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_4"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_4 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key5",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 5",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "5"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_5"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_5 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key6",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 6",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "6"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_6"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_6 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.key7",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY 7",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "7"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_7"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_7 (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.keyclr",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC KEY CLR",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CLR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A320_Neo_ATC_BTN_CLR"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A320_Neo_ATC_BTN_CLR (listed in FBW SPAD.neXt event file). The adapter must execute H: events (via MobiFlight WASM or SimConnect H: mapping).",
+    "tags": [
+      "atc",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ped.atc.ident",
+    "panel": "Pedestal / ATC TCAS",
+    "label": "ATC IDENT",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IDENT"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "XPNDR_IDENT_ON"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template FBW_Airbus_ATC_SubTemplate sends K:XPNDR_IDENT_ON.",
+    "tags": [
+      "atc"
+    ]
+  },
+  {
+    "id": "ped.wxr.mode",
+    "panel": "Pedestal / WX RADAR",
+    "label": "WXR MODE",
+    "input": "both",
+    "vars": {
+      "pos": "L:XMLVAR_A320_WeatherRadar_Mode"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "WX",
+        "MODE"
+      ],
+      "positions": [
+        "WX",
+        "WX+T",
+        "TURB",
+        "MAP"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Mode",
+          "op": "set",
+          "value": "(pos + 1) % 4"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Mode",
+          "op": "set",
+          "value": "min(3, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Mode",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "SWITCH_POSITION_VAR is only the animation state of FBW_AIRBUS_WeatherRadar_Mode_Template; the A32NX radar logic may read it, but this is unverified.",
+    "tags": [
+      "wxr"
+    ]
+  },
+  {
+    "id": "ped.wxr.sys",
+    "panel": "Pedestal / WX RADAR",
+    "label": "WXR SYS",
+    "input": "both",
+    "vars": {
+      "pos": "L:XMLVAR_A320_WeatherRadar_Sys"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "WX",
+        "SYS"
+      ],
+      "positions": [
+        "SYS 1",
+        "OFF",
+        "SYS 2"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Sys",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Sys",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_A320_WeatherRadar_Sys",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "See WXR MODE.",
+    "tags": [
+      "wxr"
+    ]
+  },
+  {
+    "id": "ped.wxr.pws",
+    "panel": "Pedestal / WX RADAR",
+    "label": "WXR PWS",
+    "input": "both",
+    "vars": {
+      "st": "L:A32NX_SWITCH_RADAR_PWS_Position"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "WX",
+        "PWS"
+      ],
+      "positions": [
+        "OFF/MAN",
+        "AUTO"
+      ],
+      "position": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_RADAR_PWS_Position",
+          "op": "toggle"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_RADAR_PWS_Position",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_SWITCH_RADAR_PWS_Position",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Switch_LeftClick_MouseWheel with SIMVAR_GROUP=L; toggle.",
+    "tags": [
+      "wxr"
+    ]
+  },
+  {
+    "id": "ped.wxr.multiscan",
+    "panel": "Pedestal / WX RADAR",
+    "label": "WXR MULTISCAN",
+    "input": "both",
+    "vars": {
+      "st": "L:A32NX_RADAR_MULTISCAN_AUTO"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "WX",
+        "MULTISCAN"
+      ],
+      "positions": [
+        "OFF/MAN",
+        "AUTO"
+      ],
+      "position": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_MULTISCAN_AUTO",
+          "op": "toggle"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_MULTISCAN_AUTO",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_MULTISCAN_AUTO",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_Switch_LeftClick_MouseWheel with SIMVAR_GROUP=L; AUTO when 1.",
+    "tags": [
+      "wxr"
+    ]
+  },
+  {
+    "id": "ped.wxr.gcs",
+    "panel": "Pedestal / WX RADAR",
+    "label": "WXR GCS",
+    "input": "both",
+    "vars": {
+      "st": "L:A32NX_RADAR_GCS_AUTO"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "WX",
+        "GCS"
+      ],
+      "positions": [
+        "OFF/MAN",
+        "AUTO"
+      ],
+      "position": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_GCS_AUTO",
+          "op": "toggle"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_GCS_AUTO",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RADAR_GCS_AUTO",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "FBW_Switch_LeftClick_MouseWheel with SIMVAR_GROUP=L; AUTO when 1.",
+    "tags": [
+      "wxr"
+    ]
+  },
+  {
+    "id": "ip.clock.chr",
+    "panel": "Instrument Panel / CLOCK",
+    "label": "CLOCK CHR",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CHR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A32NX_CHRONO_TOGGLE"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A32NX_CHRONO_TOGGLE (SPAD.neXt file / FBW_Chrono_Push_Toggle). Adapter must support H: events.",
+    "tags": [
+      "clock",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ip.clock.rst",
+    "panel": "Instrument Panel / CLOCK",
+    "label": "CLOCK RST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RST"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A32NX_CHRONO_RST"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "H-event A32NX_CHRONO_RST.",
+    "tags": [
+      "clock",
+      "h-event"
+    ]
+  },
+  {
+    "id": "ip.clock.set",
+    "panel": "Instrument Panel / CLOCK",
+    "label": "CLOCK DATE/SET",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "DATE",
+        "SET"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "H:A32NX_CHRONO_DATE"
+        }
+      ],
+      "release": [
+        {
+          "type": "event",
+          "name": "H:A32NX_CHRONO_DATE"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template FBW_Push_Held sends H:A32NX_CHRONO_DATE on both press and release (same code on LEFT_SINGLE and LEFT_LEAVE).",
+    "tags": [
+      "clock",
+      "h-event"
+    ]
+  }
+]

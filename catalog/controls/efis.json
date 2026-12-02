@@ -1,0 +1,614 @@
+[
+  {
+    "id": "efis.l.fd",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L FD",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_FD_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "FD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_FD_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_FD_PUSH, light A32NX_FCU_EFIS_L_FD_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.ls",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L LS",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_LS_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "LS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_LS_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_LS_PUSH, light A32NX_FCU_EFIS_L_LS_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.cstr",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L CSTR",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_CSTR_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CSTR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_CSTR_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_CSTR_PUSH, light A32NX_FCU_EFIS_L_CSTR_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.wpt",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L WPT",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_WPT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "WPT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_WPT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_WPT_PUSH, light A32NX_FCU_EFIS_L_WPT_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.vord",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L VORD",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_VORD_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "VORD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_VORD_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_VORD_PUSH, light A32NX_FCU_EFIS_L_VORD_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.ndb",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L NDB",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_NDB_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "NDB"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_NDB_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_NDB_PUSH, light A32NX_FCU_EFIS_L_NDB_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.arpt",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L ARPT",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_L_ARPT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ARPT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_ARPT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_L_ARPT_PUSH, light A32NX_FCU_EFIS_L_ARPT_LIGHT_ON."
+  },
+  {
+    "id": "efis.l.chrono",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L CHRONO",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CHR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.EFIS_L_CHRONO_PUSHED"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.EFIS_L_CHRONO_PUSHED."
+  },
+  {
+    "id": "efis.l.baro",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L BARO knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_EFIS_L_DISPLAY_BARO_VALUE",
+      "vm": "L:A32NX_FCU_EFIS_L_DISPLAY_BARO_VALUE_MODE",
+      "bm": "L:A32NX_FCU_EFIS_L_DISPLAY_BARO_MODE"
+    },
+    "icon": {
+      "kind": "baro-knob",
+      "legend": [
+        "BARO"
+      ],
+      "value": {
+        "expr": "vm == 2 ? v * 100 : v",
+        "format": "%04d",
+        "dashes": "bm == 0",
+        "dashText": "STD",
+        "unit": "hPa / inHg"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_BARO_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_BARO_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_BARO_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_L_BARO_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Single press = push (STD), double press = pull (QNH). Value shown x100 when inHg."
+  },
+  {
+    "id": "efis.r.fd",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R FD",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_FD_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "FD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_FD_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_FD_PUSH, light A32NX_FCU_EFIS_R_FD_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.ls",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R LS",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_LS_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "LS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_LS_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_LS_PUSH, light A32NX_FCU_EFIS_R_LS_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.cstr",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R CSTR",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_CSTR_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CSTR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_CSTR_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_CSTR_PUSH, light A32NX_FCU_EFIS_R_CSTR_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.wpt",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R WPT",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_WPT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "WPT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_WPT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_WPT_PUSH, light A32NX_FCU_EFIS_R_WPT_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.vord",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R VORD",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_VORD_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "VORD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_VORD_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_VORD_PUSH, light A32NX_FCU_EFIS_R_VORD_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.ndb",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R NDB",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_NDB_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "NDB"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_NDB_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_NDB_PUSH, light A32NX_FCU_EFIS_R_NDB_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.arpt",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R ARPT",
+    "input": "key",
+    "vars": {
+      "lit": "L:A32NX_FCU_EFIS_R_ARPT_LIGHT_ON"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ARPT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "lit"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_ARPT_PUSH"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.FCU_EFIS_R_ARPT_PUSH, light A32NX_FCU_EFIS_R_ARPT_LIGHT_ON."
+  },
+  {
+    "id": "efis.r.chrono",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R CHRONO",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CHR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.EFIS_R_CHRONO_PUSHED"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Event A32NX.EFIS_R_CHRONO_PUSHED."
+  },
+  {
+    "id": "efis.r.baro",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R BARO knob",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_FCU_EFIS_R_DISPLAY_BARO_VALUE",
+      "vm": "L:A32NX_FCU_EFIS_R_DISPLAY_BARO_VALUE_MODE",
+      "bm": "L:A32NX_FCU_EFIS_R_DISPLAY_BARO_MODE"
+    },
+    "icon": {
+      "kind": "baro-knob",
+      "legend": [
+        "BARO"
+      ],
+      "value": {
+        "expr": "vm == 2 ? v * 100 : v",
+        "format": "%04d",
+        "dashes": "bm == 0",
+        "dashText": "STD",
+        "unit": "hPa / inHg"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_BARO_INC"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_BARO_DEC"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_BARO_PUSH"
+        }
+      ],
+      "pull": [
+        {
+          "type": "event",
+          "name": "A32NX.FCU_EFIS_R_BARO_PULL"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Single press = push (STD), double press = pull (QNH). Value shown x100 when inHg."
+  }
+]

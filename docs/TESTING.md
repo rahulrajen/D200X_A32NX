@@ -1,0 +1,55 @@
+# Testing on the sim PC
+
+The development machine had no simulator, no Ulanzi Studio and no D200X. Everything below is what could
+**not** be verified there. Work through it top to bottom; each step says what to look at and where to
+fix it. Send back the *diagnostics* file (GUI → Dashboard → Download diagnostics) plus
+`data/logs/bridge.log` after any step that fails.
+
+## 0. Setup
+
+```powershell
+npm install; npm run build; npm run install:plugin; start.bat
+```
+
+Open http://localhost:7878.
+
+## 1. Plugin ↔ Studio (no sim needed)
+
+Start the bridge with `start.bat --mock`. Restart Ulanzi Studio, drag *A32NX Button* / *A32NX Knob* onto the device.
+
+| Check | Expected | If not |
+|---|---|---|
+| GUI Dashboard: Plugin tile | *connected* | Bridge not running, port 7878 busy, or the plugin was not loaded (wrong plugin folder: pass `--target` to `install:plugin`). |
+| GUI Device tab shows your keys/knobs | one cell per action you placed | Check `data/logs/bridge.log` for `Slot added` lines. |
+| Dashboard → *Studio key ids* | e.g. `0_0`, `1_0` … | **Key numbering assumption**: the layout orders keys by `col_row` row-major. If the page fills in the wrong order, change *Settings → key order* to col-major. If ids look different (e.g. one number), tell me. |
+| Icons appear on the keys | AP1 / AP2 / … FCU page | If the keys stay blank, check the plugin console (Studio → plugin debug) and the bridge log for `Icon rasterise failed`. |
+| Knob icons | HDG value etc. on the knob displays | **Unverified**: icons on D200X knob displays are set with the same call as keys. If knobs stay blank/oddly cropped, we will switch to the `setFeedback` layout API. |
+| Press-and-hold | bridge log shows `keydown` then `keyup` | If you only see taps and a warning *Studio sent 'run' without keydown*, hold semantics are unavailable on your Studio version. |
+| Knob rotate / press / double-press | log shows `rotate`, then `A32NX.FCU_HDG_PUSH` (after the double-press window) or `..._PULL` for a double press | Adjust *Settings → double press* if your press speed needs longer. |
+
+## 2. Sim connection
+
+Start MSFS, load the A32NX in the cockpit, run `start.bat` (no `--mock`).
+
+| Check | Expected | If not |
+|---|---|---|
+| Dashboard Sim tile | *connected* (MSFS) | Sim not running yet (bridge retries every 3 s); firewall; for a sim on another PC use `--simconnect-host <ip> --simconnect-port <port>` and enable SimConnect network access. |
+| FCU keys light up (AP1 etc.) when you press AP1 in the cockpit | light follows | **Variable names**: Dashboard health check lists *variables never received*. The *Variables* tab shows the same list; edit the control (Controls tab) with the right name. |
+| HDG knob display equals the FCU | live values | Same as above, plus compare `L:A32NX_FCU_AFS_DISPLAY_*` in the Variables tab. |
+| Turning the knob changes the FCU | HDG changes | Console → *Sent to sim* shows result; red = error text. If events are accepted but nothing happens, the event name or the aircraft version differs. |
+| Push / pull | managed dot / selected | `A32NX.FCU_*_PUSH/PULL`. |
+
+Plain-SimConnect assumptions worth watching in the logs (`data/logs/bridge.log`, search `simconnect`):
+* L: variables **read** through ordinary data definitions (`L:` prefix) and **written** with SetDataOnSimObject. If writes of L-vars have no effect on overhead buttons, the control's input must use an event instead; the GUI's control editor lets you change it.
+* An unknown `L:` variable usually does **not** raise an error: MSFS silently returns 0. So "never received" is only reliable for `B:` vars; for `L:` vars compare the value in the GUI *Variables* tab with the cockpit. A `SimConnect exception ... while: define ...` points to a malformed name.
+* `Input event '...' not found` means a `B:` event name is unknown; the message lists similar names. `diagnostics → simulator.inputEventsSample` lists the real ones.
+
+## 3. Overhead / pedestal
+
+132 controls are `source` (taken from FBW's repo, unconfirmed) and 14 are `guess`. For each panel: press, watch the cockpit, and in the GUI Controls tab press *Mark as tested* (or fix and then mark). Known gaps are listed in each control's *notes*.
+
+## 4. What to send back
+
+1. `a32nx-d200x-diagnostics.json` (Dashboard → Download diagnostics)
+2. `data/logs/bridge.log`
+3. A line per failing control: what you pressed, what happened in the cockpit.

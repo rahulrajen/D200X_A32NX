@@ -1,0 +1,343 @@
+[
+  {
+    "id": "ovhd.apu.master",
+    "panel": "Overhead / APU",
+    "label": "APU MASTER SW",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_APU_MASTER_SW_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_APU_MASTER_SW_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "MASTER SW"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_APU_MASTER_SW_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "apu"
+    ]
+  },
+  {
+    "id": "ovhd.apu.start",
+    "panel": "Overhead / APU",
+    "label": "APU START",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OVHD_APU_START_PB_IS_ON",
+      "avail": "L:A32NX_OVHD_APU_START_PB_IS_AVAILABLE",
+      "master": "L:A32NX_OVHD_APU_MASTER_SW_PB_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "START"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "AVAIL",
+          "color": "green",
+          "on": "avail"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "master",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_OVHD_APU_START_PB_IS_ON",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_APU_Starter_Switch: only acts when the master switch is on (EXTRA_CONDITION).",
+    "tags": [
+      "apu"
+    ]
+  },
+  {
+    "id": "ovhd.apu.autoexit_test",
+    "panel": "Overhead / APU",
+    "label": "APU AUTOEXITING TEST",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_APU_AUTOEXITING_TEST_ON",
+      "fault": "L:A32NX_APU_AUTOEXITING_TEST_OK"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "TEST"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "OK",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_APU_AUTOEXITING_TEST_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Names from docs; light assignment from template (SEQ1 = OK, SEQ2 = ON).",
+    "tags": [
+      "apu"
+    ]
+  },
+  {
+    "id": "ovhd.apu.autoexit_reset",
+    "panel": "Overhead / APU",
+    "label": "APU AUTOEXITING RESET",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "RESET"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_APU_AUTOEXITING_RESET",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_APU_AUTOEXITING_RESET",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "apu"
+    ]
+  },
+  {
+    "id": "ovhd.eng.manstart1",
+    "panel": "Overhead / ENG",
+    "label": "ENG 1 MAN START",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_ENGMANSTART1_TOGGLE"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "MAN",
+        "START 1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ENGMANSTART1_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded cover not modelled.",
+    "tags": [
+      "eng",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.eng.fadec1",
+    "panel": "Overhead / ENG",
+    "label": "ENG 1 FADEC GND PWR",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OVHD_FADEC_1"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "FADEC",
+        "GND PWR 1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "white",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_FADEC_1",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Covered_Push_Toggle TOGGLE_SIMVAR=L:A32NX_OVHD_FADEC_1 (INVERTED_ANIMATION). ON-light colour is a guess; the real FADEC GND PWR pb has an ON (blue? white) light.",
+    "tags": [
+      "eng",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.eng.manstart2",
+    "panel": "Overhead / ENG",
+    "label": "ENG 2 MAN START",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_ENGMANSTART2_TOGGLE"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "MAN",
+        "START 2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_ENGMANSTART2_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded cover not modelled.",
+    "tags": [
+      "eng",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.eng.fadec2",
+    "panel": "Overhead / ENG",
+    "label": "ENG 2 FADEC GND PWR",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OVHD_FADEC_2"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "FADEC",
+        "GND PWR 2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "white",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_FADEC_2",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Covered_Push_Toggle TOGGLE_SIMVAR=L:A32NX_OVHD_FADEC_2 (INVERTED_ANIMATION). ON-light colour is a guess; the real FADEC GND PWR pb has an ON (blue? white) light.",
+    "tags": [
+      "eng",
+      "guarded"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+*.log
+logs/
+/packages/bridge/public/
+/release/
+/plugin/**/node_modules/
+.claude/settings.local.json
+config.local.json
+
+/data/
+/.claude/

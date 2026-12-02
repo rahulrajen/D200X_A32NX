@@ -1,0 +1,828 @@
+[
+  {
+    "id": "ovhd.hyd.eng1pump",
+    "panel": "Overhead / HYD",
+    "label": "ENG 1 PUMP",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_HYD_ENG_1_PUMP_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_HYD_ENG_1_PUMP_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 1",
+        "PUMP"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_ENG_1_PUMP_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "hyd"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.eng2pump",
+    "panel": "Overhead / HYD",
+    "label": "ENG 2 PUMP",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_HYD_ENG_2_PUMP_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_HYD_ENG_2_PUMP_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 2",
+        "PUMP"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_ENG_2_PUMP_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "hyd"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.ptu",
+    "panel": "Overhead / HYD",
+    "label": "PTU",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_HYD_PTU_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_HYD_PTU_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PTU"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_PTU_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "tags": [
+      "hyd"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.epump_blue",
+    "panel": "Overhead / HYD",
+    "label": "BLUE ELEC PUMP",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_HYD_EPUMPB_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_HYD_EPUMPB_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BLUE",
+        "ELEC PUMP"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_EPUMPB_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Template is a covered pushbutton (guard not modelled).",
+    "tags": [
+      "hyd"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.epump_yellow",
+    "panel": "Overhead / HYD",
+    "label": "YELLOW ELEC PUMP",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_HYD_EPUMPY_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_HYD_EPUMPY_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "YELLOW",
+        "ELEC PUMP"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_EPUMPY_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Light logic from template: bottom light lit when not AUTO (ON, blue); the model marks this pb MOMENTARY.",
+    "tags": [
+      "hyd"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.ratmanon",
+    "panel": "Overhead / HYD",
+    "label": "RAT MAN ON",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAT",
+        "MAN ON"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_RAT_MAN_ON_IS_PRESSED",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_RAT_MAN_ON_IS_PRESSED",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded momentary; cover not modelled.",
+    "tags": [
+      "hyd",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.epump_y_ovrd",
+    "panel": "Overhead / HYD",
+    "label": "Y ELEC PUMP OVRD",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "Y ELEC PUMP",
+        "OVRD"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_PRESSED",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_PRESSED",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Source node is PUSH_OVHD_HYD_BLUEPUMP in A320_NEO_INTERIOR.xml but it writes L:A32NX_OVHD_HYD_EPUMPY_OVRD_IS_PRESSED and reads ..._OVRD_IS_ON. Docs list L:A32NX_OVHD_HYD_EPUMPY_OVRD_PB_IS_ON instead. Verify in sim which pair works.",
+    "tags": [
+      "hyd",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.leak_g",
+    "panel": "Overhead / HYD",
+    "label": "LEAK MEASUREMENT G",
+    "input": "key",
+    "vars": {
+      "auto": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_G_PB_IS_AUTO"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "LEAK",
+        "G SYS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "OFF",
+          "color": "white",
+          "on": "!auto"
+        }
+      ],
+      "latched": "auto"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_G_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded pushbutton (cover not modelled).",
+    "tags": [
+      "hyd",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.leak_b",
+    "panel": "Overhead / HYD",
+    "label": "LEAK MEASUREMENT B",
+    "input": "key",
+    "vars": {
+      "auto": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_B_PB_IS_AUTO"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "LEAK",
+        "B SYS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "OFF",
+          "color": "white",
+          "on": "!auto"
+        }
+      ],
+      "latched": "auto"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_B_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded pushbutton (cover not modelled).",
+    "tags": [
+      "hyd",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.hyd.leak_y",
+    "panel": "Overhead / HYD",
+    "label": "LEAK MEASUREMENT Y",
+    "input": "key",
+    "vars": {
+      "auto": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_Y_PB_IS_AUTO"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "LEAK",
+        "Y SYS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "OFF",
+          "color": "white",
+          "on": "!auto"
+        }
+      ],
+      "latched": "auto"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_HYD_LEAK_MEASUREMENT_Y_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded pushbutton (cover not modelled).",
+    "tags": [
+      "hyd",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.ltk_pump1",
+    "panel": "Overhead / FUEL",
+    "label": "L TK PUMP 1",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM PUMP SWITCH:2",
+        "unit": "Enum"
+      },
+      "press": {
+        "name": "A:FUELSYSTEM LINE FUEL PRESSURE:7",
+        "unit": "psi"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "L",
+        "TK",
+        "PUMP",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "sw == 1 && press < 6"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_PUMP_TOGGLE",
+          "param": 2
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Pump: K:FUELSYSTEM_PUMP_TOGGLE index 2, fuel line 7.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.ltk_pump2",
+    "panel": "Overhead / FUEL",
+    "label": "L TK PUMP 2",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM PUMP SWITCH:5",
+        "unit": "Enum"
+      },
+      "press": {
+        "name": "A:FUELSYSTEM LINE FUEL PRESSURE:9",
+        "unit": "psi"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "L",
+        "TK",
+        "PUMP",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "sw == 1 && press < 6"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_PUMP_TOGGLE",
+          "param": 5
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Pump: K:FUELSYSTEM_PUMP_TOGGLE index 5, fuel line 9.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.rtk_pump1",
+    "panel": "Overhead / FUEL",
+    "label": "R TK PUMP 1",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM PUMP SWITCH:3",
+        "unit": "Enum"
+      },
+      "press": {
+        "name": "A:FUELSYSTEM LINE FUEL PRESSURE:8",
+        "unit": "psi"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "R",
+        "TK",
+        "PUMP",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "sw == 1 && press < 6"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_PUMP_TOGGLE",
+          "param": 3
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Pump: K:FUELSYSTEM_PUMP_TOGGLE index 3, fuel line 8.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.rtk_pump2",
+    "panel": "Overhead / FUEL",
+    "label": "R TK PUMP 2",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM PUMP SWITCH:6",
+        "unit": "Enum"
+      },
+      "press": {
+        "name": "A:FUELSYSTEM LINE FUEL PRESSURE:10",
+        "unit": "psi"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "R",
+        "TK",
+        "PUMP",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "sw == 1 && press < 6"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_PUMP_TOGGLE",
+          "param": 6
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Pump: K:FUELSYSTEM_PUMP_TOGGLE index 6, fuel line 10.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.ctr_pump1",
+    "panel": "Overhead / FUEL",
+    "label": "CTR TK PUMP 1",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM VALVE SWITCH:9",
+        "unit": "Enum"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CTR",
+        "TK",
+        "PUMP",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_TOGGLE",
+          "param": 9
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Jet_Pump (valve 9). The FAULT light of the real panel is not driven by this template.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.ctr_pump2",
+    "panel": "Overhead / FUEL",
+    "label": "CTR TK PUMP 2",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:FUELSYSTEM VALVE SWITCH:10",
+        "unit": "Enum"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "CTR",
+        "TK",
+        "PUMP",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "sw == 0"
+        }
+      ],
+      "latched": "sw == 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_TOGGLE",
+          "param": 10
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Jet_Pump (valve 10). The FAULT light of the real panel is not driven by this template.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.xfeed",
+    "panel": "Overhead / FUEL",
+    "label": "X FEED",
+    "input": "key",
+    "vars": {
+      "open": {
+        "name": "A:FUELSYSTEM VALVE OPEN:3",
+        "unit": "Bool"
+      },
+      "sw": {
+        "name": "A:FUELSYSTEM VALVE SWITCH:3",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "X FEED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "OPEN",
+          "color": "green",
+          "on": "open"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "sw"
+        }
+      ],
+      "latched": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "FUELSYSTEM_VALVE_TOGGLE",
+          "param": 3
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Fuel_Crossfeed: valve 3.",
+    "tags": [
+      "fuel"
+    ]
+  },
+  {
+    "id": "ovhd.fuel.modesel",
+    "panel": "Overhead / FUEL",
+    "label": "MODE SEL",
+    "input": "key",
+    "vars": {
+      "man": "L:A32NX_OVHD_FUEL_MODESEL_MANUAL"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "MODE",
+        "SEL"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "MAN",
+          "color": "blue",
+          "on": "man"
+        }
+      ],
+      "latched": "man"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_FUEL_MODESEL_MANUAL",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "The model also sets FUELSYSTEM junctions 4 and 5 (two-parameter K:2:FUELSYSTEM_JUNCTION_SET) when toggling; that part cannot be expressed with a single-parameter event, so only the L var flips here. FAULT light logic (tank weights) omitted.",
+    "tags": [
+      "fuel"
+    ]
+  }
+]

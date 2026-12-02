@@ -1,0 +1,504 @@
+[
+  {
+    "id": "glare.master_warn_l",
+    "panel": "Glareshield",
+    "label": "MASTER WARN L",
+    "input": "key",
+    "vars": {
+      "warn": "L:A32NX_MASTER_WARNING"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "MASTER",
+        "WARN"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "MASTER WARN",
+          "color": "red",
+          "on": "warn"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERAWARN_L",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERAWARN_L",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template FBW_Push_Held in A320_NEO_INTERIOR.xml (A32NX_PUSH_WARN_L). Press/release hold var L:PUSH_AUTOPILOT_MASTERAWARN_L; the lamp var L:A32NX_MASTER_WARNING is not listed in docs but used by the model.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.master_caut_l",
+    "panel": "Glareshield",
+    "label": "MASTER CAUT L",
+    "input": "key",
+    "vars": {
+      "caut": "L:A32NX_MASTER_CAUTION"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "MASTER",
+        "CAUT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "MASTER CAUT",
+          "color": "amber",
+          "on": "caut"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERCAUT_L",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERCAUT_L",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_PUSH_CAUTION_L in A320_NEO_INTERIOR.xml.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.autoland_l",
+    "panel": "Glareshield",
+    "label": "AUTO LAND L",
+    "input": "key",
+    "vars": {
+      "warn": "L:A32NX_AUTOPILOT_AUTOLAND_WARNING"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "AUTO",
+        "LAND"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "AUTO LAND",
+          "color": "red",
+          "on": "warn",
+          "flash": "warn"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Annunciator only: FBW_Airbus_Autoland_Warning has an empty LEFT_SINGLE_CODE, so there is no input.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.sidestick_prio_l",
+    "panel": "Glareshield",
+    "label": "SIDE STICK PRIORITY L",
+    "input": "key",
+    "vars": {
+      "g1": "L:A32NX_FCDC_1_PRIORITY_LIGHT_CAPT_GREEN_ON",
+      "g2": "L:A32NX_FCDC_2_PRIORITY_LIGHT_CAPT_GREEN_ON",
+      "r1": "L:A32NX_FCDC_1_PRIORITY_LIGHT_CAPT_RED_ON",
+      "r2": "L:A32NX_FCDC_2_PRIORITY_LIGHT_CAPT_RED_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PRIORITY",
+        "CAPT"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "CAPT",
+          "color": "green",
+          "on": "g1 || g2"
+        },
+        {
+          "pos": "bottom",
+          "label": "F/O",
+          "color": "red",
+          "on": "r1 || r2"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "AUTOPILOT_OFF"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_PRIORITY_TAKEOVER:1",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_PRIORITY_TAKEOVER:1",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Sidestick_Priority: press = K:AUTOPILOT_OFF + L:A32NX_PRIORITY_TAKEOVER:1=1, release = 0. Light labels follow the real panel (green = authority, red = lost) but on the physical A320 the legend text per side differs slightly.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.chrono_l",
+    "panel": "Glareshield",
+    "label": "CHRONO L",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CHR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.EFIS_L_CHRONO_PUSHED"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Documented event A32NX.EFIS_L_CHRONO_PUSHED (a320-events.md). Starts/stops/resets the chronometer on the L ND.",
+    "tags": [
+      "glareshield",
+      "chrono"
+    ]
+  },
+  {
+    "id": "glare.atc_msg_l",
+    "panel": "Glareshield",
+    "label": "ATC MSG L",
+    "input": "key",
+    "vars": {
+      "w": "L:A32NX_DCDU_ATC_MSG_WAITING"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ATC",
+        "MSG"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ATC MSG",
+          "color": "amber",
+          "on": "w"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_DCDU_ATC_MSG_ACK",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_ATC_MSG_Button (PUSH_AUTOPILOT_LL / RR): press sets L:A32NX_DCDU_ATC_MSG_ACK=1. Both sides use the same vars.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.master_warn_r",
+    "panel": "Glareshield",
+    "label": "MASTER WARN R",
+    "input": "key",
+    "vars": {
+      "warn": "L:A32NX_MASTER_WARNING"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "MASTER",
+        "WARN"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "MASTER WARN",
+          "color": "red",
+          "on": "warn"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERAWARN_R",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERAWARN_R",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template FBW_Push_Held in A320_NEO_INTERIOR.xml (A32NX_PUSH_WARN_R). Press/release hold var L:PUSH_AUTOPILOT_MASTERAWARN_R; the lamp var L:A32NX_MASTER_WARNING is not listed in docs but used by the model.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.master_caut_r",
+    "panel": "Glareshield",
+    "label": "MASTER CAUT R",
+    "input": "key",
+    "vars": {
+      "caut": "L:A32NX_MASTER_CAUTION"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "MASTER",
+        "CAUT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "MASTER CAUT",
+          "color": "amber",
+          "on": "caut"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERCAUT_R",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_AUTOPILOT_MASTERCAUT_R",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_PUSH_CAUTION_R in A320_NEO_INTERIOR.xml.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.autoland_r",
+    "panel": "Glareshield",
+    "label": "AUTO LAND R",
+    "input": "key",
+    "vars": {
+      "warn": "L:A32NX_AUTOPILOT_AUTOLAND_WARNING"
+    },
+    "icon": {
+      "kind": "master",
+      "legend": [
+        "AUTO",
+        "LAND"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "AUTO LAND",
+          "color": "red",
+          "on": "warn",
+          "flash": "warn"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Annunciator only: FBW_Airbus_Autoland_Warning has an empty LEFT_SINGLE_CODE, so there is no input.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.sidestick_prio_r",
+    "panel": "Glareshield",
+    "label": "SIDE STICK PRIORITY R",
+    "input": "key",
+    "vars": {
+      "g1": "L:A32NX_FCDC_1_PRIORITY_LIGHT_FO_GREEN_ON",
+      "g2": "L:A32NX_FCDC_2_PRIORITY_LIGHT_FO_GREEN_ON",
+      "r1": "L:A32NX_FCDC_1_PRIORITY_LIGHT_FO_RED_ON",
+      "r2": "L:A32NX_FCDC_2_PRIORITY_LIGHT_FO_RED_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PRIORITY",
+        "F/O"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "CAPT",
+          "color": "green",
+          "on": "g1 || g2"
+        },
+        {
+          "pos": "bottom",
+          "label": "F/O",
+          "color": "red",
+          "on": "r1 || r2"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "AUTOPILOT_OFF"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_PRIORITY_TAKEOVER:2",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_PRIORITY_TAKEOVER:2",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Sidestick_Priority: press = K:AUTOPILOT_OFF + L:A32NX_PRIORITY_TAKEOVER:2=1, release = 0. Light labels follow the real panel (green = authority, red = lost) but on the physical A320 the legend text per side differs slightly.",
+    "tags": [
+      "glareshield"
+    ]
+  },
+  {
+    "id": "glare.chrono_r",
+    "panel": "Glareshield",
+    "label": "CHRONO R",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "CHR"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "A32NX.EFIS_R_CHRONO_PUSHED"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Documented event A32NX.EFIS_R_CHRONO_PUSHED (a320-events.md). Starts/stops/resets the chronometer on the R ND.",
+    "tags": [
+      "glareshield",
+      "chrono"
+    ]
+  },
+  {
+    "id": "glare.atc_msg_r",
+    "panel": "Glareshield",
+    "label": "ATC MSG R",
+    "input": "key",
+    "vars": {
+      "w": "L:A32NX_DCDU_ATC_MSG_WAITING"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ATC",
+        "MSG"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "ATC MSG",
+          "color": "amber",
+          "on": "w"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_DCDU_ATC_MSG_ACK",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_ATC_MSG_Button (PUSH_AUTOPILOT_LL / RR): press sets L:A32NX_DCDU_ATC_MSG_ACK=1. Both sides use the same vars.",
+    "tags": [
+      "glareshield"
+    ]
+  }
+]

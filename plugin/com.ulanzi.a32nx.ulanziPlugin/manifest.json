@@ -1,0 +1,67 @@
+{
+  "Author": "A32NX-D200X contributors",
+  "Name": "FlyByWire A32NX",
+  "Description": "Control the FlyByWire A32NX in MSFS 2020: FCU, EFIS, glareshield, overhead and pedestal with live state icons.",
+  "Icon": "assets/icons/icon.png",
+  "Version": "0.1.0",
+  "Category": "FlyByWire A32NX",
+  "CategoryIcon": "assets/icons/categoryIcon.png",
+  "CodePath": "plugin/app.html",
+  "Type": "JavaScript",
+  "PrivateAPI": true,
+  "UUID": "com.ulanzi.ulanzistudio.a32nx",
+  "Actions": [
+    {
+      "Name": "A32NX Button",
+      "Icon": "assets/icons/actionIcon.png",
+      "PropertyInspectorPath": "property-inspector/a32nx/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "assets/icons/icon.png"
+        }
+      ],
+      "Tooltip": "A32NX key. Shows the control of the current page, or a fixed control you pick.",
+      "UUID": "com.ulanzi.ulanzistudio.a32nx.button",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": ["Keypad"],
+      "Devices": []
+    },
+    {
+      "Name": "A32NX Knob",
+      "Icon": "assets/icons/actionIcon.png",
+      "PropertyInspectorPath": "property-inspector/a32nx/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "assets/icons/icon.png"
+        }
+      ],
+      "Tooltip": "A32NX knob: rotate, press (push) and double-press (pull).",
+      "UUID": "com.ulanzi.ulanzistudio.a32nx.knob",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": ["Encoder"],
+      "Devices": [],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    }
+  ],
+  "Software": {
+    "MinVersion": "2.1.4"
+  }
+}

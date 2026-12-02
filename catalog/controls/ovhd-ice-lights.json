@@ -1,0 +1,961 @@
+[
+  {
+    "id": "ovhd.ice.eng1",
+    "panel": "Overhead / ANTI ICE",
+    "label": "ENG 1 ANTI ICE",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_1_POSITION"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 1",
+        "ANTI ICE"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_1_POSITION",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_AntiIce_Engine. No FAULT light is driven by the template.",
+    "tags": [
+      "ice"
+    ]
+  },
+  {
+    "id": "ovhd.ice.eng2",
+    "panel": "Overhead / ANTI ICE",
+    "label": "ENG 2 ANTI ICE",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "ENG 2",
+        "ANTI ICE"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_BUTTON_OVHD_ANTI_ICE_ENG_2_POSITION",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_AntiIce_Engine. No FAULT light is driven by the template.",
+    "tags": [
+      "ice"
+    ]
+  },
+  {
+    "id": "ovhd.ice.wing",
+    "panel": "Overhead / ANTI ICE",
+    "label": "WING ANTI ICE",
+    "input": "key",
+    "vars": {
+      "pos": "L:A32NX_BUTTON_OVHD_ANTI_ICE_WING_POSITION",
+      "fault": "L:A32NX_PNEU_WING_ANTI_ICE_HAS_FAULT",
+      "sel": "L:A32NX_PNEU_WING_ANTI_ICE_SYSTEM_SELECTED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "WING",
+        "ANTI ICE"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "sel"
+        }
+      ],
+      "latched": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_BUTTON_OVHD_ANTI_ICE_WING_POSITION",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "ice"
+    ]
+  },
+  {
+    "id": "ovhd.ice.probewindow",
+    "panel": "Overhead / ANTI ICE",
+    "label": "PROBE/WINDOW HEAT",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_MAN_PITOT_HEAT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "PROBE/WINDOW",
+        "HEAT"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_MAN_PITOT_HEAT",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Probes_Window_Heat. AUTO/ON semantic: ON forces heating on the ground.",
+    "tags": [
+      "ice"
+    ]
+  },
+  {
+    "id": "ovhd.ice.rainrepl_l",
+    "panel": "Overhead / ANTI ICE",
+    "label": "RAIN RPLNT L",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAIN",
+        "RPLNT L"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RAIN_REPELLENT_RIGHT_ON",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RAIN_REPELLENT_RIGHT_ON",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Source quirk: node PUSH_OVHD_RAINRPLNTL (left) writes L:A32NX_RAIN_REPELLENT_RIGHT_ON and PUSH_OVHD_RAINRPNLTR (right) writes ..._LEFT_ON. Replicated 1:1; swap if the sim shows the opposite side.",
+    "tags": [
+      "wipers"
+    ]
+  },
+  {
+    "id": "ovhd.ice.rainrepl_r",
+    "panel": "Overhead / ANTI ICE",
+    "label": "RAIN RPLNT R",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAIN",
+        "RPLNT R"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RAIN_REPELLENT_LEFT_ON",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RAIN_REPELLENT_LEFT_ON",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "See RAIN RPLNT L note about swapped var names.",
+    "tags": [
+      "wipers"
+    ]
+  },
+  {
+    "id": "ovhd.wiper.left",
+    "panel": "Overhead / WIPER",
+    "label": "WIPER LEFT",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:CIRCUIT SWITCH ON:77",
+        "unit": "Bool"
+      },
+      "pct": {
+        "name": "A:CIRCUIT POWER SETTING:77",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "WIPER",
+        "L"
+      ],
+      "positions": [
+        "OFF",
+        "SLOW",
+        "FAST"
+      ],
+      "position": "on == 0 ? 0 : (pct < 90 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+          "param": 77
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+              "param": 77
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+              "param": 77
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Model uses circuit 77 (FBW_Airbus_Wiper_Knob): toggle ON/OFF via K:ELECTRICAL_CIRCUIT_TOGGLE and set speed via two-parameter K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET (75 % slow / 100 % fast). The speed part cannot be expressed with a single-parameter event, so only OFF/ON works. SLOW/FAST display derived from power setting.",
+    "tags": [
+      "wipers"
+    ]
+  },
+  {
+    "id": "ovhd.wiper.right",
+    "panel": "Overhead / WIPER",
+    "label": "WIPER RIGHT",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:CIRCUIT SWITCH ON:80",
+        "unit": "Bool"
+      },
+      "pct": {
+        "name": "A:CIRCUIT POWER SETTING:80",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "WIPER",
+        "R"
+      ],
+      "positions": [
+        "OFF",
+        "SLOW",
+        "FAST"
+      ],
+      "position": "on == 0 ? 0 : (pct < 90 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+          "param": 80
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+              "param": 80
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+              "param": 80
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Model uses circuit 80 (FBW_Airbus_Wiper_Knob): toggle ON/OFF via K:ELECTRICAL_CIRCUIT_TOGGLE and set speed via two-parameter K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET (75 % slow / 100 % fast). The speed part cannot be expressed with a single-parameter event, so only OFF/ON works. SLOW/FAST display derived from power setting.",
+    "tags": [
+      "wipers"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.beacon",
+    "panel": "Overhead / EXT LT",
+    "label": "BEACON",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT BEACON",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "BEACON"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "BEACON_LIGHTS_SET",
+          "param": "on ? 0 : 1"
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "BEACON_LIGHTS_SET",
+          "param": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "BEACON_LIGHTS_SET",
+          "param": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Switch_LeftClick_MouseWheel TOGGLE_EVENT=BEACON_LIGHTS_SET, SIMVAR=LIGHT BEACON.",
+    "tags": [
+      "extlt"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.wing",
+    "panel": "Overhead / EXT LT",
+    "label": "WING",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT WING",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "WING"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "WING_LIGHTS_SET",
+          "param": "on ? 0 : 1"
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "WING_LIGHTS_SET",
+          "param": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "WING_LIGHTS_SET",
+          "param": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template uses WING_LIGHTS_SET with SIMVAR LIGHT WING indices 0/1.",
+    "tags": [
+      "extlt"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.strobe",
+    "panel": "Overhead / EXT LT",
+    "label": "STROBE",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT STROBE:0",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "STROBE"
+      ],
+      "positions": [
+        "OFF",
+        "AUTO",
+        "ON"
+      ],
+      "position": "on ? 2 : 0"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "STROBES_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "STROBES_TOGGLE"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "STROBES_TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "The model uses ASOBO_LIGHTING_Switch_Light_Strobe_Template TYPE=Auto (3 positions). Plain K:STROBES_TOGGLE only does OFF/ON; AUTO position not reproducible without knowing the template's variables.",
+    "tags": [
+      "extlt"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.landl",
+    "panel": "Overhead / EXT LT",
+    "label": "LAND L LDG LT",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT LANDING:2",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "LAND",
+        "L"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "LANDING_LIGHTS_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_TOGGLE"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Template FBW_Airbus_LIGHTING_Switch_Light_Landing_Template (retractable, index 2). K:LANDING_LIGHTS_TOGGLE toggles all landing lights; per-light control needs the indexed event (two params). Verify behaviour.",
+    "tags": [
+      "extlt"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.landr",
+    "panel": "Overhead / EXT LT",
+    "label": "LAND R LDG LT",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT LANDING:3",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "LAND",
+        "R"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "LANDING_LIGHTS_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_TOGGLE"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Template FBW_Airbus_LIGHTING_Switch_Light_Landing_Template (retractable, index 3). K:LANDING_LIGHTS_TOGGLE toggles all landing lights; per-light control needs the indexed event (two params). Verify behaviour.",
+    "tags": [
+      "extlt"
+    ]
+  },
+  {
+    "id": "ovhd.extlt.navlogo",
+    "panel": "Overhead / EXT LT",
+    "label": "NAV & LOGO",
+    "input": "both",
+    "vars": {
+      "pos": "B:A32NX_OVH_LIGHTS_NAV_LOGO_SW"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "NAV",
+        "& LOGO"
+      ],
+      "positions": [
+        "OFF",
+        "1",
+        "2"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "B:A32NX_OVH_LIGHTS_NAV_LOGO_SW_Inc"
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "B:A32NX_OVH_LIGHTS_NAV_LOGO_SW_Inc"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "B:A32NX_OVH_LIGHTS_NAV_LOGO_SW_Dec"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Documented input events (a32nx-input-events.md): B:A32NX_OVH_LIGHTS_NAV_LOGO_SW_{Inc,Dec,OFF,SYS_1,SYS_2,Set}. The bridge's SimConnect adapter must execute B: input events and read the B: value (type: event with a B: name). The state read assumes value 0=OFF,1=SYS 1,2=SYS 2; the doc defines the bindings but not the numeric mapping explicitly.",
+    "tags": [
+      "extlt",
+      "input-event"
+    ]
+  },
+  {
+    "id": "ovhd.intlt.seatbelts",
+    "panel": "Overhead / SIGNS",
+    "label": "SEAT BELTS",
+    "input": "both",
+    "vars": {
+      "on": {
+        "name": "A:CABIN SEATBELTS ALERT SWITCH",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "SEAT",
+        "BELTS"
+      ],
+      "positions": [
+        "OFF",
+        "ON"
+      ],
+      "position": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "CABIN_SEATBELTS_ALERT_SWITCH_TOGGLE"
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "on == 0",
+          "then": [
+            {
+              "type": "event",
+              "name": "CABIN_SEATBELTS_ALERT_SWITCH_TOGGLE"
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "on",
+          "then": [
+            {
+              "type": "event",
+              "name": "CABIN_SEATBELTS_ALERT_SWITCH_TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "ovhd.signs.nosmoking",
+    "panel": "Overhead / SIGNS",
+    "label": "NO SMOKING",
+    "input": "both",
+    "vars": {
+      "pos": "L:XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "NO",
+        "SMOKING"
+      ],
+      "positions": [
+        "ON",
+        "AUTO",
+        "OFF"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_Position",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_Position",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_NOSMOKING_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "A32NX_GT_Switch_Dummy with NUM_STATES=3; the position var is only the animation state - the cabin sign light itself reacts to the sim LIGHT_TYPE. Position order (ON/AUTO/OFF) and whether writing the L var drives the sign are unverified.",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "ovhd.signs.emerexit",
+    "panel": "Overhead / SIGNS",
+    "label": "EMER EXIT LT",
+    "input": "both",
+    "vars": {
+      "pos": "L:XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_Position"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "EMER",
+        "EXIT",
+        "LT"
+      ],
+      "positions": [
+        "ON",
+        "AUTO",
+        "OFF"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_Position",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_Position",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:XMLVAR_SWITCH_OVHD_INTLT_EMEREXIT_Position",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "A32NX_GT_Switch_Dummy with NUM_STATES=3; the position var is only the animation state - the cabin sign light itself reacts to the sim LIGHT_TYPE. Position order (ON/AUTO/OFF) and whether writing the L var drives the sign are unverified.",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "ovhd.intlt.annlt",
+    "panel": "Overhead / INT LT",
+    "label": "ANN LT",
+    "input": "both",
+    "vars": {
+      "pos": "L:A32NX_OVHD_INTLT_ANN"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ANN LT"
+      ],
+      "positions": [
+        "TEST",
+        "BRT",
+        "DIM"
+      ],
+      "position": "pos"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_INTLT_ANN",
+          "op": "set",
+          "value": "(pos + 1) % 3"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_INTLT_ANN",
+          "op": "set",
+          "value": "min(2, pos + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_INTLT_ANN",
+          "op": "set",
+          "value": "max(0, pos - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Docs: 0 = TEST, 1 = BRT, 2 = DIM.",
+    "tags": [
+      "intlt"
+    ]
+  },
+  {
+    "id": "ovhd.intlt.stbycompass",
+    "panel": "Overhead / INT LT",
+    "label": "STBY COMPASS LIGHT",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_STBY_COMPASS_LIGHT_TOGGLE"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "STBY",
+        "COMPASS"
+      ],
+      "lights": [],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_STBY_COMPASS_LIGHT_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Switch_LeftClick_MouseWheel with SIMVAR_GROUP=L; toggles L:A32NX_STBY_COMPASS_LIGHT_TOGGLE.",
+    "tags": [
+      "intlt"
+    ]
+  }
+]

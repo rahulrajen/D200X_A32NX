@@ -1,0 +1,834 @@
+[
+  {
+    "id": "ovhd.elec.bat1",
+    "panel": "Overhead / ELEC",
+    "label": "BAT 1",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_BAT_1_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_ELEC_BAT_1_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BAT",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_BAT_1_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Pressed-in = AUTO. FBW_Airbus_Battery_Master_Switch. Input toggles L:A32NX_OVHD_ELEC_BAT_n_PB_IS_AUTO.",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.gen1",
+    "panel": "Overhead / ELEC",
+    "label": "GEN 1",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:GENERAL ENG MASTER ALTERNATOR:1",
+        "unit": "Bool"
+      },
+      "fault": "L:A32NX_OVHD_ELEC_ENG_GEN_1_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GEN",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!sw"
+        }
+      ],
+      "latched": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "TOGGLE_ALTERNATOR1"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Engine_Generator_Switch: K:TOGGLE_ALTERNATOR1, state A:GENERAL ENG MASTER ALTERNATOR:1.",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.bat2",
+    "panel": "Overhead / ELEC",
+    "label": "BAT 2",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_BAT_2_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_ELEC_BAT_2_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BAT",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_BAT_2_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Pressed-in = AUTO. FBW_Airbus_Battery_Master_Switch. Input toggles L:A32NX_OVHD_ELEC_BAT_n_PB_IS_AUTO.",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.gen2",
+    "panel": "Overhead / ELEC",
+    "label": "GEN 2",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:GENERAL ENG MASTER ALTERNATOR:2",
+        "unit": "Bool"
+      },
+      "fault": "L:A32NX_OVHD_ELEC_ENG_GEN_2_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GEN",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!sw"
+        }
+      ],
+      "latched": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "TOGGLE_ALTERNATOR2"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_Engine_Generator_Switch: K:TOGGLE_ALTERNATOR2, state A:GENERAL ENG MASTER ALTERNATOR:2.",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.apugen",
+    "panel": "Overhead / ELEC",
+    "label": "APU GEN",
+    "input": "key",
+    "vars": {
+      "sw": {
+        "name": "A:APU GENERATOR SWITCH:1",
+        "unit": "Bool"
+      },
+      "fault": "L:A32NX_OVHD_ELEC_APU_GEN_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "APU",
+        "GEN"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!sw"
+        }
+      ],
+      "latched": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "APU_GENERATOR_SWITCH_TOGGLE",
+          "param": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_Airbus_APU_Generator_Switch: K:APU_GENERATOR_SWITCH_TOGGLE with index 1 as parameter.",
+    "tags": [
+      "elec",
+      "apu"
+    ]
+  },
+  {
+    "id": "ovhd.elec.extpwr",
+    "panel": "Overhead / ELEC",
+    "label": "EXT PWR",
+    "input": "key",
+    "vars": {
+      "avail": "L:A32NX_EXT_PWR_AVAIL:1",
+      "on": "L:A32NX_OVHD_ELEC_EXT_PWR_PB_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "EXT",
+        "PWR"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "AVAIL",
+          "color": "green",
+          "on": "avail && !on"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "blue",
+          "on": "avail && on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "avail",
+          "then": [
+            {
+              "type": "lvar",
+              "name": "L:A32NX_OVHD_ELEC_EXT_PWR_PB_IS_ON",
+              "op": "toggle"
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Toggle only has an effect while external power is available (same guard as the model).",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.commercial",
+    "panel": "Overhead / ELEC",
+    "label": "COMMERCIAL",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_COMMERCIAL_PB_IS_ON"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "COMMERCIAL"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_COMMERCIAL_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Pressed-in (IS_ON) = commercial on; OFF light when released.",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.galycab",
+    "panel": "Overhead / ELEC",
+    "label": "GALLEY & CAB",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_GALY_AND_CAB_PB_IS_AUTO",
+      "fault": "L:A32NX_OVHD_ELEC_GALY_AND_CAB_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GALLEY",
+        "& CAB"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_GALY_AND_CAB_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.bustie",
+    "panel": "Overhead / ELEC",
+    "label": "BUS TIE",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_BUS_TIE_PB_IS_AUTO"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "BUS",
+        "TIE"
+      ],
+      "lights": [
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_BUS_TIE_PB_IS_AUTO",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.acessfeed",
+    "panel": "Overhead / ELEC",
+    "label": "AC ESS FEED",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_ELEC_AC_ESS_FEED_PB_IS_NORMAL",
+      "fault": "L:A32NX_OVHD_ELEC_AC_ESS_FEED_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "AC ESS",
+        "FEED"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "ALTN",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_AC_ESS_FEED_PB_IS_NORMAL",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.elec.idg1",
+    "panel": "Overhead / ELEC",
+    "label": "IDG 1 DISCONNECT",
+    "input": "key",
+    "vars": {
+      "fault": "L:A32NX_OVHD_ELEC_IDG_1_PB_HAS_FAULT",
+      "rel": "L:A32NX_OVHD_ELEC_IDG_1_PB_IS_RELEASED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IDG",
+        "1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        }
+      ],
+      "latched": "rel"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_IDG_1_PB_IS_RELEASED",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "GUARDED / irreversible: FBW_Covered_Push_Toggle. The cover is not modelled here, a press disconnects the IDG immediately.",
+    "tags": [
+      "elec",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.elec.idg2",
+    "panel": "Overhead / ELEC",
+    "label": "IDG 2 DISCONNECT",
+    "input": "key",
+    "vars": {
+      "fault": "L:A32NX_OVHD_ELEC_IDG_2_PB_HAS_FAULT",
+      "rel": "L:A32NX_OVHD_ELEC_IDG_2_PB_IS_RELEASED"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "IDG",
+        "2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        }
+      ],
+      "latched": "rel"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_ELEC_IDG_2_PB_IS_RELEASED",
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "GUARDED / irreversible: FBW_Covered_Push_Toggle. The cover is not modelled here, a press disconnects the IDG immediately.",
+    "tags": [
+      "elec",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.emerelec.gen1line",
+    "panel": "Overhead / EMER ELEC PWR",
+    "label": "GEN 1 LINE",
+    "input": "key",
+    "vars": {
+      "st": "L:A32NX_OVHD_EMER_ELEC_GEN_1_LINE_PB_IS_ON",
+      "fault": "L:A32NX_OVHD_EMER_ELEC_GEN_1_LINE_PB_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GEN 1",
+        "LINE"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        },
+        {
+          "pos": "bottom",
+          "label": "OFF",
+          "color": "white",
+          "on": "!st"
+        }
+      ],
+      "latched": "st"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_EMER_ELEC_GEN_1_LINE_PB_IS_ON",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Pressed-in = ON (normal).",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.emerelec.rat_emergen",
+    "panel": "Overhead / EMER ELEC PWR",
+    "label": "RAT & EMER GEN",
+    "input": "key",
+    "vars": {
+      "fault": "L:A32NX_OVHD_EMER_ELEC_RAT_AND_EMER_GEN_HAS_FAULT"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAT &",
+        "EMER GEN"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "FAULT",
+          "color": "amber",
+          "on": "fault"
+        }
+      ]
+    },
+    "inputs": {},
+    "confidence": "doc",
+    "notes": "Annunciator only (DUMMY_BUTTON).",
+    "tags": [
+      "elec"
+    ]
+  },
+  {
+    "id": "ovhd.emerelec.manon",
+    "panel": "Overhead / EMER ELEC PWR",
+    "label": "RAT MAN ON",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "RAT",
+        "MAN ON"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_EMER_ELEC_RAT_AND_EMER_GEN_IS_PRESSED",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_EMER_ELEC_RAT_AND_EMER_GEN_IS_PRESSED",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "Guarded momentary; cover not modelled.",
+    "tags": [
+      "elec",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.emerelec.gentest",
+    "panel": "Overhead / EMER ELEC PWR",
+    "label": "EMER GEN TEST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "GEN",
+        "TEST"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EMERELECPWR_GEN_TEST",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EMERELECPWR_GEN_TEST",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Guarded; template sets the var to 1 on press only (the model resets it). Release writes 0, which may be harmless or wrong - check in sim.",
+    "tags": [
+      "elec",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.evac.command",
+    "panel": "Overhead / EVAC",
+    "label": "EVAC COMMAND",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_EVAC_COMMAND_TOGGLE"
+    },
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "EVAC",
+        "CMD"
+      ],
+      "lights": [
+        {
+          "pos": "top",
+          "label": "ON",
+          "color": "red",
+          "on": "!on",
+          "flash": "!on"
+        },
+        {
+          "pos": "bottom",
+          "label": "ON",
+          "color": "white",
+          "on": "!on"
+        }
+      ],
+      "latched": "on"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_EVAC_HORN",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EVAC_COMMAND_TOGGLE",
+          "op": "toggle"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Guarded. Lights follow template SEQ1 (flashing) / SEQ2 on !toggle; semantics of the toggle (inverted animation) unverified.",
+    "tags": [
+      "evac",
+      "guarded"
+    ]
+  },
+  {
+    "id": "ovhd.evac.horn",
+    "panel": "Overhead / EVAC",
+    "label": "HORN SHUT OFF",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "pb",
+      "legend": [
+        "HORN",
+        "SHUT OFF"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_EVAC_HORN",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "release": [
+        {
+          "type": "lvar",
+          "name": "L:PUSH_OVHD_EVAC_HORN",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Template sets L:PUSH_OVHD_EVAC_HORN=1 on press only.",
+    "tags": [
+      "evac"
+    ]
+  },
+  {
+    "id": "ovhd.evac.capt",
+    "panel": "Overhead / EVAC",
+    "label": "EVAC CAPT/CAPT&PURS",
+    "input": "both",
+    "vars": {
+      "sw": "L:A32NX_EVAC_CAPT_TOGGLE"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "EVAC",
+        "CAPT"
+      ],
+      "positions": [
+        "CAPT",
+        "CAPT & PURS"
+      ],
+      "position": "sw"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EVAC_CAPT_TOGGLE",
+          "op": "toggle"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EVAC_CAPT_TOGGLE",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_EVAC_CAPT_TOGGLE",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "tags": [
+      "evac"
+    ]
+  }
+]
