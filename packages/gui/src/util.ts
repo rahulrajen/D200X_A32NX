@@ -28,7 +28,7 @@ export function describeAction(a: unknown): string {
   if (!x || typeof x !== "object") return String(a);
   switch (x.type) {
     case "event":
-      return `event ${x.name}${x.param !== undefined ? `(${x.param})` : ""}`;
+      return `event ${x.name}${x.param !== undefined ? `(${[x.param, ...(x.params ?? [])].join(", ")})` : ""}`;
     case "lvar":
       return x.op === "set" ? `set ${x.name} = ${x.value}` : `toggle ${x.name}`;
     case "calc":
@@ -102,6 +102,23 @@ export const ACTION_KINDS: Array<keyof NonNullable<ControlDef["inputs"]>> = [
   "pull",
   "long",
 ];
+
+/** Split on commas that are not inside parentheses (so min(a,b) stays one expression). */
+export function splitTopLevel(s: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of s) {
+    if (ch === "(") depth++;
+    if (ch === ")") depth = Math.max(0, depth - 1);
+    if (ch === "," && depth === 0) {
+      out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter((x) => x !== "");
+}
 
 export const slug = (s: string) =>
   s

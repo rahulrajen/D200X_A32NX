@@ -53,3 +53,13 @@ Plain-SimConnect assumptions worth watching in the logs (`data/logs/bridge.log`,
 1. `a32nx-d200x-diagnostics.json` (Dashboard → Download diagnostics)
 2. `data/logs/bridge.log`
 3. A line per failing control: what you pressed, what happened in the cockpit.
+
+## Opening the GUI from another PC
+
+`start.bat` starts the bridge in LAN mode and prints the address, e.g. `http://192.168.1.20:7878`. Open it from any browser on the same network. If it does not load, allow Node.js through Windows Firewall (private network) or run `npm start -- --lan` and check the printed address.
+
+## If keys show the wrong icon or stop responding
+
+1. GUI → Dashboard → **Panic: restore defaults** (resets the layout to auto, un-pins every key, goes to the FCU page).
+2. Still wrong: close the bridge, delete `data/layout.json` (a saved custom layout from earlier GUI experiments), start it again.
+3. Send the diagnostics file and `data/logs/bridge.log`.

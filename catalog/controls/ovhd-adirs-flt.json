@@ -10,8 +10,8 @@
     "icon": {
       "kind": "selector",
       "legend": [
-        "IR",
-        "1"
+        "IR 1",
+        "MODE"
       ],
       "positions": [
         "OFF",
@@ -153,8 +153,8 @@
     "icon": {
       "kind": "selector",
       "legend": [
-        "IR",
-        "2"
+        "IR 2",
+        "MODE"
       ],
       "positions": [
         "OFF",
@@ -296,8 +296,8 @@
     "icon": {
       "kind": "selector",
       "legend": [
-        "IR",
-        "3"
+        "IR 3",
+        "MODE"
       ],
       "positions": [
         "OFF",

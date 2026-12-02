@@ -33,6 +33,8 @@ export interface AppState {
   history: Record<string, number[]>;
   icons: Record<string, { svg: string; controlId: string | null }>;
   events: EventRec[];
+  /** transient message shown as a toast */
+  notice: { id: number; text: string; kind: "info" | "warn" | "error" } | null;
 }
 
 const initial: AppState = {
@@ -47,6 +49,7 @@ const initial: AppState = {
   history: {},
   icons: {},
   events: [],
+  notice: null,
 };
 
 let state: AppState = initial;
@@ -54,6 +57,16 @@ const listeners = new Set<() => void>();
 let scheduled = false;
 
 export const getState = () => state;
+
+let noticeId = 0;
+/** Show a toast. Used for anything the user must not miss (e.g. an action that was NOT sent). */
+export function notify(text: string, kind: "info" | "warn" | "error" = "info"): void {
+  const id = ++noticeId;
+  update(() => ({ notice: { id, text, kind } }));
+  setTimeout(() => {
+    if (state.notice?.id === id) update(() => ({ notice: null }));
+  }, kind === "error" ? 8000 : 4500);
+}
 
 /** Update state; notifications are coalesced per animation frame. */
 export function update(fn: (s: AppState) => Partial<AppState>): void {

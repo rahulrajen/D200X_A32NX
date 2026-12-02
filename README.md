@@ -4,7 +4,7 @@ Control the **FlyByWire A32NX** in **MSFS 2020** from an **Ulanzi D200X** with i
 cockpit state: pushbutton light bars glow when the sim says they are lit, FCU knobs show the live
 SPD / HDG / ALT / V/S values with dashes and managed dots, switches show their true position.
 
-* 237 controls: FCU, EFIS (both sides), glareshield, the whole overhead, ECAM control panel, pedestal, instrument panel. (No MCDU.)
+* 312 controls: FCU, EFIS (both sides), glareshield, the whole overhead, ECAM control panel, pedestal, instrument panel. (No MCDU.)
 * Knobs: rotate, **press = push**, **double-press = pull** (FCU SPD/HDG/ALT/V/S, EFIS baro).
 * Keys are real momentary buttons: press-and-hold sends *press* on key-down and *release* on key-up.
 * A web GUI to map, debug and fix everything (device view, layout editor, control editor, variable explorer, console, health checks).
@@ -78,7 +78,7 @@ The GUI *Device* tab lets you press and turn everything with the mouse.
 | `packages/bridge` | The bridge: SimConnect + mock sim adapters, engine, WebSocket/HTTP server |
 | `packages/gui` | The web GUI (Preact, built into `packages/bridge/public`) |
 | `plugin/com.ulanzi.a32nx.ulanziPlugin` | The Ulanzi Studio plugin |
-| `catalog/controls/*.json` | All 237 control definitions (data, no code) |
+| `catalog/controls/*.json` | All 312 control definitions (data, no code) |
 | `docs/` | Architecture, testing guide, catalog guide, icon sheet |
 | `scripts/` | Installer, fake Studio, catalog validator/generator, icon tools |
 
@@ -93,12 +93,12 @@ The GUI *Device* tab lets you press and turn everything with the mouse.
 | `npm run icon-sheet` | render `docs/icon-sheet.html` with every icon in off/on state |
 | `npm run install:plugin` | install the plugin into Ulanzi Studio (`-- --link` for development, `-- --target <dir>` to override) |
 
-Bridge options: `--mock`, `--port 7878`, `--host 127.0.0.1`, `--data <dir>`, `--simconnect-host <ip> --simconnect-port <port>`, `--debug`. The bridge has no authentication; keep it on localhost unless you trust your network.
+Bridge options: `--mock`, `--port 7878`, `--lan` (open the GUI from other PCs; `start.bat` uses it), `--host 127.0.0.1`, `--data <dir>`, `--simconnect-host <ip> --simconnect-port <port>`, `--debug`. The bridge has no authentication. With `--lan` anyone on your network can open the GUI and control the aircraft, so only use it on a trusted network (the Studio plugin connection itself is always restricted to the local PC). On startup the bridge prints the `http://<your-ip>:7878` address; Windows Firewall may ask to allow Node.js on private networks.
 
 ## Honest limitations
 
 * Not every control can be driven by plain SimConnect. `B:` input events and `H:` events/calculator code are supported (the latter through the MobiFlight WASM module, experimental). Two-parameter `K:2:` events are not.
 * Guarded switches (IDG disconnect, fire agents, RAT) fire without their guard.
-* 14 controls are marked `guess` and 132 `source` (derived from FBW's source, not yet confirmed in the sim). The GUI shows the confidence per control; mark controls *tested* once you have verified them.
+* 16 controls are marked `guess` and 194 `source` (derived from FBW source, not yet confirmed in the sim); none is marked `tested` yet. The GUI shows the confidence per control; mark controls *tested* once you have verified them.
 
 Not affiliated with FlyByWire Simulations, Microsoft or Ulanzi. MIT licensed.

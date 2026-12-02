@@ -41,6 +41,8 @@ export function validateControl(c: ControlDef): string[] {
       case "event":
         if (!a.name) err(`${label}: event without name`);
         checkExpr(`${label}.param`, a.param);
+        if (a.params && (!Array.isArray(a.params) || a.params.length > 4)) err(`${label}: params must be an array of at most 4`);
+        a.params?.forEach((x, k) => checkExpr(`${label}.params[${k}]`, x));
         break;
       case "lvar":
         if (!a.name) err(`${label}: lvar without name`);

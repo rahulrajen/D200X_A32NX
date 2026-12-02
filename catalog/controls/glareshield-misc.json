@@ -11,7 +11,7 @@
       "kind": "master",
       "legend": [
         "MASTER",
-        "WARN"
+        "WARN L"
       ],
       "lights": [
         {
@@ -58,7 +58,7 @@
       "kind": "master",
       "legend": [
         "MASTER",
-        "CAUT"
+        "CAUT L"
       ],
       "lights": [
         {
@@ -105,7 +105,7 @@
       "kind": "master",
       "legend": [
         "AUTO",
-        "LAND"
+        "LAND L"
       ],
       "lights": [
         {
@@ -193,7 +193,8 @@
     "icon": {
       "kind": "fcu-button",
       "legend": [
-        "CHR"
+        "CHR",
+        "L"
       ]
     },
     "inputs": {
@@ -223,7 +224,7 @@
       "kind": "pb",
       "legend": [
         "ATC",
-        "MSG"
+        "MSG L"
       ],
       "lights": [
         {
@@ -262,7 +263,7 @@
       "kind": "master",
       "legend": [
         "MASTER",
-        "WARN"
+        "WARN R"
       ],
       "lights": [
         {
@@ -309,7 +310,7 @@
       "kind": "master",
       "legend": [
         "MASTER",
-        "CAUT"
+        "CAUT R"
       ],
       "lights": [
         {
@@ -356,7 +357,7 @@
       "kind": "master",
       "legend": [
         "AUTO",
-        "LAND"
+        "LAND R"
       ],
       "lights": [
         {
@@ -444,7 +445,8 @@
     "icon": {
       "kind": "fcu-button",
       "legend": [
-        "CHR"
+        "CHR",
+        "R"
       ]
     },
     "inputs": {
@@ -474,7 +476,7 @@
       "kind": "pb",
       "legend": [
         "ATC",
-        "MSG"
+        "MSG R"
       ],
       "lights": [
         {

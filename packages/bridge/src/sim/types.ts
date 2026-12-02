@@ -22,7 +22,7 @@ export interface SimAdapter extends EventEmitter {
   /** Write an L: or A: variable. Resolves when the write was sent (not when applied). */
   write(v: ParsedVar, value: number): Promise<void>;
   /** Fire a (custom) client event, e.g. `A32NX.FCU_HDG_PUSH`. */
-  fire(eventName: string, param: number | undefined): Promise<void>;
+  fire(eventName: string, param: number | undefined, extra?: number[]): Promise<void>;
   /** Execute RPN calculator code (MobiFlight WASM). Rejects if unsupported. */
   calc(code: string): Promise<void>;
   /** Extra information for the diagnostics bundle. */

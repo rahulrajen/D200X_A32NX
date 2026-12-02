@@ -1,4 +1,4 @@
-import { render } from "preact";
+import { Component, render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Console } from "./views/Console";
 import { Controls } from "./views/Controls";
@@ -8,6 +8,7 @@ import { LayoutEditor } from "./views/LayoutEditor";
 import { Settings } from "./views/Settings";
 import { Vars } from "./views/Vars";
 import { runChecks } from "./health";
+import { switchSim } from "./actions";
 import { useStore } from "./store";
 import { connect } from "./ws";
 
@@ -20,6 +21,29 @@ const TABS = [
   { id: "console", label: "Console" },
   { id: "settings", label: "Settings" },
 ] as const;
+
+/** A crash in one view must never blank the whole GUI. */
+class Boundary extends Component<{ children: ComponentChildren; resetKey: string }, { err: Error | null }> {
+  state = { err: null as Error | null };
+  componentDidCatch(err: Error) {
+    console.error("view crashed", err);
+    this.setState({ err });
+  }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.err) this.setState({ err: null });
+  }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div class="card crash" role="alert">
+        <h3>This view crashed</h3>
+        <p class="bad">{String(this.state.err.message || this.state.err)}</p>
+        <p class="muted">Nothing was sent or saved by this. Go to another tab, or retry.</p>
+        <button type="button" onClick={() => this.setState({ err: null })}>Retry</button>
+      </div>
+    );
+  }
+}
 
 function useRoute(): [string, string | undefined] {
   const parse = () => {
@@ -77,15 +101,28 @@ function App() {
           {s.everConnected ? "Bridge offline — reconnecting…" : "Connecting to bridge…"} Values shown may be stale.
         </div>
       )}
+      {s.connected && s.bridge?.mockMode && (
+        <div class="mockbar" role="status">
+          MOCK simulator is active: nothing here reaches MSFS.
+          <button type="button" class="sm" onClick={() => switchSim("simconnect")}>Use real SimConnect</button>
+        </div>
+      )}
       <main>
-        {tab === "dashboard" && <Dashboard />}
-        {tab === "device" && <Device />}
-        {tab === "layout" && <LayoutEditor />}
-        {tab === "controls" && <Controls param={param} />}
-        {tab === "vars" && <Vars />}
-        {tab === "console" && <Console />}
-        {tab === "settings" && <Settings />}
+        <Boundary resetKey={tab}>
+          {tab === "dashboard" && <Dashboard />}
+          {tab === "device" && <Device />}
+          {tab === "layout" && <LayoutEditor />}
+          {tab === "controls" && <Controls param={param} />}
+          {tab === "vars" && <Vars />}
+          {tab === "console" && <Console />}
+          {tab === "settings" && <Settings />}
+        </Boundary>
       </main>
+      {s.notice && (
+        <div class={"toast " + s.notice.kind} role="status" aria-live="polite">
+          {s.notice.text}
+        </div>
+      )}
     </>
   );
 }

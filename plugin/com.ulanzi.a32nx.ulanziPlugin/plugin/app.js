@@ -10,7 +10,7 @@
  * Bridge address can be changed through Studio global settings: { "bridgeUrl": "ws://host:7878/plugin" }.
  */
 const PLUGIN_UUID = 'com.ulanzi.ulanzistudio.a32nx';
-const PLUGIN_VERSION = '0.1.0';
+const PLUGIN_VERSION = "0.1.1";
 const DEFAULT_BRIDGE = 'ws://127.0.0.1:7878/plugin';
 const ICON_PX = 196;
 
@@ -188,7 +188,8 @@ $UD.onParamFromPlugin((jsn) => {
 $UD.onSetActive((jsn) => {
   const s = slots[jsn.context];
   if (!s) return;
-  s.active = !!jsn.active;
+  // missing/unknown field must NOT deactivate the key
+  s.active = !(jsn.active === false || jsn.active === 0 || jsn.active === 'false' || jsn.active === '0');
   if (s.active) delete lastSvg[jsn.context]; // page/profile switched back: redraw
   sendSlot(s);
 });
@@ -251,25 +252,44 @@ $UD.onSendToPlugin((jsn) => {
 });
 
 // ---------------------------------------------------------------- icons: SVG -> PNG
-const lastSvg = {};
-const pending = {};
+// Per slot we remember what is currently shown (applied) and the newest request (pending).
+// The newest request always wins; an identical-to-applied request cancels a stale pending one.
+const lastSvg = {}; // context -> svg currently shown on the device
+const pending = {}; // context -> newest svg not yet applied
 let pumping = false;
 const canvas = document.createElement('canvas');
-canvas.width = canvas.height = ICON_PX;
 const g = canvas.getContext('2d');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const inflight = {}; // context -> true while an icon is being rasterised
 
 function queueIcon(context, svg) {
-  if (lastSvg[context] === svg) return;
+  if (lastSvg[context] === svg && !inflight[context]) {
+    delete pending[context]; // device already shows exactly this: drop any obsolete pending request
+    return;
+  }
   pending[context] = svg;
   if (!pumping) pump();
 }
 
+/** Square key icons are drawn at ICON_PX; dial (126x140) icons at 2x for sharp text. */
+function sizeFor(svg) {
+  const m = /<svg[^>]*\swidth="(\d+)"[^>]*\sheight="(\d+)"/.exec(svg.slice(0, 400));
+  const w = m ? Number(m[1]) : 144;
+  const h = m ? Number(m[2]) : 144;
+  const k = w === h ? ICON_PX / w : 2;
+  return { w: Math.round(w * k), h: Math.round(h * k) };
+}
+
 function rasterise(svg) {
+  const { w, h } = sizeFor(svg);
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      g.clearRect(0, 0, ICON_PX, ICON_PX);
-      g.drawImage(img, 0, 0, ICON_PX, ICON_PX);
+      canvas.width = w;
+      canvas.height = h;
+      g.clearRect(0, 0, w, h);
+      g.drawImage(img, 0, 0, w, h);
       resolve(canvas.toDataURL('image/png'));
     };
     img.onerror = () => reject(new Error('SVG decode failed'));
@@ -287,11 +307,17 @@ async function pump() {
       const svg = pending[ctx];
       delete pending[ctx];
       if (!slots[ctx]) continue;
+      if (lastSvg[ctx] === svg) continue; // already shown
       try {
+        inflight[ctx] = true;
         const png = await rasterise(svg);
+        inflight[ctx] = false;
+        if (pending[ctx]) continue; // a newer request arrived meanwhile: this one is stale
         lastSvg[ctx] = svg;
         $UD.setBaseDataIcon(ctx, png);
+        await sleep(10); // be gentle with Studio: bursts of icons can be dropped
       } catch (e) {
+        inflight[ctx] = false;
         log('error', 'Icon rasterise failed: ' + e.message);
       }
     }

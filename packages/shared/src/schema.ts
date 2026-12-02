@@ -46,7 +46,16 @@ export type Action =
    * `A32NX.FCU_HDG_PUSH`; standard sim events like `TOGGLE_NAV_LIGHTS` are also fine.
    * `param` may be a number or an Expr string evaluated against current vars.
    */
-  | { type: "event"; name: string; param?: number | Expr }
+  | {
+      type: "event";
+      name: string;
+      param?: number | Expr;
+      /**
+       * Extra parameters for events that take several values (like `K:2:` style events, e.g.
+       * `STROBES_SET` with an index). Sent after `param` as data1..data4 (max 4).
+       */
+      params?: (number | Expr)[];
+    }
   /** Write an L: variable. `value` may be a number or an Expr. */
   | { type: "lvar"; name: string; op: "set"; value: number | Expr }
   /** Toggle an L: variable between 0 and 1 based on its current value. */

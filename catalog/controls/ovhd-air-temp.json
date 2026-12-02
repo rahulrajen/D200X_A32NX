@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ovhd.air.temp_ckpt",
+    "panel": "Overhead / AIR COND",
+    "label": "COCKPIT TEMP",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_OVHD_COND_CKPT_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "CKPT",
+        "TEMP"
+      ],
+      "value": {
+        "expr": "v * 0.04 + 18",
+        "format": "%.0f",
+        "unit": "°C"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_CKPT_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(300, v + 10)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_CKPT_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, v - 10)"
+        }
+      ],
+      "push": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_CKPT_SELECTOR_KNOB",
+          "op": "set",
+          "value": 150
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "A32NX_OVHD_COND_CKPT_SELECTOR_KNOB (docs: °C = value * 0.04 + 18, FBW_AIRLINER_Aircond_Knob_Template range 0..300, SET_CODE writes the L var). Rotate = ~0.4 °C, press = 24 °C."
+  },
+  {
+    "id": "ovhd.air.temp_fwd",
+    "panel": "Overhead / AIR COND",
+    "label": "FWD CABIN TEMP",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_OVHD_COND_FWD_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "FWD",
+        "CABIN"
+      ],
+      "value": {
+        "expr": "v * 0.04 + 18",
+        "format": "%.0f",
+        "unit": "°C"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_FWD_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(300, v + 10)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_FWD_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, v - 10)"
+        }
+      ],
+      "push": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_FWD_SELECTOR_KNOB",
+          "op": "set",
+          "value": 150
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "A32NX_OVHD_COND_FWD_SELECTOR_KNOB (docs: °C = value * 0.04 + 18, FBW_AIRLINER_Aircond_Knob_Template range 0..300, SET_CODE writes the L var). Rotate = ~0.4 °C, press = 24 °C."
+  },
+  {
+    "id": "ovhd.air.temp_aft",
+    "panel": "Overhead / AIR COND",
+    "label": "AFT CABIN TEMP",
+    "input": "dial",
+    "vars": {
+      "v": "L:A32NX_OVHD_COND_AFT_SELECTOR_KNOB"
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "AFT",
+        "CABIN"
+      ],
+      "value": {
+        "expr": "v * 0.04 + 18",
+        "format": "%.0f",
+        "unit": "°C"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_AFT_SELECTOR_KNOB",
+          "op": "set",
+          "value": "min(300, v + 10)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_AFT_SELECTOR_KNOB",
+          "op": "set",
+          "value": "max(0, v - 10)"
+        }
+      ],
+      "push": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_OVHD_COND_AFT_SELECTOR_KNOB",
+          "op": "set",
+          "value": 150
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "A32NX_OVHD_COND_AFT_SELECTOR_KNOB (docs: °C = value * 0.04 + 18, FBW_AIRLINER_Aircond_Knob_Template range 0..300, SET_CODE writes the L var). Rotate = ~0.4 °C, press = 24 °C."
+  }
+]

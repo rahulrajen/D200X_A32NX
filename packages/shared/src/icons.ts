@@ -17,6 +17,8 @@ export interface RenderOpts {
   pressed?: boolean;
   /** Show a debug badge with this text (e.g. slot id) in the corner. */
   badge?: string;
+  /** Render for a D200X knob display (126x140, large numbers) instead of a square key. */
+  dial?: boolean;
 }
 
 const W = 144;
@@ -68,7 +70,7 @@ function defs(): string {
 function frame(inner: string, opts: RenderOpts, disabled = false): string {
   const badge = opts.badge
     ? `<rect x="0" y="0" width="${Math.max(24, opts.badge.length * 8 + 8)}" height="16" fill="#000" opacity=".6"/>` +
-      text(opts.badge, Math.max(24, opts.badge.length * 8 + 8) / 2, 12, 11, "#9aa", 'font-weight="400"')
+      text(opts.badge, Math.max(24, opts.badge.length * 8 + 8) / 2, 12, 11, "#9aa")
     : "";
   const offline = opts.offline
     ? `<rect width="${W}" height="${W}" fill="#000" opacity=".45"/><circle cx="130" cy="14" r="6" fill="#ff3232"/>`
@@ -180,7 +182,7 @@ function renderSwitch(c: ControlDef, scope: Scope, opts: RenderOpts): string {
   pos.forEach((p, i) => {
     const f = pos.length === 1 ? 0.5 : i / (pos.length - 1);
     const y = top + 14 + f * (bot - top - 28) + 5;
-    inner += text(p, 24, y, fit(p, 34, 14), i === idx ? "#ffffff" : "#6b717b", 'text-anchor="middle"');
+    inner += text(p, 24, y, fit(p, 34, 14), i === idx ? "#ffffff" : "#6b717b");
   });
   if (c.icon.lights?.length) {
     c.icon.lights.forEach((l, i) => {
@@ -258,6 +260,7 @@ function renderNav(c: ControlDef, _scope: Scope, opts: RenderOpts): string {
 }
 
 export function renderControlIcon(c: ControlDef, scope: Scope, opts: RenderOpts = {}): string {
+  if (opts.dial) return renderDial(c, scope, opts);
   switch (c.icon.kind) {
     case "pb":
       return renderPb(c, scope, opts);
@@ -299,5 +302,45 @@ export function renderMissing(id: string, opts: RenderOpts = {}): string {
 export function varsOfControl(c: ControlDef): { alias: string; name: string; unit?: string }[] {
   return Object.entries(c.vars).map(([alias, v]) =>
     typeof v === "string" ? { alias, name: v } : { alias, name: v.name, unit: v.unit },
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Dial (D200X knob display) icons: 126 x 140 canvas, big numbers, no extra chrome.
+// ---------------------------------------------------------------------------
+
+const DW = 126;
+const DH = 140;
+
+function dialFrame(inner: string, opts: RenderOpts): string {
+  const offline = opts.offline
+    ? `<rect width="${DW}" height="${DH}" fill="#000" opacity=".45"/><circle cx="112" cy="12" r="5" fill="#ff3232"/>`
+    : "";
+  const pressed = opts.pressed
+    ? `<rect x="2" y="2" width="${DW - 4}" height="${DH - 4}" rx="10" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`
+    : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DW} ${DH}" width="${DW}" height="${DH}">${defs()}<rect width="${DW}" height="${DH}" fill="#0d0f12"/>${inner}${pressed}${offline}</svg>`;
+}
+
+function renderDial(c: ControlDef, scope: Scope, opts: RenderOpts): string {
+  const k = c.icon.kind;
+  if (k === "fcu-knob" || k === "baro-knob" || k === "readout") {
+    const { s, managed } = valueText(c, scope);
+    const col = LIT[c.icon.value?.color ?? (k === "readout" ? "green" : "amber")];
+    const lcd = c.icon.value?.color || k === "readout" ? col : LCD;
+    let inner = `<rect x="3" y="3" width="${DW - 6}" height="${DH - 6}" rx="10" fill="#14161a" stroke="#000" stroke-width="2"/>`;
+    inner += legendLines([c.icon.legend.join(" ")], DW / 2, 21, c.icon.legendColor ?? "#e8ecf1", 112, 20, 22);
+    inner += `<rect x="8" y="36" width="${DW - 16}" height="78" rx="8" fill="#050607" stroke="#2a2d33" stroke-width="2"/>`;
+    const size = Math.min(60, Math.floor(106 / (Math.max(1, s.length) * 0.6)));
+    inner += text(s, DW / 2, 75 + size * 0.36, size, lcd, "", MONO);
+    if (managed) inner += `<circle cx="${DW - 20}" cy="49" r="6" fill="${lcd}" filter="url(#glow)"/>`;
+    if (c.icon.value?.unit) inner += text(c.icon.value.unit, DW / 2, 132, 13, "#8b929c");
+    return dialFrame(inner, opts);
+  }
+  // any other control kind on a dial slot: centre the square icon
+  const square = renderControlIcon(c, scope, { ...opts, dial: false });
+  return dialFrame(
+    `<svg x="0" y="7" width="${DW}" height="${DW}" viewBox="0 0 ${W} ${W}">${square.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>`,
+    { ...opts, pressed: false, offline: opts.offline },
   );
 }

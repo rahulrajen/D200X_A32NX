@@ -1,5 +1,7 @@
+import { renderControlIcon, type ControlDef } from "@a32nx-d200x/shared";
 import { controlMap, type AppState } from "./store";
 import { send } from "./ws";
+import { switchSim, unpinSlots } from "./actions";
 import { describeAction } from "./util";
 
 export type Severity = "error" | "warn" | "info" | "ok";
@@ -13,6 +15,36 @@ export interface Check {
   items?: string[];
   button?: { label: string; run: () => void };
   link?: { label: string; href: string };
+}
+
+let iconCheckFor: ControlDef[] | null = null;
+let iconCheckResult: string[] = [];
+/**
+ * Render every control (key and knob-display variants, every variable all-0 / all-1) and parse the
+ * SVG strictly as XML, exactly like the plugin's image decoder does. An SVG that fails here makes
+ * the plugin keep the previous icon on the key, i.e. a wrong icon on the device.
+ */
+function invalidIcons(controls: ControlDef[]): string[] {
+  if (iconCheckFor === controls) return iconCheckResult;
+  iconCheckFor = controls;
+  const bad = new Set<string>();
+  const parser = new DOMParser();
+  for (const c of controls) {
+    for (const v of [0, 1]) {
+      for (const dial of [false, true]) {
+        try {
+          const scope = Object.fromEntries(Object.keys(c.vars).map((a) => [a, v]));
+          const svg = renderControlIcon(c, scope, { dial });
+          const doc = parser.parseFromString(svg, "image/svg+xml");
+          if (doc.getElementsByTagName("parsererror").length) bad.add(`${c.id}  (${dial ? "knob display" : "key"}, vars=${v})`);
+        } catch (e) {
+          bad.add(`${c.id}  render error: ${(e as Error).message}`);
+        }
+      }
+    }
+  }
+  iconCheckResult = [...bad];
+  return iconCheckResult;
 }
 
 /** Client-side health checks. Pure function of the app state. */
@@ -42,7 +74,7 @@ export function runChecks(s: AppState): Check[] {
       sev: "info",
       title: "Running against the MOCK simulator",
       detail: "Values are simulated. Switch to the real simulator when MSFS is running.",
-      button: { label: "Use real SimConnect", run: () => send({ type: "set-sim", mode: "simconnect" }) },
+      button: { label: "Use real SimConnect", run: () => switchSim("simconnect") },
     });
   else
     out.push({
@@ -52,6 +84,32 @@ export function runChecks(s: AppState): Check[] {
       detail: b.sim.detail,
       fix: "Start MSFS 2020 and load the FlyByWire A32NX into a flight (not just the main menu). If the sim runs on another PC start the bridge with --simconnect-host <ip> --simconnect-port <port> and allow SimConnect through the firewall. Check the Console for 'simconnect' messages.",
       button: { label: "Open console", run: () => (location.hash = "#/console") },
+    });
+
+  // pinned slots / custom layout
+  const pinned = b.slots.filter((x) => x.fixedControl);
+  if (pinned.length)
+    out.push({
+      id: "pinned",
+      sev: "warn",
+      title: `${pinned.length} slot(s) are pinned to a fixed control`,
+      detail: "Pinned keys ignore page changes, so they keep showing/doing the same thing on every page.",
+      fix: "Un-pin them if that is not what you want (Device tab → 'follow page'), or use the button.",
+      items: pinned.map((x) => `${x.id} → ${x.fixedControl}`),
+      button: {
+        label: "Unpin all",
+        run: () => {
+          if (confirm("Un-pin all slots so they follow the page layout again?")) unpinSlots(pinned.map((x) => x.id));
+        },
+      },
+    });
+  if (!/\(auto\)\s*$/.test(b.layoutName))
+    out.push({
+      id: "custom-layout",
+      sev: "info",
+      title: `A saved custom layout is active ("${b.layoutName}")`,
+      detail: "It does not adapt to new keys/knobs or catalog changes. If keys look wrong or empty, delete it.",
+      link: { label: "Layout editor", href: "#/layout" },
     });
 
   // plugin
@@ -108,6 +166,18 @@ export function runChecks(s: AppState): Check[] {
     });
   else if (Object.keys(s.vars).length)
     out.push({ id: "vars-never", sev: "ok", title: "All subscribed variables have values" });
+
+  // icons the device cannot decode
+  const badIcons = invalidIcons(s.controls.map((e) => e.control));
+  if (badIcons.length)
+    out.push({
+      id: "bad-icons",
+      sev: "error",
+      title: `${badIcons.length} icon(s) are not valid SVG and cannot be shown on the device`,
+      detail: "The Studio plugin keeps the previous image on a key when it cannot decode a new one, so these controls show a WRONG icon on the device.",
+      fix: "This is a renderer bug, not a configuration problem: report it (include this list).",
+      items: badIcons.slice(0, 80),
+    });
 
   // catalog problems
   if (s.problems.length)

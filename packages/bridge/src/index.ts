@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { networkInterfaces } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_PORT } from "@a32nx-d200x/shared";
@@ -30,6 +31,8 @@ Usage: node dist/index.js [options]
   --mock               Use the built-in fake A32NX (no MSFS needed)
   --port <n>           HTTP/WebSocket port (default ${DEFAULT_PORT})
   --host <addr>        Bind address (default 127.0.0.1)
+  --lan                Shortcut for --host 0.0.0.0: open the GUI from other PCs on your network
+                       (the Studio plugin connection stays restricted to this PC)
   --data <dir>         User data dir: layout, edited controls, logs (default <repo>/data)
   --catalog <dir>      Catalog dir (default <repo>/catalog)
   --simconnect-host <h> --simconnect-port <p>   Connect to SimConnect on another PC
@@ -42,7 +45,7 @@ const dataDir = resolve(arg("data") ?? join(repoRoot, "data"));
 const catalogDir = resolve(arg("catalog") ?? join(repoRoot, "catalog"));
 const publicDir = resolve(here, "..", "public");
 const port = Number(arg("port") ?? DEFAULT_PORT);
-const host = arg("host") ?? "127.0.0.1";
+const host = flag("lan") ? "0.0.0.0" : (arg("host") ?? "127.0.0.1");
 mkdirSync(dataDir, { recursive: true });
 
 const log = new Logger(join(dataDir, "logs", "bridge.log"), flag("debug") ? "debug" : "info");
@@ -78,7 +81,17 @@ const engine = new Engine(log, makeSim(flag("mock") ? "mock" : "simconnect"), ca
 const srv = startServer({ engine, log, port, host, publicDir, catalogDir, dataDir, version: VERSION, makeSim, saveSettings });
 engine.start();
 
-log.info("main", `Open the GUI:  http://${host === "0.0.0.0" ? "localhost" : host}:${port}`);
+if (host === "0.0.0.0" || host === "::") {
+  const ips = Object.values(networkInterfaces())
+    .flat()
+    .filter((n) => n && n.family === "IPv4" && !n.internal)
+    .map((n) => n!.address);
+  log.info("main", `Open the GUI on this PC:  http://localhost:${port}`);
+  for (const ip of ips) log.info("main", `Open the GUI from your network:  http://${ip}:${port}`);
+  log.warn("main", "LAN mode: anyone on your network can open the GUI and control the aircraft. Use only on a trusted network. (Windows Firewall may ask to allow Node.js: allow 'Private networks'.)");
+} else {
+  log.info("main", `Open the GUI:  http://${host}:${port}`);
+}
 if (flag("mock")) log.info("main", "Running with the MOCK simulator.");
 
 const shutdown = () => {

@@ -92,7 +92,8 @@ export class MockAdapter extends EventEmitter implements SimAdapter {
     this.log.info("mock", `calc '${code}' accepted (no mock behaviour)`);
   }
 
-  async fire(name: string, p: number | undefined): Promise<void> {
+  async fire(name: string, p: number | undefined, extra?: number[]): Promise<void> {
+    if (extra?.length) this.log.debug("mock", `event ${name} extra params ${extra.join(",")}`);
     const param = p ?? 0;
     this.log.debug("mock", `event ${name}(${param})`);
     if (!this.handleFcu(name, param)) {

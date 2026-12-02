@@ -1,5 +1,5 @@
 import type { BridgeToGui, GuiToBridge } from "@a32nx-d200x/shared";
-import { getState, update, type CatalogEntry } from "./store";
+import { getState, notify, update, type CatalogEntry } from "./store";
 
 let ws: WebSocket | null = null;
 let retry = 1000;
@@ -9,7 +9,16 @@ export function send(msg: GuiToBridge): boolean {
     ws.send(JSON.stringify(msg));
     return true;
   }
+  // never fail silently: a key-up that is lost here would leave a button stuck on the bridge side
+  notify("Bridge is offline: that action was NOT sent.", "error");
   return false;
+}
+
+/** Callbacks run when the socket drops (views use this to forget simulated key presses). */
+const disconnectHandlers = new Set<() => void>();
+export function onDisconnect(fn: () => void): () => void {
+  disconnectHandlers.add(fn);
+  return () => void disconnectHandlers.delete(fn);
 }
 
 function handle(msg: BridgeToGui) {
@@ -75,6 +84,7 @@ export function connect(): void {
   };
   sock.onclose = () => {
     update(() => ({ connected: false }));
+    disconnectHandlers.forEach((f) => f());
     setTimeout(connect, retry);
     retry = Math.min(5000, retry * 1.5);
   };

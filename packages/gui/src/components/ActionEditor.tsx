@@ -1,5 +1,6 @@
 import type { Action } from "@a32nx-d200x/shared";
-import { val } from "../util";
+import { useState } from "preact/hooks";
+import { splitTopLevel, val } from "../util";
 
 const TYPES = ["event", "lvar-set", "lvar-toggle", "calc", "sequence", "if", "page"] as const;
 type T = (typeof TYPES)[number];
@@ -86,6 +87,30 @@ function swap<T>(arr: T[], a: number, b: number): T[] {
 
 const numOrExpr = (s: string): number | string => (s.trim() !== "" && !Number.isNaN(Number(s)) ? Number(s) : s);
 
+/** Extra event parameters (data1..data4), edited as comma separated text. */
+function ParamsInput({ params, onCommit }: { params?: (number | string)[]; onCommit: (p: (number | string)[] | undefined) => void }) {
+  const [text, setText] = useState((params ?? []).join(", "));
+  const parts = splitTopLevel(text);
+  const tooMany = parts.length > 4;
+  return (
+    <label>
+      extra params (comma separated, max 4)
+      <input
+        value={text}
+        class={tooMany ? "invalid" : ""}
+        placeholder="e.g. 1, 0"
+        onInput={(e) => {
+          const t = val(e);
+          setText(t);
+          const p = splitTopLevel(t);
+          if (p.length <= 4) onCommit(p.length ? p.map(numOrExpr) : undefined);
+        }}
+      />
+      {tooMany && <small class="bad">at most 4 extra parameters</small>}
+    </label>
+  );
+}
+
 function ActionFields({ a, onChange, onTest }: { a: Action; onChange: (a: Action) => void; onTest?: (a: Action) => void }) {
   switch (a.type) {
     case "event":
@@ -99,6 +124,7 @@ function ActionFields({ a, onChange, onTest }: { a: Action; onChange: (a: Action
             param (number or expr)
             <input value={String(a.param ?? "")} onInput={(e) => onChange({ ...a, param: val(e) === "" ? undefined : numOrExpr(val(e)) })} />
           </label>
+          <ParamsInput params={a.params} onCommit={(params) => onChange({ ...a, params })} />
         </div>
       );
     case "lvar":

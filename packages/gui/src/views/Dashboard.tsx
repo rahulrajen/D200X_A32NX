@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { runChecks, type Check } from "../health";
+import { panicRestore, switchSim, watchAll } from "../actions";
 import { useStore } from "../store";
 import { fmtUptime } from "../util";
 import { send } from "../ws";
@@ -56,6 +57,8 @@ function CheckRow({ c }: { c: Check }) {
 export function Dashboard() {
   const s = useStore((x) => x);
   const b = s.bridge;
+  const [alsoReal, setAlsoReal] = useState(false);
+  const pinnedCount = b?.slots.filter((x) => x.fixedControl).length ?? 0;
   const [, tick] = useState(0);
   useEffect(() => {
     const t = setInterval(() => tick((n) => n + 1), 1000);
@@ -88,29 +91,38 @@ export function Dashboard() {
       <div class="card">
         <h3>Quick actions</h3>
         <div class="row wrap">
-          <button type="button" onClick={() => send({ type: "set-sim", mode: "mock" })} disabled={b?.mockMode}>
+          <button type="button" onClick={() => switchSim("mock")} disabled={!b || b.mockMode} title="Drops the real sim connection!">
             Use mock simulator
           </button>
-          <button type="button" onClick={() => send({ type: "set-sim", mode: "simconnect" })} disabled={b ? !b.mockMode && b.sim.status !== "disconnected" : false}>
+          <button type="button" onClick={() => switchSim("simconnect")} disabled={!b || !b.mockMode}>
             Use real SimConnect
           </button>
-          <button type="button" onClick={() => send({ type: "watch-all" })} title="Subscribe to every variable of every catalog control">
-            Watch all variables
+          <button type="button" onClick={watchAll} title="Subscribe to every variable of every catalog control">
+            Watch all variables…
           </button>
           <a class="btn" href="/api/diagnostics" download="a32nx-d200x-diagnostics.json">
             Download diagnostics
           </a>
-          <button
-            type="button"
-            class="danger"
-            onClick={() => {
-              if (confirm("Discard the custom layout and go back to the auto-generated one?")) send({ type: "reset-layout" });
-            }}
-          >
-            Reset layout to auto
-          </button>
         </div>
         <p class="muted">Send the diagnostics file back when something does not work: it contains state, settings, variables that never reported, and the recent log.</p>
+      </div>
+
+      <div class="card panic">
+        <h3>If something stopped working</h3>
+        <p class="muted">
+          Keys not reacting, wrong icons, keys stuck on the wrong control? This puts everything back to the shipped behaviour without touching your edited controls or settings.
+        </p>
+        <div class="row wrap">
+          <button type="button" class="danger" onClick={() => panicRestore(alsoReal)}>
+            Panic: restore defaults
+          </button>
+          <label class="inline">
+            <input type="checkbox" checked={alsoReal} onChange={(e) => setAlsoReal((e.target as HTMLInputElement).checked)} /> also switch to the real simulator
+          </label>
+          <span class="muted">
+            layout: {b?.layoutName ?? "—"} · {pinnedCount} pinned slot(s){b?.mockMode ? " · MOCK simulator active" : ""}
+          </span>
+        </div>
       </div>
 
       <div class="card">

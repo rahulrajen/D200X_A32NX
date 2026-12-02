@@ -1,0 +1,1063 @@
+[
+  {
+    "id": "ovhd.intlt.dome",
+    "panel": "Overhead / INT LT",
+    "label": "DOME light",
+    "input": "both",
+    "vars": {
+      "pot": {
+        "name": "A:LIGHT POTENTIOMETER:7",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "DOME"
+      ],
+      "positions": [
+        "BRT",
+        "DIM",
+        "OFF"
+      ],
+      "position": "pot >= 60 ? 0 : (pot >= 10 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "pot >= 60",
+          "then": [
+            {
+              "type": "event",
+              "name": "CABIN_LIGHTS_SET",
+              "param": 1
+            },
+            {
+              "type": "event",
+              "name": "LIGHT_POTENTIOMETER_7_SET",
+              "param": 20
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "pot >= 10",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "CABIN_LIGHTS_SET",
+                  "param": 0
+                },
+                {
+                  "type": "event",
+                  "name": "LIGHT_POTENTIOMETER_7_SET",
+                  "param": 0
+                }
+              ],
+              "else": [
+                {
+                  "type": "event",
+                  "name": "CABIN_LIGHTS_SET",
+                  "param": 1
+                },
+                {
+                  "type": "event",
+                  "name": "LIGHT_POTENTIOMETER_7_SET",
+                  "param": 100
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "pot >= 60",
+          "then": [
+            {
+              "type": "event",
+              "name": "CABIN_LIGHTS_SET",
+              "param": 1
+            },
+            {
+              "type": "event",
+              "name": "LIGHT_POTENTIOMETER_7_SET",
+              "param": 20
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "pot >= 10",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "CABIN_LIGHTS_SET",
+                  "param": 0
+                },
+                {
+                  "type": "event",
+                  "name": "LIGHT_POTENTIOMETER_7_SET",
+                  "param": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "pot < 10",
+          "then": [
+            {
+              "type": "event",
+              "name": "CABIN_LIGHTS_SET",
+              "param": 1
+            },
+            {
+              "type": "event",
+              "name": "LIGHT_POTENTIOMETER_7_SET",
+              "param": 20
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "pot < 60",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "CABIN_LIGHTS_SET",
+                  "param": 1
+                },
+                {
+                  "type": "event",
+                  "name": "LIGHT_POTENTIOMETER_7_SET",
+                  "param": 100
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW A320_NEO_INTERIOR.xml 'INT LT DOME' (ASOBO_GT_Switch_3States): BRT = cabin light on + potentiometer 7 at 100 %, DIM = on + 20 %, OFF = off + 0 %. State read from A:LIGHT POTENTIOMETER:7 (the template's STATE tests). The model sets the cabin switch with K:2:CABIN_LIGHTS_SET; plain K:CABIN_LIGHTS_SET is used here, so if the lamp does not follow, the potentiometer event alone (LIGHT_POTENTIOMETER_7_SET, taken verbatim from FBW) still sets the brightness."
+  },
+  {
+    "id": "ovhd.intlt.dome_brt",
+    "panel": "Overhead / INT LT",
+    "label": "DOME BRT",
+    "input": "key",
+    "vars": {
+      "pot": {
+        "name": "A:LIGHT POTENTIOMETER:7",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "DOME",
+        "BRT"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "amber",
+          "on": "pot >= 60"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "CABIN_LIGHTS_SET",
+          "param": 1
+        },
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_7_SET",
+          "param": 100
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Direct key for DOME BRT. FBW A320_NEO_INTERIOR.xml 'INT LT DOME' (ASOBO_GT_Switch_3States): BRT = cabin light on + potentiometer 7 at 100 %, DIM = on + 20 %, OFF = off + 0 %. State read from A:LIGHT POTENTIOMETER:7 (the template's STATE tests). The model sets the cabin switch with K:2:CABIN_LIGHTS_SET; plain K:CABIN_LIGHTS_SET is used here, so if the lamp does not follow, the potentiometer event alone (LIGHT_POTENTIOMETER_7_SET, taken verbatim from FBW) still sets the brightness."
+  },
+  {
+    "id": "ovhd.intlt.dome_dim",
+    "panel": "Overhead / INT LT",
+    "label": "DOME DIM",
+    "input": "key",
+    "vars": {
+      "pot": {
+        "name": "A:LIGHT POTENTIOMETER:7",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "DOME",
+        "DIM"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "amber",
+          "on": "pot >= 10 && pot < 60"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "CABIN_LIGHTS_SET",
+          "param": 1
+        },
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_7_SET",
+          "param": 20
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Direct key for DOME DIM. FBW A320_NEO_INTERIOR.xml 'INT LT DOME' (ASOBO_GT_Switch_3States): BRT = cabin light on + potentiometer 7 at 100 %, DIM = on + 20 %, OFF = off + 0 %. State read from A:LIGHT POTENTIOMETER:7 (the template's STATE tests). The model sets the cabin switch with K:2:CABIN_LIGHTS_SET; plain K:CABIN_LIGHTS_SET is used here, so if the lamp does not follow, the potentiometer event alone (LIGHT_POTENTIOMETER_7_SET, taken verbatim from FBW) still sets the brightness."
+  },
+  {
+    "id": "ovhd.intlt.dome_off",
+    "panel": "Overhead / INT LT",
+    "label": "DOME OFF",
+    "input": "key",
+    "vars": {
+      "pot": {
+        "name": "A:LIGHT POTENTIOMETER:7",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "DOME",
+        "OFF"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "white",
+          "on": "pot < 10"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "CABIN_LIGHTS_SET",
+          "param": 0
+        },
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_7_SET",
+          "param": 0
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Direct key for DOME OFF. FBW A320_NEO_INTERIOR.xml 'INT LT DOME' (ASOBO_GT_Switch_3States): BRT = cabin light on + potentiometer 7 at 100 %, DIM = on + 20 %, OFF = off + 0 %. State read from A:LIGHT POTENTIOMETER:7 (the template's STATE tests). The model sets the cabin switch with K:2:CABIN_LIGHTS_SET; plain K:CABIN_LIGHTS_SET is used here, so if the lamp does not follow, the potentiometer event alone (LIGHT_POTENTIOMETER_7_SET, taken verbatim from FBW) still sets the brightness."
+  },
+  {
+    "id": "ovhd.intlt.integ",
+    "panel": "Overhead / INT LT",
+    "label": "OVHD INTEG LT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:86",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "OVHD",
+        "INTEG"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_86_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_86_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_86_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 86 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. Overhead integral lights knob (KNOB_OVHD_INTLT_BRT)."
+  },
+  {
+    "id": "lt.panel_integ",
+    "panel": "Lighting / Cockpit",
+    "label": "PANEL INTEG LT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:85",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "PANEL",
+        "INTEG"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_85_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_85_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_85_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 85 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Panel (A320_NEO_INTERIOR.xml). Label inferred from the FBW node name/tooltip."
+  },
+  {
+    "id": "lt.glare_integ",
+    "panel": "Lighting / Cockpit",
+    "label": "GLARESHIELD LT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:83",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "GLARE",
+        "SHIELD"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_83_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_83_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_83_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Stepless brightness knob, potentiometer 83 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Glareshield (generic light knob tooltip). Label inferred."
+  },
+  {
+    "id": "lt.glare_panel",
+    "panel": "Lighting / Cockpit",
+    "label": "GLARESHIELD PANEL LT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:84",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "GLARE",
+        "PANEL"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_84_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_84_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_84_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "Stepless brightness knob, potentiometer 84 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Glareshield_2 (panel knob tooltip). Label inferred."
+  },
+  {
+    "id": "lt.flood_main_1",
+    "panel": "Lighting / Cockpit",
+    "label": "MAIN PANEL FLOOD 1",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:10",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "FLOOD",
+        "MAIN 1"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_10_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_10_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_10_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 10 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Glareshield_1 (main panel flood tooltip). Which side it is on is inferred."
+  },
+  {
+    "id": "lt.flood_main_2",
+    "panel": "Lighting / Cockpit",
+    "label": "MAIN PANEL FLOOD 2",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:11",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "FLOOD",
+        "MAIN 2"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_11_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_11_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_11_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 11 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Glareshield_4 (main panel flood tooltip). Which side it is on is inferred."
+  },
+  {
+    "id": "lt.pedestal",
+    "panel": "Lighting / Cockpit",
+    "label": "PEDESTAL FLOOD",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:76",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "PED",
+        "FLOOD"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_76_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_76_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_76_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 76 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Pedestal."
+  },
+  {
+    "id": "lt.fcu_display",
+    "panel": "Lighting / Cockpit",
+    "label": "FCU DISPLAY BRT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:87",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "FCU",
+        "DISPLAY"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_87_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_87_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_87_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 87 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. LIGHTING_Knob_Glareshield_3 (FD/FCU display brightness tooltip)."
+  },
+  {
+    "id": "lt.pfd_l",
+    "panel": "Lighting / Displays",
+    "label": "PFD BRT CAPT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:88",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "PFD",
+        "CAPT"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_88_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_88_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_88_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 88 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_CS_PFD (LIGHTING_KNOB_L_PFD)."
+  },
+  {
+    "id": "lt.nd_l",
+    "panel": "Lighting / Displays",
+    "label": "ND BRT CAPT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:89",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ND",
+        "CAPT"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_89_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_89_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_89_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 89 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_CS_ND_SMALL (LIGHTING_KNOB_L_ND)."
+  },
+  {
+    "id": "lt.wxr_l",
+    "panel": "Lighting / Displays",
+    "label": "WX/TERR BRT CAPT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:94",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "WX/TERR",
+        "CAPT"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_94_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_94_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_94_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 94 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_CS_ND (left WX/TERR brightness)."
+  },
+  {
+    "id": "lt.pfd_r",
+    "panel": "Lighting / Displays",
+    "label": "PFD BRT F/O",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:90",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "PFD",
+        "F/O"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_90_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_90_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_90_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 90 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_FO_PFD (LIGHTING_KNOB_R_PFD)."
+  },
+  {
+    "id": "lt.nd_r",
+    "panel": "Lighting / Displays",
+    "label": "ND BRT F/O",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:91",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ND",
+        "F/O"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_91_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_91_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_91_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 91 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_FO_ND_SMALL (LIGHTING_KNOB_R_ND)."
+  },
+  {
+    "id": "lt.wxr_r",
+    "panel": "Lighting / Displays",
+    "label": "WX/TERR BRT F/O",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:95",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "WX/TERR",
+        "F/O"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_95_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_95_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_95_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 95 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_EFIS_FO_ND (right WX/TERR brightness)."
+  },
+  {
+    "id": "lt.ecam_upper",
+    "panel": "Lighting / Displays",
+    "label": "UPPER ECAM BRT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:92",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ECAM",
+        "UPPER"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_92_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_92_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_92_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 92 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_ECAM_UPPER."
+  },
+  {
+    "id": "lt.ecam_lower",
+    "panel": "Lighting / Displays",
+    "label": "LOWER ECAM BRT",
+    "input": "dial",
+    "vars": {
+      "v": {
+        "name": "A:LIGHT POTENTIOMETER:93",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ECAM",
+        "LOWER"
+      ],
+      "value": {
+        "expr": "v",
+        "format": "%d",
+        "unit": "%"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_93_SET",
+          "param": "min(100, v + 5)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_93_SET",
+          "param": "max(0, v - 5)"
+        }
+      ],
+      "push": [
+        {
+          "type": "event",
+          "name": "LIGHT_POTENTIOMETER_93_SET",
+          "param": "v > 0 ? 0 : 100"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Stepless brightness knob, potentiometer 93 (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. KNOB_ECAM_LOWER."
+  }
+]

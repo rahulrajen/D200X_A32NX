@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Layout, LayoutPage } from "@a32nx-d200x/shared";
 import { IconById } from "../components/Icon";
 import { Palette } from "../components/Palette";
-import { controlMap, useStore } from "../store";
+import { controlMap, notify, useStore } from "../store";
 import { copyText, download, scopeOf, slug, val } from "../util";
 import { send } from "../ws";
 
@@ -70,7 +70,9 @@ export function LayoutEditor() {
     setPageId(id);
   };
   const delPage = () => {
-    if (!page || !confirm(`Delete page '${page.title}'?`)) return;
+    if (!page) return;
+    if (draft.pages.length <= 1) return notify("A layout needs at least one page.", "warn");
+    if (!confirm(`Delete page '${page.title}' from the draft? (Nothing is saved until you press Save.)`)) return;
     mut((d) => (d.pages = d.pages.filter((p) => p.id !== page.id)));
     setPageId(draft.pages.find((p) => p.id !== page.id)?.id ?? "");
   };
@@ -122,15 +124,38 @@ export function LayoutEditor() {
   const otherEntries = page ? Object.entries(page.slots).filter(([k]) => !/^(key|dial):\d+$/.test(k)) : [];
   const extraKeys = page ? Object.keys(page.slots).filter((k) => /^key:\d+$/.test(k) && Number(k.slice(4)) >= keyCount) : [];
 
+  const isAuto = /\(auto\)\s*$/.test(s.bridge?.layoutName ?? "");
+  const unknownIds = [...new Set(draft.pages.flatMap((p) => Object.values(p.slots)).filter((id) => !cm.has(id) && !id.startsWith("nav.")))];
+  const filled = draft.pages.reduce((n, p) => n + Object.keys(p.slots).length, 0);
   const save = () => {
-    send({ type: "save-layout", layout: draft });
+    if (!draft.pages.length || !draft.pages.some((p) => p.id === draft.startPage)) return notify("The layout needs pages and a valid start page.", "error");
+    if (filled === 0) return notify("Refusing to save a layout with no controls assigned anywhere: every key would be empty.", "error");
+    const ask = ["Save this layout?", "", "It becomes the saved CUSTOM layout (data/layout.json) and is applied to the device immediately."];
+    if (isAuto) ask.push("", "The automatic layout is replaced: from now on it will NOT adapt when keys/knobs or the catalog change. You can always go back with 'Delete saved layout'.");
+    if (unknownIds.length)
+      ask.push("", `WARNING: ${unknownIds.length} control id(s) do not exist in the catalog and will show as '?': ${unknownIds.slice(0, 8).join(", ")}`);
+    if (!confirm(ask.join("\n"))) return;
+    // a layout saved from the automatic one must not keep the name "auto" (it is a custom layout now)
+    const toSave = isAuto && draft.name.trim().toLowerCase() === "auto" ? { ...draft, name: "custom" } : draft;
+    send({ type: "save-layout", layout: toSave });
     setMsg("Saved.");
   };
   const exportJson = () => download(`layout-${slug(draft.name) || "layout"}.json`, JSON.stringify(draft, null, 2), "application/json");
   const importJson = async (f: File) => {
     try {
       const l = JSON.parse(await f.text()) as Layout;
-      if (!Array.isArray(l.pages)) throw new Error("no pages[]");
+      if (!l || !Array.isArray(l.pages) || l.pages.length === 0) throw new Error("no pages[]");
+      const ids = new Set<string>();
+      for (const p of l.pages) {
+        if (!p || typeof p.id !== "string" || !p.id || ids.has(p.id)) throw new Error("every page needs a unique string id");
+        ids.add(p.id);
+        if (!p.slots || typeof p.slots !== "object") throw new Error(`page '${p.id}' has no slots object`);
+        p.title = typeof p.title === "string" ? p.title : p.id;
+        for (const v of Object.values(p.slots)) if (typeof v !== "string") throw new Error(`page '${p.id}' has a non-string control id`);
+      }
+      l.version = 1;
+      l.name = typeof l.name === "string" ? l.name : "imported";
+      if (!ids.has(l.startPage)) l.startPage = l.pages[0].id;
       setDraft(l);
       setPageId(l.startPage || l.pages[0]?.id || "");
       setMsg(`Imported ${l.pages.length} pages (not saved yet).`);
@@ -145,6 +170,14 @@ export function LayoutEditor() {
         <h2>
           Layout {dirty && <span class="badge warn" title="Unsaved changes">● unsaved</span>}
         </h2>
+        <div class={"notice " + (isAuto ? "info" : "warn")}>
+          {isAuto ? (
+            <>Active layout: <b>AUTOMATIC</b> (generated from the catalog and the keys Studio reports). Editing here changes only a draft until you press Save.</>
+          ) : (
+            <>Active layout: <b>CUSTOM</b> “{s.bridge?.layoutName}” (saved in data/layout.json). It does not adapt to new keys or catalog changes.</>
+          )}
+          {unknownIds.length > 0 && <> <b class="bad">{unknownIds.length} unknown control id(s) in the draft.</b></>}
+        </div>
         <div class="row wrap">
           <label class="inline">
             name <input value={draft.name} onInput={(e) => mut((d) => (d.name = val(e)))} />
@@ -157,7 +190,17 @@ export function LayoutEditor() {
           </label>
           <button type="button" class="primary" disabled={!dirty} onClick={save}>Save</button>
           <button type="button" disabled={!dirty} onClick={() => remote && setDraft(clone(remote))}>Revert</button>
-          <button type="button" onClick={() => { if (confirm("Replace with the auto-generated layout?")) send({ type: "reset-layout" }); }}>Reset to auto</button>
+          <button
+            type="button"
+            class="danger"
+            disabled={isAuto}
+            title={isAuto ? "The automatic layout is already active" : "Deletes the saved layout; the automatic layout is used again"}
+            onClick={() => {
+              if (confirm("Delete the saved custom layout?\n\nThe automatic layout is used again (your unsaved draft is discarded).")) send({ type: "reset-layout" });
+            }}
+          >
+            Delete saved layout (back to auto)
+          </button>
           <button type="button" onClick={exportJson}>Export</button>
           <button type="button" onClick={() => fileRef.current?.click()}>Import…</button>
           <button type="button" onClick={() => copyText(JSON.stringify(draft, null, 2))}>Copy JSON</button>

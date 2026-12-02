@@ -155,6 +155,10 @@ export function startServer(d: ServerDeps): { server: Server; close: () => void 
     return local && (path === "/plugin" || Number(o.port || 80) === d.port);
   }
 
+  function isLoopback(addr: string | undefined): boolean {
+    return !addr || addr === "127.0.0.1" || addr === "::1" || addr === "::ffff:127.0.0.1";
+  }
+
   function diagnostics() {
     const vars = engine.snapshotVars();
     const never = Object.entries(vars)
@@ -188,6 +192,13 @@ export function startServer(d: ServerDeps): { server: Server; close: () => void 
     }
     if ((path !== "/plugin" && path !== "/gui") || !hostAllowed(req) || !originAllowed(req, path)) {
       log.warn("server", `Rejected WebSocket upgrade for ${path} (origin '${req.headers.origin ?? ""}', host '${req.headers.host ?? ""}')`);
+      socket.write("HTTP/1.1 403 Forbidden\r\n\r\n");
+      socket.destroy();
+      return;
+    }
+    // the Studio plugin always runs on this PC, even when the GUI is opened to the LAN
+    if (path === "/plugin" && !isLoopback(req.socket.remoteAddress)) {
+      log.warn("server", `Rejected /plugin connection from non-local address ${req.socket.remoteAddress}`);
       socket.write("HTTP/1.1 403 Forbidden\r\n\r\n");
       socket.destroy();
       return;

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "ped.rudder_reset",
+    "panel": "Pedestal / HANDLING",
+    "label": "RUDDER TRIM RESET",
+    "input": "key",
+    "vars": {
+      "t": {
+        "name": "A:RUDDER TRIM PCT",
+        "unit": "Percent"
+      }
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RUD TRIM",
+        "RESET"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "RUDDER_TRIM_RESET"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_HANDLING_Knob_RudderTrim_Template: HANDLING_Push_RudderTrim_Reset runs (>K:RUDDER_TRIM_RESET)."
+  }
+]

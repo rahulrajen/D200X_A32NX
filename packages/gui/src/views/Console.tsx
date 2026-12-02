@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LogLevel } from "@a32nx-d200x/shared";
-import { useStore } from "../store";
+import { useStore, notify } from "../store";
 import { copyText, describeAction, download, fmtTime, val } from "../util";
 import { send } from "../ws";
 
@@ -33,9 +33,11 @@ export function Console() {
   const [mval, setMval] = useState("");
 
   const sendManual = () => {
-    if (!mname.trim()) return;
-    if (kind === "event") send({ type: "fire-action", action: { type: "event", name: mname.trim(), ...(mval !== "" ? { param: Number(mval) } : {}) } });
-    else send({ type: "fire-action", action: { type: "lvar", name: mname.trim(), op: "set", value: Number(mval || 0) } });
+    if (!mname.trim()) return notify("Enter an event or variable name.", "error");
+    const n = mval === "" ? undefined : Number(mval);
+    if (n !== undefined && !Number.isFinite(n)) return notify("The value must be a number.", "error");
+    if (kind === "event") send({ type: "fire-action", action: { type: "event", name: mname.trim(), ...(n !== undefined ? { param: n } : {}) } });
+    else send({ type: "fire-action", action: { type: "lvar", name: mname.trim(), op: "set", value: n ?? 0 } });
   };
 
   return (

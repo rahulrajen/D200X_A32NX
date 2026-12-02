@@ -246,7 +246,18 @@ export function Controls({ param }: { param?: string }) {
                 </div>
               </div>
               <button type="button" class="primary" disabled={problems.length > 0 || !dirty} onClick={() => save()}>Save</button>
-              <button type="button" disabled={!entry || entry.control.confidence === "tested"} onClick={() => save({ ...draft, confidence: "tested" })} title="Confirm that this control works in the sim">
+              <button
+                type="button"
+                disabled={!entry || entry.control.confidence === "tested"}
+                onClick={() => {
+                  if (!entry) return;
+                  if (dirty && !confirm("You have unsaved edits. 'Mark as tested' saves ONLY the stored definition with confidence=tested; your edits stay unsaved. Continue?")) return;
+                  if (confirm(`Mark ${entry.control.id} as tested?
+
+Only do this once you have seen it work in the real sim. It is saved as a user override in data/controls/user.json.`)) save({ ...entry.control, confidence: "tested" });
+                }}
+                title="Confirm that this control works in the sim"
+              >
                 Mark as tested
               </button>
               <button type="button" onClick={duplicate}>Duplicate</button>
@@ -276,7 +287,13 @@ export function Controls({ param }: { param?: string }) {
                     const t = val(e);
                     setRaw(t);
                     try {
-                      setDraft(JSON.parse(t) as ControlDef);
+                      const o = JSON.parse(t) as ControlDef;
+                      if (!o || typeof o !== "object" || Array.isArray(o)) throw new Error("must be a JSON object");
+                      if (typeof o.id !== "string" || !o.id) throw new Error("missing string 'id'");
+                      if (!o.icon || typeof o.icon !== "object" || !Array.isArray(o.icon.legend)) throw new Error("missing 'icon' with a legend array");
+                      if (!o.vars || typeof o.vars !== "object") throw new Error("missing 'vars' object");
+                      o.inputs ??= {};
+                      setDraft(o);
                       setRawErr("");
                     } catch (er) {
                       setRawErr((er as Error).message);

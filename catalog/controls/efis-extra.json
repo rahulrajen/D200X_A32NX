@@ -1,0 +1,490 @@
+[
+  {
+    "id": "efis.l.mode",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L ND MODE",
+    "input": "both",
+    "vars": {
+      "m": "L:A32NX_FCU_EFIS_L_EFIS_MODE"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ND",
+        "MODE"
+      ],
+      "positions": [
+        "LS",
+        "VOR",
+        "NAV",
+        "ARC",
+        "PLAN"
+      ],
+      "position": "m"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_MODE",
+          "op": "set",
+          "value": "(m + 1) % 5"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_MODE",
+          "op": "set",
+          "value": "min(4, m + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_MODE",
+          "op": "set",
+          "value": "max(0, m - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_L_EFIS_MODE (docs: 0 ROSE ILS, 1 ROSE VOR, 2 ROSE NAV, 3 ARC, 4 PLAN). The model's knob writes this L var directly (SWITCH_POSITION_VAR in A32NX_Interior_EFIS.xml)."
+  },
+  {
+    "id": "efis.l.range",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L ND RANGE",
+    "input": "both",
+    "vars": {
+      "r": "L:A32NX_FCU_EFIS_L_EFIS_RANGE"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ND",
+        "RANGE"
+      ],
+      "positions": [
+        "10",
+        "20",
+        "40",
+        "80",
+        "160",
+        "320"
+      ],
+      "position": "r"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_RANGE",
+          "op": "set",
+          "value": "(r + 1) % 6"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_RANGE",
+          "op": "set",
+          "value": "min(5, r + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_EFIS_RANGE",
+          "op": "set",
+          "value": "max(0, r - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_L_EFIS_RANGE (docs: 0=10 nm ... 5=320 nm). Written directly like the model's knob."
+  },
+  {
+    "id": "efis.l.navaid1",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L NAV AID 1 (VOR / OFF / ADF)",
+    "input": "both",
+    "vars": {
+      "n": "L:A32NX_FCU_EFIS_L_NAVAID_1_MODE"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "NAV AID",
+        "1"
+      ],
+      "positions": [
+        "VOR",
+        "OFF",
+        "ADF"
+      ],
+      "position": "n == 1 ? 0 : (n == 0 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : (n == 0 ? 2 : 1)"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : 2"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 2 ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_L_NAVAID_1_MODE (docs: 0 NONE, 1 VOR, 2 ADF). FBW_AIRBUS_NAV_AID_SWITCH writes 1 / 0 / 2 for the left / off / right position."
+  },
+  {
+    "id": "efis.l.navaid2",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L NAV AID 2 (VOR / OFF / ADF)",
+    "input": "both",
+    "vars": {
+      "n": "L:A32NX_FCU_EFIS_L_NAVAID_2_MODE"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "NAV AID",
+        "2"
+      ],
+      "positions": [
+        "VOR",
+        "OFF",
+        "ADF"
+      ],
+      "position": "n == 1 ? 0 : (n == 0 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : (n == 0 ? 2 : 1)"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : 2"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 2 ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_L_NAVAID_2_MODE (docs: 0 NONE, 1 VOR, 2 ADF). FBW_AIRBUS_NAV_AID_SWITCH writes 1 / 0 / 2 for the left / off / right position."
+  },
+  {
+    "id": "efis.l.baro_unit",
+    "panel": "Glareshield / EFIS CAPT",
+    "label": "EFIS L BARO UNIT (hPa / inHg)",
+    "input": "key",
+    "vars": {
+      "u": "L:A32NX_FCU_EFIS_L_BARO_IS_INHG"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "BARO",
+        "UNIT"
+      ],
+      "positions": [
+        "hPa",
+        "inHg"
+      ],
+      "position": "u"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_BARO_IS_INHG",
+          "op": "set",
+          "value": "u ? 0 : 1"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_BARO_IS_INHG",
+          "op": "set",
+          "value": "u ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Toggles L:A32NX_FCU_EFIS_L_BARO_IS_INHG and copies the new value to the other side, as the model's AIRLINER_Switch_Baro_Selector does (A32NX_Interior_EFIS.xml)."
+  },
+  {
+    "id": "efis.r.mode",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R ND MODE",
+    "input": "both",
+    "vars": {
+      "m": "L:A32NX_FCU_EFIS_R_EFIS_MODE"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ND",
+        "MODE"
+      ],
+      "positions": [
+        "LS",
+        "VOR",
+        "NAV",
+        "ARC",
+        "PLAN"
+      ],
+      "position": "m"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_MODE",
+          "op": "set",
+          "value": "(m + 1) % 5"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_MODE",
+          "op": "set",
+          "value": "min(4, m + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_MODE",
+          "op": "set",
+          "value": "max(0, m - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_R_EFIS_MODE (docs: 0 ROSE ILS, 1 ROSE VOR, 2 ROSE NAV, 3 ARC, 4 PLAN). The model's knob writes this L var directly (SWITCH_POSITION_VAR in A32NX_Interior_EFIS.xml)."
+  },
+  {
+    "id": "efis.r.range",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R ND RANGE",
+    "input": "both",
+    "vars": {
+      "r": "L:A32NX_FCU_EFIS_R_EFIS_RANGE"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "ND",
+        "RANGE"
+      ],
+      "positions": [
+        "10",
+        "20",
+        "40",
+        "80",
+        "160",
+        "320"
+      ],
+      "position": "r"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_RANGE",
+          "op": "set",
+          "value": "(r + 1) % 6"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_RANGE",
+          "op": "set",
+          "value": "min(5, r + 1)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_EFIS_RANGE",
+          "op": "set",
+          "value": "max(0, r - 1)"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_R_EFIS_RANGE (docs: 0=10 nm ... 5=320 nm). Written directly like the model's knob."
+  },
+  {
+    "id": "efis.r.navaid1",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R NAV AID 1 (VOR / OFF / ADF)",
+    "input": "both",
+    "vars": {
+      "n": "L:A32NX_FCU_EFIS_R_NAVAID_1_MODE"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "NAV AID",
+        "1"
+      ],
+      "positions": [
+        "VOR",
+        "OFF",
+        "ADF"
+      ],
+      "position": "n == 1 ? 0 : (n == 0 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : (n == 0 ? 2 : 1)"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : 2"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_1_MODE",
+          "op": "set",
+          "value": "n == 2 ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_R_NAVAID_1_MODE (docs: 0 NONE, 1 VOR, 2 ADF). FBW_AIRBUS_NAV_AID_SWITCH writes 1 / 0 / 2 for the left / off / right position."
+  },
+  {
+    "id": "efis.r.navaid2",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R NAV AID 2 (VOR / OFF / ADF)",
+    "input": "both",
+    "vars": {
+      "n": "L:A32NX_FCU_EFIS_R_NAVAID_2_MODE"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "NAV AID",
+        "2"
+      ],
+      "positions": [
+        "VOR",
+        "OFF",
+        "ADF"
+      ],
+      "position": "n == 1 ? 0 : (n == 0 ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : (n == 0 ? 2 : 1)"
+        }
+      ],
+      "cw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 1 ? 0 : 2"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_NAVAID_2_MODE",
+          "op": "set",
+          "value": "n == 2 ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "doc",
+    "notes": "L:A32NX_FCU_EFIS_R_NAVAID_2_MODE (docs: 0 NONE, 1 VOR, 2 ADF). FBW_AIRBUS_NAV_AID_SWITCH writes 1 / 0 / 2 for the left / off / right position."
+  },
+  {
+    "id": "efis.r.baro_unit",
+    "panel": "Glareshield / EFIS F/O",
+    "label": "EFIS R BARO UNIT (hPa / inHg)",
+    "input": "key",
+    "vars": {
+      "u": "L:A32NX_FCU_EFIS_R_BARO_IS_INHG"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "BARO",
+        "UNIT"
+      ],
+      "positions": [
+        "hPa",
+        "inHg"
+      ],
+      "position": "u"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_R_BARO_IS_INHG",
+          "op": "set",
+          "value": "u ? 0 : 1"
+        },
+        {
+          "type": "lvar",
+          "name": "L:A32NX_FCU_EFIS_L_BARO_IS_INHG",
+          "op": "set",
+          "value": "u ? 0 : 1"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "Toggles L:A32NX_FCU_EFIS_R_BARO_IS_INHG and copies the new value to the other side, as the model's AIRLINER_Switch_Baro_Selector does (A32NX_Interior_EFIS.xml)."
+  }
+]

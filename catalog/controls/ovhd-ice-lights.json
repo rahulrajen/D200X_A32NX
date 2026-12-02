@@ -239,7 +239,7 @@
   {
     "id": "ovhd.wiper.left",
     "panel": "Overhead / WIPER",
-    "label": "WIPER LEFT",
+    "label": "WIPER L (OFF / SLOW / FAST)",
     "input": "both",
     "vars": {
       "on": {
@@ -267,20 +267,121 @@
     "inputs": {
       "press": [
         {
-          "type": "event",
-          "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-          "param": 77
+          "type": "if",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "then": [
+            {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 77
+                }
+              ]
+            },
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                77
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on == 0",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 77
+                    }
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+                  "param": 100,
+                  "params": [
+                    77
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "if",
+                  "cond": "on",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 77
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "cw": [
         {
           "type": "if",
-          "cond": "on == 0",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
           "then": [
             {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 77
+                }
+              ]
+            },
+            {
               "type": "event",
-              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-              "param": 77
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                77
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on == 0",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 77
+                    }
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+                  "param": 100,
+                  "params": [
+                    77
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -288,27 +389,57 @@
       "ccw": [
         {
           "type": "if",
-          "cond": "on",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 2",
           "then": [
             {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 77
+                }
+              ]
+            },
+            {
               "type": "event",
-              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-              "param": 77
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                77
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 77
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ]
     },
-    "confidence": "guess",
-    "notes": "Model uses circuit 77 (FBW_Airbus_Wiper_Knob): toggle ON/OFF via K:ELECTRICAL_CIRCUIT_TOGGLE and set speed via two-parameter K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET (75 % slow / 100 % fast). The speed part cannot be expressed with a single-parameter event, so only OFF/ON works. SLOW/FAST display derived from power setting.",
-    "tags": [
-      "wipers"
-    ]
+    "confidence": "source",
+    "notes": "FBW_Airbus_Wiper_Knob: circuit 77; OFF = ELECTRICAL_CIRCUIT_TOGGLE when on; SLOW/FAST = switch on, then `75 or 100, 77 (>K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET)` (power first, circuit second, as pushed by the model). K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
   },
   {
     "id": "ovhd.wiper.right",
     "panel": "Overhead / WIPER",
-    "label": "WIPER RIGHT",
+    "label": "WIPER R (OFF / SLOW / FAST)",
     "input": "both",
     "vars": {
       "on": {
@@ -336,20 +467,121 @@
     "inputs": {
       "press": [
         {
-          "type": "event",
-          "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-          "param": 80
+          "type": "if",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "then": [
+            {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 80
+                }
+              ]
+            },
+            {
+              "type": "event",
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                80
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on == 0",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 80
+                    }
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+                  "param": 100,
+                  "params": [
+                    80
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "if",
+                  "cond": "on",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 80
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "cw": [
         {
           "type": "if",
-          "cond": "on == 0",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
           "then": [
             {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 80
+                }
+              ]
+            },
+            {
               "type": "event",
-              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-              "param": 80
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                80
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on == 0",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 80
+                    }
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+                  "param": 100,
+                  "params": [
+                    80
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -357,22 +589,52 @@
       "ccw": [
         {
           "type": "if",
-          "cond": "on",
+          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 2",
           "then": [
             {
+              "type": "if",
+              "cond": "on == 0",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                  "param": 80
+                }
+              ]
+            },
+            {
               "type": "event",
-              "name": "ELECTRICAL_CIRCUIT_TOGGLE",
-              "param": 80
+              "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
+              "param": 75,
+              "params": [
+                80
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "then": [
+                {
+                  "type": "if",
+                  "cond": "on",
+                  "then": [
+                    {
+                      "type": "event",
+                      "name": "ELECTRICAL_CIRCUIT_TOGGLE",
+                      "param": 80
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ]
     },
-    "confidence": "guess",
-    "notes": "Model uses circuit 80 (FBW_Airbus_Wiper_Knob): toggle ON/OFF via K:ELECTRICAL_CIRCUIT_TOGGLE and set speed via two-parameter K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET (75 % slow / 100 % fast). The speed part cannot be expressed with a single-parameter event, so only OFF/ON works. SLOW/FAST display derived from power setting.",
-    "tags": [
-      "wipers"
-    ]
+    "confidence": "source",
+    "notes": "FBW_Airbus_Wiper_Knob: circuit 80; OFF = ELECTRICAL_CIRCUIT_TOGGLE when on; SLOW/FAST = switch on, then `75 or 100, 80 (>K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET)` (power first, circuit second, as pushed by the model). K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
   },
   {
     "id": "ovhd.extlt.beacon",
@@ -479,7 +741,7 @@
   {
     "id": "ovhd.extlt.strobe",
     "panel": "Overhead / EXT LT",
-    "label": "STROBE",
+    "label": "STROBE (ON / OFF)",
     "input": "both",
     "vars": {
       "on": {
@@ -493,11 +755,10 @@
         "STROBE"
       ],
       "positions": [
-        "OFF",
-        "AUTO",
-        "ON"
+        "ON",
+        "OFF"
       ],
-      "position": "on ? 2 : 0"
+      "position": "on ? 0 : 1"
     },
     "inputs": {
       "press": [
@@ -509,7 +770,7 @@
       "cw": [
         {
           "type": "if",
-          "cond": "on == 0",
+          "cond": "on",
           "then": [
             {
               "type": "event",
@@ -521,7 +782,7 @@
       "ccw": [
         {
           "type": "if",
-          "cond": "on",
+          "cond": "!on",
           "then": [
             {
               "type": "event",
@@ -532,15 +793,12 @@
       ]
     },
     "confidence": "guess",
-    "notes": "The model uses ASOBO_LIGHTING_Switch_Light_Strobe_Template TYPE=Auto (3 positions). Plain K:STROBES_TOGGLE only does OFF/ON; AUTO position not reproducible without knowing the template's variables.",
-    "tags": [
-      "extlt"
-    ]
+    "notes": "FBW uses ASOBO_LIGHTING_Switch_Light_Strobe_Template TYPE=Auto: switch position var L:LIGHTING_STROBE_0 = 0 ON, 1 AUTO, 2 OFF (derived from the FBW sync conditions `(L:LIGHTING_STROBE_0) 2 <` and `== 2`). Only ON/OFF is reproduced here via K:STROBES_TOGGLE (confirmed working on the sim PC); the AUTO position cannot be selected from outside because the template's click code is not public, and the position var is not updated by K events."
   },
   {
     "id": "ovhd.extlt.landl",
     "panel": "Overhead / EXT LT",
-    "label": "LAND L LDG LT",
+    "label": "LAND L (ON / OFF)",
     "input": "both",
     "vars": {
       "on": {
@@ -555,53 +813,50 @@
         "L"
       ],
       "positions": [
-        "OFF",
-        "ON"
+        "ON",
+        "OFF"
       ],
-      "position": "on"
+      "position": "on ? 0 : 1"
     },
     "inputs": {
       "press": [
         {
           "type": "event",
-          "name": "LANDING_LIGHTS_TOGGLE"
+          "name": "LANDING_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            "on ? 0 : 1"
+          ]
         }
       ],
       "cw": [
         {
-          "type": "if",
-          "cond": "on == 0",
-          "then": [
-            {
-              "type": "event",
-              "name": "LANDING_LIGHTS_TOGGLE"
-            }
+          "type": "event",
+          "name": "LANDING_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            0
           ]
         }
       ],
       "ccw": [
         {
-          "type": "if",
-          "cond": "on",
-          "then": [
-            {
-              "type": "event",
-              "name": "LANDING_LIGHTS_TOGGLE"
-            }
+          "type": "event",
+          "name": "LANDING_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            1
           ]
         }
       ]
     },
     "confidence": "guess",
-    "notes": "Template FBW_Airbus_LIGHTING_Switch_Light_Landing_Template (retractable, index 2). K:LANDING_LIGHTS_TOGGLE toggles all landing lights; per-light control needs the indexed event (two params). Verify behaviour.",
-    "tags": [
-      "extlt"
-    ]
+    "notes": "FBW_Airbus_LIGHTING_Switch_Light_Landing_Template, TYPE Retractable, SIMVAR_INDEX 2 (positions OFF / ON / RETRACT). Only ON and OFF can be driven: the RETRACT position is the Asobo template's animation/retraction state and has no public event. Replaces the earlier K:LANDING_LIGHTS_TOGGLE mapping, which toggled both lights at once. K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
   },
   {
     "id": "ovhd.extlt.landr",
     "panel": "Overhead / EXT LT",
-    "label": "LAND R LDG LT",
+    "label": "LAND R (ON / OFF)",
     "input": "both",
     "vars": {
       "on": {
@@ -616,48 +871,45 @@
         "R"
       ],
       "positions": [
-        "OFF",
-        "ON"
+        "ON",
+        "OFF"
       ],
-      "position": "on"
+      "position": "on ? 0 : 1"
     },
     "inputs": {
       "press": [
         {
           "type": "event",
-          "name": "LANDING_LIGHTS_TOGGLE"
+          "name": "LANDING_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            "on ? 0 : 1"
+          ]
         }
       ],
       "cw": [
         {
-          "type": "if",
-          "cond": "on == 0",
-          "then": [
-            {
-              "type": "event",
-              "name": "LANDING_LIGHTS_TOGGLE"
-            }
+          "type": "event",
+          "name": "LANDING_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            0
           ]
         }
       ],
       "ccw": [
         {
-          "type": "if",
-          "cond": "on",
-          "then": [
-            {
-              "type": "event",
-              "name": "LANDING_LIGHTS_TOGGLE"
-            }
+          "type": "event",
+          "name": "LANDING_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            1
           ]
         }
       ]
     },
     "confidence": "guess",
-    "notes": "Template FBW_Airbus_LIGHTING_Switch_Light_Landing_Template (retractable, index 3). K:LANDING_LIGHTS_TOGGLE toggles all landing lights; per-light control needs the indexed event (two params). Verify behaviour.",
-    "tags": [
-      "extlt"
-    ]
+    "notes": "FBW_Airbus_LIGHTING_Switch_Light_Landing_Template, TYPE Retractable, SIMVAR_INDEX 3 (positions OFF / ON / RETRACT). Only ON and OFF can be driven: the RETRACT position is the Asobo template's animation/retraction state and has no public event. Replaces the earlier K:LANDING_LIGHTS_TOGGLE mapping, which toggled both lights at once. K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
   },
   {
     "id": "ovhd.extlt.navlogo",
@@ -957,5 +1209,306 @@
     "tags": [
       "intlt"
     ]
+  },
+  {
+    "id": "ovhd.extlt.nose",
+    "panel": "Overhead / EXT LT",
+    "label": "NOSE light (T.O / TAXI / OFF)",
+    "input": "both",
+    "vars": {
+      "ldg": {
+        "name": "A:LIGHT LANDING:1",
+        "unit": "Bool"
+      },
+      "taxi": {
+        "name": "A:LIGHT TAXI:1",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "NOSE"
+      ],
+      "positions": [
+        "T.O",
+        "TAXI",
+        "OFF"
+      ],
+      "position": "ldg ? 0 : (taxi ? 1 : 2)"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "if",
+          "cond": "ldg",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                0
+              ]
+            },
+            {
+              "type": "event",
+              "name": "TAXI_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                1
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "taxi",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "LANDING_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    0
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "TAXI_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    0
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "event",
+                  "name": "LANDING_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    1
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "TAXI_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "if",
+          "cond": "ldg",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                0
+              ]
+            },
+            {
+              "type": "event",
+              "name": "TAXI_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                1
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "taxi",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "LANDING_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    0
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "TAXI_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "if",
+          "cond": "!taxi && !ldg",
+          "then": [
+            {
+              "type": "event",
+              "name": "LANDING_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                0
+              ]
+            },
+            {
+              "type": "event",
+              "name": "TAXI_LIGHTS_SET",
+              "param": 1,
+              "params": [
+                1
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "if",
+              "cond": "taxi && !ldg",
+              "then": [
+                {
+                  "type": "event",
+                  "name": "LANDING_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    1
+                  ]
+                },
+                {
+                  "type": "event",
+                  "name": "TAXI_LIGHTS_SET",
+                  "param": 1,
+                  "params": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW 'EXT LT NOSE TAXI/TO': tooltips pos0 = T.O (landing + taxi), pos1 = TAXI, pos2 = OFF; simvars LIGHT LANDING:1 and LIGHT TAXI:1. K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
+  },
+  {
+    "id": "ovhd.extlt.rwy",
+    "panel": "Overhead / EXT LT",
+    "label": "RWY TURN OFF",
+    "input": "key",
+    "vars": {
+      "on": {
+        "name": "A:LIGHT TAXI:2",
+        "unit": "Bool"
+      }
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "RWY",
+        "TURN OFF"
+      ],
+      "positions": [
+        "ON",
+        "OFF"
+      ],
+      "position": "on ? 0 : 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            "on ? 0 : 1"
+          ]
+        },
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            "on ? 0 : 1"
+          ]
+        }
+      ],
+      "cw": [
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            0
+          ]
+        },
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            0
+          ]
+        }
+      ],
+      "ccw": [
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 2,
+          "params": [
+            1
+          ]
+        },
+        {
+          "type": "event",
+          "name": "TAXI_LIGHTS_SET",
+          "param": 3,
+          "params": [
+            1
+          ]
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "FBW 'EXT LT RWY TURN OFF' (FBW_Switch_LeftClick_MouseWheel, SIMVAR LIGHT TAXI, TOGGLE_EVENT TAXI_LIGHTS_SET); the template's two simvar indices are not given in the XML, indices 2 and 3 (the two turn-off lights, nose taxi light is index 1) are inferred. K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor."
+  },
+  {
+    "id": "ovhd.extlt.strobe_pos",
+    "panel": "Overhead / EXT LT",
+    "label": "STROBE switch position (read-only)",
+    "input": "key",
+    "vars": {
+      "pos": "L:LIGHTING_STROBE_0"
+    },
+    "icon": {
+      "kind": "selector",
+      "legend": [
+        "STROBE",
+        "SW POS"
+      ],
+      "positions": [
+        "ON",
+        "AUTO",
+        "OFF"
+      ],
+      "position": "pos"
+    },
+    "inputs": {},
+    "confidence": "source",
+    "notes": "Shows the 3-position strobe switch as the cockpit model sees it (L:LIGHTING_STROBE_0: 0 ON, 1 AUTO, 2 OFF). Display only; it is not updated when the strobes are changed through K events."
   }
 ]

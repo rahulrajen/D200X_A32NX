@@ -234,8 +234,12 @@ export class Engine extends EventEmitter {
 
   private sortedSlots(controller: SlotInfo["controller"]): SlotInfo[] {
     const rowMajor = this.settings.keyOrder === "row-major";
-    return [...this.slots.values()]
-      .filter((s) => s.controller === controller)
+    // Studio profiles can have several pages whose keys all report the same key ids. Only the
+    // visible (active) ones take part in ordinal numbering, otherwise ordinals would double up.
+    const same = [...this.slots.values()].filter((s) => s.controller === controller);
+    const active = same.filter((s) => s.active !== false);
+    return (active.length ? active : same)
+      .slice()
       .sort((a, b) => {
         const na = numsOf(a.id);
         const nb = numsOf(b.id);
@@ -346,8 +350,17 @@ export class Engine extends EventEmitter {
     this.log.info("page", `Page -> ${id}`);
     this.resubscribeAll();
     this.markAllDirty(true);
+    // Safety net: after a burst of page changes, re-send every icon once things have settled so
+    // the device can never be left showing a stale image.
+    if (this.resyncTimer) clearTimeout(this.resyncTimer);
+    this.resyncTimer = setTimeout(() => {
+      this.resyncTimer = null;
+      this.markAllDirty(true);
+    }, 700);
     this.emitState();
   }
+
+  private resyncTimer: NodeJS.Timeout | null = null;
 
   private stepPage(delta: number) {
     const pages = this.layout.pages;
@@ -482,7 +495,12 @@ export class Engine extends EventEmitter {
       try {
         if (!cid) svg = renderEmpty("", { offline });
         else if (!control) svg = renderMissing(cid, { offline });
-        else svg = renderControlIcon(control, this.scopeFor(control), { flashOn: this.flashOn, offline: offline && control.icon.kind !== "nav" });
+        else
+          svg = renderControlIcon(control, this.scopeFor(control), {
+            flashOn: this.flashOn,
+            offline: offline && control.icon.kind !== "nav",
+            dial: slot.controller === "Encoder",
+          });
       } catch (e) {
         this.log.error("render", `Icon render failed for ${cid}: ${(e as Error).message}`);
         svg = renderMissing(cid ?? "?", { offline });
@@ -616,7 +634,8 @@ export class Engine extends EventEmitter {
       switch (a.type) {
         case "event": {
           const param = typeof a.param === "string" ? evaluate(a.param, scope) : a.param;
-          await this.sim.fire(a.name, param);
+          const extra = a.params?.map((x) => (typeof x === "string" ? evaluate(x, scope) : x));
+          await this.sim.fire(a.name, param, extra);
           this.record(a, control, true);
           return;
         }
@@ -717,7 +736,7 @@ export class Engine extends EventEmitter {
 export function describeAction(a: Action): string {
   switch (a.type) {
     case "event":
-      return `event ${a.name}${a.param !== undefined ? `(${a.param})` : ""}`;
+      return `event ${a.name}${a.param !== undefined ? `(${[a.param, ...(a.params ?? [])].join(",")})` : ""}`;
     case "lvar":
       return a.op === "set" ? `set ${a.name} = ${a.value}` : `toggle ${a.name}`;
     case "calc":

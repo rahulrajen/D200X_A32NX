@@ -3,7 +3,7 @@
   "Name": "FlyByWire A32NX",
   "Description": "Control the FlyByWire A32NX in MSFS 2020: FCU, EFIS, glareshield, overhead and pedestal with live state icons.",
   "Icon": "assets/icons/icon.png",
-  "Version": "0.1.0",
+  "Version": "0.1.1",
   "Category": "FlyByWire A32NX",
   "CategoryIcon": "assets/icons/categoryIcon.png",
   "CodePath": "plugin/app.html",
@@ -26,7 +26,9 @@
       "UUID": "com.ulanzi.ulanzistudio.a32nx.button",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
-      "Controllers": ["Keypad"],
+      "Controllers": [
+        "Keypad"
+      ],
       "Devices": []
     },
     {
@@ -44,10 +46,12 @@
       "UUID": "com.ulanzi.ulanzistudio.a32nx.knob",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
-      "Controllers": ["Encoder"],
+      "Controllers": [
+        "Encoder"
+      ],
       "Devices": [],
       "Encoder": {
-        "layout": "$UA1"
+        "layout": "layout.json"
       }
     }
   ],

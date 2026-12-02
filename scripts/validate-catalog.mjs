@@ -111,6 +111,13 @@ function checkActions(file, id, aliases, where, list) {
         if (typeof a.name !== "string" || !a.name) err(file, id, `${w}: event needs a name`);
         if (typeof a.param === "string") checkExpr(file, id, aliases, `${w}.param`, a.param);
         else if (a.param !== undefined && typeof a.param !== "number") err(file, id, `${w}: param must be number or expression`);
+        if (a.params !== undefined) {
+          if (!Array.isArray(a.params) || a.params.length > 4) err(file, id, `${w}: params must be an array of at most 4 values`);
+          else a.params.forEach((x, k) => (typeof x === "string" ? checkExpr(file, id, aliases, `${w}.params[${k}]`, x) : typeof x !== "number" && err(file, id, `${w}.params[${k}]: must be number or expression`)));
+        }
+        break;
+      case "calc":
+        if (typeof a.code !== "string" || !a.code) err(file, id, `${w}: calc needs code`);
         break;
       case "lvar":
         if (typeof a.name !== "string" || !/^L:[A-Za-z0-9_.:]+$/.test(a.name)) err(file, id, `${w}: lvar name must look like L:NAME (got '${a.name}')`);

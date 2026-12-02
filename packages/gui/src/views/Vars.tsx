@@ -2,7 +2,16 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { parseVar, varsOfControl } from "@a32nx-d200x/shared";
 import { useStore } from "../store";
 import { copyText, fmtAge, val } from "../util";
+import { watchAll } from "../actions";
+import { notify } from "../store";
 import { send } from "../ws";
+
+const writeVar = (name: string, value: number) => {
+  if (!Number.isFinite(value)) return notify("Enter a valid number.", "error");
+  if (confirm(`Write ${value} to ${name} in the sim?
+
+This changes the aircraft state immediately.`)) send({ type: "set-var", name, value });
+};
 
 function Spark({ data }: { data: number[] }) {
   if (data.length < 2) return <div class="muted">not enough samples yet</div>;
@@ -59,7 +68,7 @@ export function Vars() {
         <div class="row wrap">
           <input type="search" placeholder="Filter…" value={q} onInput={(e) => setQ(val(e))} aria-label="Filter variables" />
           <label class="inline"><input type="checkbox" checked={onlyNever} onChange={(e) => setOnlyNever((e.target as HTMLInputElement).checked)} /> only never-received</label>
-          <button type="button" onClick={() => send({ type: "watch-all" })}>Watch all catalog vars</button>
+          <button type="button" onClick={watchAll}>Watch all catalog vars…</button>
         </div>
         <form class="row wrap" onSubmit={(e) => { e.preventDefault(); if (name.trim()) { send({ type: "watch-var", name: name.trim(), unit: unit.trim() || undefined }); setName(""); } }}>
           <input class="grow" placeholder="Watch a variable: L:A32NX_… or A:AUTOPILOT MASTER" value={name} onInput={(e) => setName(val(e))} aria-label="Variable name" />
@@ -99,9 +108,9 @@ export function Vars() {
             <Spark data={s.history[sel] ?? []} />
             <div class="row wrap">
               <input class="w-sm" type="number" placeholder="value" value={wval} onInput={(e) => setWval(val(e))} aria-label="Value to write" />
-              <button type="button" class="sm" disabled={wval === ""} onClick={() => send({ type: "set-var", name: sel, value: Number(wval) })}>Write</button>
-              <button type="button" class="sm" onClick={() => send({ type: "set-var", name: sel, value: 0 })}>Write 0</button>
-              <button type="button" class="sm" onClick={() => send({ type: "set-var", name: sel, value: 1 })}>Write 1</button>
+              <button type="button" class="sm" disabled={wval === ""} onClick={() => writeVar(sel, Number(wval))}>Write</button>
+              <button type="button" class="sm" onClick={() => writeVar(sel, 0)}>Write 0</button>
+              <button type="button" class="sm" onClick={() => writeVar(sel, 1)}>Write 1</button>
               <button type="button" class="sm" onClick={() => copyText(sel)}>Copy name</button>
               <button type="button" class="sm" onClick={() => send({ type: "unwatch-var", name: sel })} title="Stop watching (stays subscribed if a control needs it)">Unwatch</button>
             </div>

@@ -81,3 +81,74 @@ test("icon renders valid-looking svg for each kind", () => {
     assert.ok(!svg.includes("NaN"), `${kind} contains NaN`);
   }
 });
+
+test("dial icons are 126x140 and show large values", () => {
+  const c = {
+    id: "k", panel: "p", label: "l", input: "dial" as const, vars: { v: "L:V", m: "L:M" }, inputs: {}, confidence: "doc" as const,
+    icon: { kind: "fcu-knob" as const, legend: ["HDG", "TRK"], value: { expr: "v", format: "%03d", managed: "m" } },
+  };
+  const svg = renderControlIcon(c, { v: 90, m: 1 }, { dial: true });
+  assert.match(svg, /width="126" height="140"/);
+  assert.ok(svg.includes(">090<"));
+  const size = Number(/font-size="(\d+)"[^>]*>090</.exec(svg)?.[1]);
+  assert.ok(size >= 40, `value font size ${size} should be large`);
+  // non-knob control on a dial slot still renders at dial size
+  const pb = renderControlIcon({ ...c, icon: { kind: "pb", legend: ["X"] } }, {}, { dial: true });
+  assert.match(pb, /width="126" height="140"/);
+});
+
+// ---- strict well-formedness of every generated icon (Studio's image decoder is strict) ----
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** Returns a problem description or null. Checks tag balance and duplicate attributes. */
+function svgProblem(svg: string): string | null {
+  const stack: string[] = [];
+  const tagRe = /<\/?([A-Za-z][\w:-]*)((?:\s+[\w:-]+\s*=\s*"[^"]*")*)\s*(\/?)>/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = tagRe.exec(svg))) {
+    const between = svg.slice(last, m.index);
+    if (/[<>]/.test(between)) return `stray angle bracket near '${between.slice(0, 30)}'`;
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+);)/.test(between)) return `unescaped & in text '${between.slice(0, 30)}'`;
+    last = tagRe.lastIndex;
+    const full = m[0];
+    const name = m[1];
+    if (full.startsWith("</")) {
+      if (stack.pop() !== name) return `unbalanced </${name}>`;
+      continue;
+    }
+    const names = [...m[2].matchAll(/([\w:-]+)\s*=/g)].map((x) => x[1]);
+    const dup = names.find((n, i) => names.indexOf(n) !== i);
+    if (dup) return `duplicate attribute '${dup}' on <${name}>`;
+    if (!m[3]) stack.push(name);
+  }
+  if (svg.slice(last).trim()) return "trailing garbage after last tag";
+  if (stack.length) return `unclosed <${stack[stack.length - 1]}>`;
+  return null;
+}
+
+test("every catalog icon renders strictly valid SVG in all states (key and dial)", () => {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "catalog", "controls");
+  const controls = readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+  assert.ok(controls.length > 200);
+  const bad: string[] = [];
+  for (const c of controls) {
+    const aliases = Object.keys(c.vars ?? {});
+    const states = [0, 1, 2].map((v) => Object.fromEntries(aliases.map((a) => [a, v])));
+    for (const scope of states)
+      for (const opts of [{}, { dial: true }, { offline: true, flashOn: false }, { badge: "k0_0", pressed: true }]) {
+        const svg = renderControlIcon(c, scope, opts);
+        const p = svgProblem(svg) ?? (svg.includes("NaN") || svg.includes("undefined") ? "NaN/undefined in output" : null);
+        if (p) bad.push(`${c.id} ${JSON.stringify(opts)}: ${p}`);
+      }
+  }
+  assert.deepEqual([...new Set(bad)].slice(0, 20), []);
+});
+
+test("the strict SVG checker really catches the old bug", () => {
+  assert.match(svgProblem('<svg xmlns="x"><text a="1" a="2">x</text></svg>') ?? "", /duplicate attribute 'a'/);
+  assert.match(svgProblem('<svg><g></svg>') ?? "", /unbalanced/);
+  assert.equal(svgProblem('<svg xmlns="x"><rect x="1"/><text y="2">a &amp; b</text></svg>'), null);
+});

@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "ip.isis.bugs",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS BUGS",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_ISIS_BUGS_ACTIVE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ISIS",
+        "BUGS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "on"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_ISIS_BUGS_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ISIS_Push_Template: (>H:A32NX_ISIS_BUGS_PRESSED), state L:A32NX_ISIS_BUGS_ACTIVE (docs). Uses the MobiFlight WASM module (H: event via calculator code); without it the press fails with a clear error in the GUI console."
+  },
+  {
+    "id": "ip.isis.ls",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS LS",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_ISIS_LS_ACTIVE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ISIS",
+        "LS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "on"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_ISIS_LS_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ISIS_Push_Template: (>H:A32NX_ISIS_LS_PRESSED), state L:A32NX_ISIS_LS_ACTIVE (docs). Uses the MobiFlight WASM module (H: event via calculator code); without it the press fails with a clear error in the GUI console."
+  },
+  {
+    "id": "ip.isis.plus",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS +",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ISIS",
+        "+"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_PLUS_PRESSED)"
+        }
+      ],
+      "release": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_PLUS_RELEASED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ISIS_Push_Held_Template: 1 (>H:A32NX_ISIS_PLUS_PRESSED) / ..._RELEASED. Uses the MobiFlight WASM module (H: event via calculator code); without it the press fails with a clear error in the GUI console."
+  },
+  {
+    "id": "ip.isis.minus",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS -",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ISIS",
+        "-"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_MINUS_PRESSED)"
+        }
+      ],
+      "release": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_MINUS_RELEASED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ISIS_Push_Held_Template: 1 (>H:A32NX_ISIS_MINUS_PRESSED) / ..._RELEASED. Uses the MobiFlight WASM module (H: event via calculator code); without it the press fails with a clear error in the GUI console."
+  },
+  {
+    "id": "ip.isis.rst",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS RST",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "ISIS",
+        "RST"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_RST_PRESSED)"
+        }
+      ],
+      "release": [
+        {
+          "type": "calc",
+          "code": "1 (>H:A32NX_ISIS_RST_RELEASED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "A32NX_ISIS_Push_Held_Template: 1 (>H:A32NX_ISIS_RST_PRESSED) / ..._RELEASED. Uses the MobiFlight WASM module (H: event via calculator code); without it the press fails with a clear error in the GUI console."
+  },
+  {
+    "id": "ip.isis.baro",
+    "panel": "Instrument Panel / ISIS",
+    "label": "ISIS BARO knob",
+    "input": "dial",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "ISIS",
+        "BARO"
+      ],
+      "value": {
+        "expr": "0",
+        "format": "%d",
+        "dashes": "1",
+        "dashText": "ISIS"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "calc",
+          "code": "0 (>H:A32NX_ISIS_KNOB_CLOCKWISE)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "calc",
+          "code": "0 (>H:A32NX_ISIS_KNOB_ANTI_CLOCKWISE)"
+        }
+      ],
+      "press": [
+        {
+          "type": "calc",
+          "code": "0 (>H:A32NX_ISIS_KNOB_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "guess",
+    "notes": "FBW_ISIS_Knob_Template: rotation fires (>H:A32NX_ISIS_KNOB_CLOCKWISE / ..._ANTI_CLOCKWISE); the push event name A32NX_ISIS_KNOB_PRESSED is inferred from the template's handler. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.power",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 ON/OFF",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_RMP_L_TOGGLE_SWITCH"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "RMP",
+        "1"
+      ],
+      "positions": [
+        "ON",
+        "OFF"
+      ],
+      "position": "on ? 0 : 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RMP_L_TOGGLE_SWITCH",
+          "op": "toggle"
+        },
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_TOGGLE_SWITCH)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template: FBW_Switch_LeftClick_MouseWheel toggles L:A32NX_RMP_L_TOGGLE_SWITCH and also fires (>H:A32NX_RMP_L_TOGGLE_SWITCH). H: part needs MobiFlight WASM; if it is unavailable the toggle of the L var alone is still sent."
+  },
+  {
+    "id": "rmp.l.transfer",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 TRANSFER",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "<-->"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_TRANSFER_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template transfer button. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.vhf1",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 VHF1",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 1"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_VHF1_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 1: (>H:A32NX_RMP_L_VHF1_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 1. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.vhf2",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 VHF2",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 2"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_VHF2_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 2: (>H:A32NX_RMP_L_VHF2_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 2. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.vhf3",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 VHF3",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF3"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 3"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_VHF3_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 3: (>H:A32NX_RMP_L_VHF3_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 3. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.hf1",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 HF1",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "HF1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 4"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_HF1_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 4: (>H:A32NX_RMP_L_HF1_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 4. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.hf2",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 HF2",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "HF2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 5"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_HF2_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 5: (>H:A32NX_RMP_L_HF2_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 5. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.am",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 AM",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "AM"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 11"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_AM_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 11: (>H:A32NX_RMP_L_AM_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 11. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.nav",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 NAV",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "NAV"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 12"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_NAV_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 12: (>H:A32NX_RMP_L_NAV_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 12. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.vor",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 VOR",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VOR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 6"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_VOR_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 6: (>H:A32NX_RMP_L_VOR_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 6. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.ils",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 ILS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "ILS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 7"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_ILS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 7: (>H:A32NX_RMP_L_ILS_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 7. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.gls",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 GLS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "GLS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 8"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_GLS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 8: (>H:A32NX_RMP_L_GLS_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 8. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.mls",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 MLS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "MLS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 9"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_MLS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 9: (>H:A32NX_RMP_L_MLS_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 9. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.adf",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 ADF",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_L_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "ADF"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 10"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_ADF_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 10: (>H:A32NX_RMP_L_ADF_BUTTON_PRESSED); lit when L:A32NX_RMP_L_SELECTED_MODE == 10. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.knob_outer",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 outer (MHz) knob",
+    "input": "dial",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "RMP",
+        "1 MHz"
+      ],
+      "value": {
+        "expr": "0",
+        "format": "%d",
+        "dashes": "1",
+        "dashText": "MHz"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_OUTER_KNOB_TURNED_CLOCKWISE)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_OUTER_KNOB_TURNED_ANTICLOCKWISE)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template OUTER knob. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.l.knob_inner",
+    "panel": "Pedestal / RMP 1",
+    "label": "RMP 1 inner (kHz) knob",
+    "input": "dial",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "RMP",
+        "1 kHz"
+      ],
+      "value": {
+        "expr": "0",
+        "format": "%d",
+        "dashes": "1",
+        "dashText": "kHz"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_INNER_KNOB_TURNED_CLOCKWISE)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_L_INNER_KNOB_TURNED_ANTICLOCKWISE)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template INNER knob. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.power",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 ON/OFF",
+    "input": "key",
+    "vars": {
+      "on": "L:A32NX_RMP_R_TOGGLE_SWITCH"
+    },
+    "icon": {
+      "kind": "switch",
+      "legend": [
+        "RMP",
+        "2"
+      ],
+      "positions": [
+        "ON",
+        "OFF"
+      ],
+      "position": "on ? 0 : 1"
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "lvar",
+          "name": "L:A32NX_RMP_R_TOGGLE_SWITCH",
+          "op": "toggle"
+        },
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_TOGGLE_SWITCH)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template: FBW_Switch_LeftClick_MouseWheel toggles L:A32NX_RMP_R_TOGGLE_SWITCH and also fires (>H:A32NX_RMP_R_TOGGLE_SWITCH). H: part needs MobiFlight WASM; if it is unavailable the toggle of the L var alone is still sent."
+  },
+  {
+    "id": "rmp.r.transfer",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 TRANSFER",
+    "input": "key",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "<-->"
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_TRANSFER_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template transfer button. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.vhf1",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 VHF1",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 1"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_VHF1_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 1: (>H:A32NX_RMP_R_VHF1_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 1. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.vhf2",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 VHF2",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 2"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_VHF2_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 2: (>H:A32NX_RMP_R_VHF2_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 2. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.vhf3",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 VHF3",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VHF3"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 3"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_VHF3_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 3: (>H:A32NX_RMP_R_VHF3_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 3. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.hf1",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 HF1",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "HF1"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 4"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_HF1_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 4: (>H:A32NX_RMP_R_HF1_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 4. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.hf2",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 HF2",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "HF2"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 5"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_HF2_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 5: (>H:A32NX_RMP_R_HF2_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 5. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.am",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 AM",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "AM"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 11"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_AM_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 11: (>H:A32NX_RMP_R_AM_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 11. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.nav",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 NAV",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "NAV"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 12"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_NAV_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 12: (>H:A32NX_RMP_R_NAV_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 12. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.vor",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 VOR",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "VOR"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 6"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_VOR_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 6: (>H:A32NX_RMP_R_VOR_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 6. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.ils",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 ILS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "ILS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 7"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_ILS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 7: (>H:A32NX_RMP_R_ILS_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 7. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.gls",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 GLS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "GLS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 8"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_GLS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 8: (>H:A32NX_RMP_R_GLS_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 8. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.mls",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 MLS",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "MLS"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 9"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_MLS_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 9: (>H:A32NX_RMP_R_MLS_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 9. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.adf",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 ADF",
+    "input": "key",
+    "vars": {
+      "mode": "L:A32NX_RMP_R_SELECTED_MODE"
+    },
+    "icon": {
+      "kind": "fcu-button",
+      "legend": [
+        "RMP",
+        "ADF"
+      ],
+      "lights": [
+        {
+          "pos": "single",
+          "label": "",
+          "color": "green",
+          "on": "mode == 10"
+        }
+      ]
+    },
+    "inputs": {
+      "press": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_ADF_BUTTON_PRESSED)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_MODE_BUTTON_AND_LED, MODE_ID 10: (>H:A32NX_RMP_R_ADF_BUTTON_PRESSED); lit when L:A32NX_RMP_R_SELECTED_MODE == 10. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.knob_outer",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 outer (MHz) knob",
+    "input": "dial",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "RMP",
+        "2 MHz"
+      ],
+      "value": {
+        "expr": "0",
+        "format": "%d",
+        "dashes": "1",
+        "dashText": "MHz"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_OUTER_KNOB_TURNED_CLOCKWISE)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_OUTER_KNOB_TURNED_ANTICLOCKWISE)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template OUTER knob. Needs the MobiFlight WASM module."
+  },
+  {
+    "id": "rmp.r.knob_inner",
+    "panel": "Pedestal / RMP 2",
+    "label": "RMP 2 inner (kHz) knob",
+    "input": "dial",
+    "vars": {},
+    "icon": {
+      "kind": "fcu-knob",
+      "legend": [
+        "RMP",
+        "2 kHz"
+      ],
+      "value": {
+        "expr": "0",
+        "format": "%d",
+        "dashes": "1",
+        "dashText": "kHz"
+      }
+    },
+    "inputs": {
+      "cw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_INNER_KNOB_TURNED_CLOCKWISE)"
+        }
+      ],
+      "ccw": [
+        {
+          "type": "calc",
+          "code": "(>H:A32NX_RMP_R_INNER_KNOB_TURNED_ANTICLOCKWISE)"
+        }
+      ]
+    },
+    "confidence": "source",
+    "notes": "FBW_RMP_CONTROLS_Template INNER knob. Needs the MobiFlight WASM module."
+  }
+]

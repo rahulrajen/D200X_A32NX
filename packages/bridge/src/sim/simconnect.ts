@@ -453,7 +453,7 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     this.log.debug("simconnect", `input event ${name} = ${value}`);
   }
 
-  async fire(eventName: string, param: number | undefined): Promise<void> {
+  async fire(eventName: string, param: number | undefined, extra?: number[]): Promise<void> {
     const h = this.handle;
     const sc = this.sc;
     if (!h || !sc) throw new Error("Sim not connected");
@@ -468,13 +468,22 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
       h.addClientEventToNotificationGroup(GROUP, id, false);
       h.setNotificationGroupPriority(GROUP, sc.NotificationPriority.HIGHEST);
     }
-    const sid = h.transmitClientEvent(
-      sc.SimConnectConstants.OBJECT_ID_USER,
-      id,
-      Math.trunc(param ?? 0),
-      GROUP,
-      sc.EventFlag.EVENT_FLAG_GROUPID_IS_PRIORITY,
-    );
+    const sid = extra?.length
+      ? h.transmitClientEventEx(
+          sc.SimConnectConstants.OBJECT_ID_USER,
+          id,
+          GROUP,
+          sc.EventFlag.EVENT_FLAG_GROUPID_IS_PRIORITY,
+          Math.trunc(param ?? 0),
+          ...extra.slice(0, 4).map((x) => Math.trunc(x)),
+        )
+      : h.transmitClientEvent(
+          sc.SimConnectConstants.OBJECT_ID_USER,
+          id,
+          Math.trunc(param ?? 0),
+          GROUP,
+          sc.EventFlag.EVENT_FLAG_GROUPID_IS_PRIORITY,
+        );
     this.track(sid, `fire ${name}(${param ?? 0})`);
     this.log.debug("simconnect", `event ${name}(${param ?? 0})`);
   }

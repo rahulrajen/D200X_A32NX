@@ -202,11 +202,68 @@ table.data tr.flash td { background: #3a2c00; }
 .settings-view { max-width: 760px; }
 
 @media (max-width: 1100px) {
-  .device-view, .layout-body, .controls-view, .vars-view, .console-view { grid-template-columns: 1fr; }
+  .device-view, .layout-body, .controls-view, .vars-view, .console-view { grid-template-columns: minmax(0, 1fr); }
   .device-side { position: static; max-height: none; }
+  .clist-items { max-height: 40vh; }
 }
 @media (max-width: 600px) {
   main { padding: 8px; }
   .topbar { gap: 6px; }
   .status { margin-left: 0; }
 }
+
+/* ---- additions: notices, banners, toast, switch, pinned slots ---- */
+.notice { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); border-left-width: 4px; margin: 0 0 10px; background: var(--panel2); font-size: 13px; }
+.notice.info { border-left-color: var(--blue); }
+.notice.warn { border-left-color: var(--amber); background: #231b00; }
+.notice .sm { margin-left: 6px; }
+.mockbar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 6px 14px; background: #3a2c00; color: var(--amber); border-bottom: 1px solid #7a5600; font-weight: 600; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; max-width: min(90vw, 560px); padding: 10px 16px; border-radius: 8px; background: #101a26; border: 1px solid var(--blue); box-shadow: 0 6px 24px #000a; }
+.toast.warn { border-color: var(--amber); background: #2a2000; }
+.toast.error { border-color: var(--red); background: #3a1010; color: #ffd0d0; }
+.crash { border-color: var(--red); }
+.panic { border-color: #5a1818; }
+input.invalid { border-color: var(--red); }
+.switch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); cursor: pointer; user-select: none; }
+.switch.on { border-color: var(--amber); color: var(--amber); background: #231b00; }
+.slot.pinned { border-color: #7a5600; }
+.slot.pinned.sel { border-color: var(--amber); }
+.slot-id { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.slot-id .badge { margin-left: 0; font-size: 10px; padding: 0 5px; }
+.slot-btn.live:hover .svg { outline: 2px solid var(--amber); }
+.toolbar { align-items: center; }
+.pagesel { max-width: 100%; min-width: 0; flex: 0 1 340px; }
+.ctl-head { align-items: flex-start; }
+.svg { position: relative; }
+.svg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.svg img.broken { background: repeating-linear-gradient(45deg, #5a1818, #5a1818 6px, #2a0c0c 6px, #2a0c0c 12px); outline: 2px solid var(--red); }
+
+/* ---- responsive hardening ---- */
+.view, .card, .device-main, .grid-wrap, .pages, .palette-card, .vtable, .cedit, .clist, .logcard { min-width: 0; }
+.view > *, main > * { min-width: 0; }
+select, input { max-width: 100%; }
+.row > .grow { min-width: 0; }
+.row.wrap > input[type="search"], .row.wrap > input.grow { flex: 1 1 160px; }
+.deck .keys .svg, .deck .dials .svg { width: 100% !important; height: auto !important; aspect-ratio: 1; max-width: 88px; }
+.deck .dials .svg { max-width: 96px; }
+.deck .slot { width: 100%; min-width: 0; }
+.slot-btn { display: block; width: 100%; max-width: 96px; }
+.slot-cap { max-width: 100%; }
+.slot-cap .ctl, .slot-id { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.dials { flex-wrap: wrap; gap: 12px 22px; }
+.dials > div { flex: 0 1 112px; min-width: 0; }
+@media (max-width: 600px) {
+  .deck { padding: 10px; }
+  .keys { gap: 4px; }
+  .slot-cap { font-size: 10px; }
+  .slot-id .badge { display: none; }
+  h2 { font-size: 18px; }
+  .toolbar .pagesel { flex-basis: 100%; order: 5; }
+}
+.inline { flex-wrap: wrap; max-width: 100%; }
+.inline > input:not([type="checkbox"]) { flex: 1 1 140px; min-width: 0; }
+.keys { justify-items: stretch; }
+.keys > div, .dials > div { width: 100%; min-width: 0; }
+.dials > div { width: auto; }
+.slot-btn { margin: 0 auto; }
+.deck .keys .svg, .deck .dials .svg { margin: 0 auto; }
