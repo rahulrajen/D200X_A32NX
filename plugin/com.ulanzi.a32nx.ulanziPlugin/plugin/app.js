@@ -10,7 +10,7 @@
  * Bridge address can be changed through Studio global settings: { "bridgeUrl": "ws://host:7878/plugin" }.
  */
 const PLUGIN_UUID = 'com.ulanzi.ulanzistudio.a32nx';
-const PLUGIN_VERSION = "0.1.1";
+const PLUGIN_VERSION = "0.1.2";
 const DEFAULT_BRIDGE = 'ws://127.0.0.1:7878/plugin';
 const ICON_PX = 196;
 

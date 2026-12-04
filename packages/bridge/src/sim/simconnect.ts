@@ -438,19 +438,57 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     this.log.debug("simconnect", `write ${v.key} = ${value}`);
   }
 
-  private async setInput(name: string, value: number) {
+  /**
+   * MSFS input events are enumerated by their base name (e.g. `A32NX_PED_ECP_ENG_PB`), but FBW's
+   * documentation (and our catalog) uses the RPN-style names `B:A32NX_PED_ECP_ENG_PB_Push`.
+   * Map the suffix to the value written with SetInputEvent:
+   *   _Push / _On -> 1, _Release / _Off -> 0, _Toggle -> flip, _Inc / _Dec -> +-1, _Set -> param.
+   */
+  private async setInput(name: string, param: number) {
     const h = this.handle;
     if (!h) throw new Error("Sim not connected");
     await this.inputReady;
-    const hash = this.inputEvents.get(norm(name));
+    const raw = name.replace(/^B:/i, "");
+    let base = raw;
+    let suffix = "";
+    let hash = this.inputEvents.get(raw.toLowerCase());
     if (hash === undefined) {
-      const near = this.inputEventNames.filter((n) => n.toLowerCase().includes(norm(name).slice(0, 12))).slice(0, 5);
+      const m = /^(.*)_(Push|Release|Inc|Dec|Toggle|Set|On|Off)$/i.exec(raw);
+      if (m) {
+        base = m[1];
+        suffix = m[2].toLowerCase();
+        hash = this.inputEvents.get(base.toLowerCase());
+      }
+    }
+    if (hash === undefined) {
+      const near = this.inputEventNames.filter((n) => n.toLowerCase().includes(raw.toLowerCase().slice(0, 12))).slice(0, 5);
       throw new Error(
         `Input event '${name}' not found (${this.inputEventNames.length} known${near.length ? `; similar: ${near.join(", ")}` : ""})`,
       );
     }
-    this.track(h.setInputEvent(hash, value), `input event ${name}=${value}`);
-    this.log.debug("simconnect", `input event ${name} = ${value}`);
+    const cur = this.lastValues.get(`B:${base}`) ?? 0;
+    let value = param;
+    switch (suffix) {
+      case "push":
+      case "on":
+        value = 1;
+        break;
+      case "release":
+      case "off":
+        value = 0;
+        break;
+      case "toggle":
+        value = cur ? 0 : 1;
+        break;
+      case "inc":
+        value = cur + 1;
+        break;
+      case "dec":
+        value = Math.max(0, cur - 1);
+        break;
+    }
+    this.track(h.setInputEvent(hash, value), `input event ${base}=${value} (${name})`);
+    this.log.info("simconnect", `input event ${base} = ${value} (from ${name})`);
   }
 
   async fire(eventName: string, param: number | undefined, extra?: number[]): Promise<void> {

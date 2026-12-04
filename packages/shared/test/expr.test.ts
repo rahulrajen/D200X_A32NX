@@ -82,19 +82,19 @@ test("icon renders valid-looking svg for each kind", () => {
   }
 });
 
-test("dial icons are 126x140 and show large values", () => {
+test("dial icons are square and show large values", () => {
   const c = {
     id: "k", panel: "p", label: "l", input: "dial" as const, vars: { v: "L:V", m: "L:M" }, inputs: {}, confidence: "doc" as const,
     icon: { kind: "fcu-knob" as const, legend: ["HDG", "TRK"], value: { expr: "v", format: "%03d", managed: "m" } },
   };
   const svg = renderControlIcon(c, { v: 90, m: 1 }, { dial: true });
-  assert.match(svg, /width="126" height="140"/);
+  assert.match(svg, /width="144" height="144"/);
   assert.ok(svg.includes(">090<"));
   const size = Number(/font-size="(\d+)"[^>]*>090</.exec(svg)?.[1]);
-  assert.ok(size >= 40, `value font size ${size} should be large`);
+  assert.ok(size >= 55, `value font size ${size} should be large`);
   // non-knob control on a dial slot still renders at dial size
   const pb = renderControlIcon({ ...c, icon: { kind: "pb", legend: ["X"] } }, {}, { dial: true });
-  assert.match(pb, /width="126" height="140"/);
+  assert.match(pb, /width="144" height="144"/);
 });
 
 // ---- strict well-formedness of every generated icon (Studio's image decoder is strict) ----
