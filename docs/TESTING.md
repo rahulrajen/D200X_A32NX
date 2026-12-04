@@ -64,7 +64,6 @@ Plain-SimConnect assumptions worth watching in the logs (`data/logs/bridge.log`,
 2. Still wrong: close the bridge, delete `data/layout.json` (a saved custom layout from earlier GUI experiments), start it again.
 3. Send the diagnostics file and `data/logs/bridge.log`.
 
-## Knob display: caption and size
+## Knob display
 
-* **A32NX Knob** (Studio's built-in knob layout, known to work on the D200X): the square icon area is fixed by Studio and the caption under it ("A32NX Knob") is Studio's own *Title*. The plugin cannot change it. To hide it, select the knob in Studio and **clear the Title field**, or set the title colour to black.
-* **A32NX Knob XL (experimental)**: uses a custom layout with a bigger icon and no caption at all. Drag it onto a knob. If the device shows it, use it. If it stays blank, your firmware does not draw custom knob layouts: remove it and keep **A32NX Knob**.
+**A32NX Knob** uses a custom layout (`layout-xl.json`): a big, framed, caption-free display with edge-to-edge numerals. It is the only knob action. If you placed the earlier `A32NX Knob` (built-in layout, with the "A32NX K" caption) or the experimental XL action, delete those and drag **A32NX Knob** onto the knobs again (re-pick the Control if you had pinned one).

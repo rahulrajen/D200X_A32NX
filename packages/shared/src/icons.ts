@@ -319,11 +319,13 @@ function renderDial(c: ControlDef, scope: Scope, opts: RenderOpts): string {
     const lcd = c.icon.value?.color || k === "readout" ? col : LCD;
     const n = Math.max(1, s.length);
     // glyphs are squeezed horizontally (textLength) so tall digits still span the full width
-    const size = Math.min(112, Math.floor(136 / (n * 0.432)));
-    const len = Math.min(136, Math.round(n * 0.6 * size));
+    const size = Math.min(104, Math.floor(124 / (n * 0.432)));
+    const len = Math.min(124, Math.round(n * 0.6 * size));
     let inner = `<rect width="${W}" height="${W}" fill="#050607"/>`;
     inner += `<text x="${W / 2}" y="${72 + size * 0.36}" font-family="${MONO}" font-weight="700" font-size="${size}" fill="${lcd}" text-anchor="middle" textLength="${len}" lengthAdjust="spacingAndGlyphs">${esc(s)}</text>`;
-    if (managed) inner += `<circle cx="${W - 12}" cy="12" r="8" fill="${lcd}" filter="url(#glow)"/>`;
+    // thin frame around the whole knob display
+    inner += `<rect x="4" y="4" width="${W - 8}" height="${W - 8}" rx="10" fill="none" stroke="${lcd}" stroke-opacity=".6" stroke-width="3"/>`;
+    if (managed) inner += `<circle cx="${W - 19}" cy="19" r="7" fill="${lcd}" filter="url(#glow)"/>`;
     return frame(inner, opts);
   }
   return renderControlIcon(c, scope, { ...opts, dial: false });
