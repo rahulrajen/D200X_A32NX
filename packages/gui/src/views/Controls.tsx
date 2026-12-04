@@ -423,7 +423,7 @@ function Form({ c, onChange }: { c: ControlDef; onChange: (c: ControlDef) => voi
               if (!a.length) delete inputs[k];
               onChange({ ...c, inputs });
             }}
-            onTest={(a) => send({ type: "fire-action", action: a })}
+            onTest={(a) => send({ type: "fire-action", action: a, control: c.id })}
           />
         </details>
       ))}
@@ -466,7 +466,7 @@ function Preview({ c }: { c: ControlDef }) {
           {c.inputs[k]!.map((a, i) => (
             <div class="row" key={i}>
               <code class="grow">{describeAction(a)}</code>
-              <button type="button" class="sm" onClick={() => send({ type: "fire-action", action: a })}>Fire</button>
+              <button type="button" class="sm" onClick={() => send({ type: "fire-action", action: a, control: c.id })}>Fire</button>
             </div>
           ))}
         </div>

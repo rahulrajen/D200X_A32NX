@@ -23,7 +23,7 @@ const write = (file, arr) => writeFileSync(join(dir, file), JSON.stringify(arr, 
 // ------------------------------------------------------------------------------------------------
 // 1. INT LT: dome, overhead integral light
 // ------------------------------------------------------------------------------------------------
-const domeSet = (pct) => [ev("CABIN_LIGHTS_SET", pct > 0 ? 1 : 0), ev("LIGHT_POTENTIOMETER_7_SET", pct)];
+const domeSet = (pct) => [ev("CABIN_LIGHTS_SET", pct > 0 ? 1 : 0), ev("LIGHT_POTENTIOMETER_SET", 7, [pct])];
 const domeVars = { pot: A("LIGHT POTENTIOMETER:7", "Percent") };
 const domeNote =
   "FBW A320_NEO_INTERIOR.xml 'INT LT DOME' (ASOBO_GT_Switch_3States): BRT = cabin light on + potentiometer 7 at 100 %, DIM = on + 20 %, OFF = off + 0 %. State read from A:LIGHT POTENTIOMETER:7 (the template's STATE tests). The model sets the cabin switch with K:2:CABIN_LIGHTS_SET; plain K:CABIN_LIGHTS_SET is used here, so if the lamp does not follow, the potentiometer event alone (LIGHT_POTENTIOMETER_7_SET, taken verbatim from FBW) still sets the brightness.";
@@ -69,9 +69,9 @@ const bright = (id, panel, label, legend, pot, notes, confidence = "source") => 
   vars: { v: A(`LIGHT POTENTIOMETER:${pot}`, "Percent") },
   icon: { kind: "fcu-knob", legend, value: { expr: "v", format: "%d", unit: "%" } },
   inputs: {
-    cw: [ev(`LIGHT_POTENTIOMETER_${pot}_SET`, "min(100, v + 5)")],
-    ccw: [ev(`LIGHT_POTENTIOMETER_${pot}_SET`, "max(0, v - 5)")],
-    push: [ev(`LIGHT_POTENTIOMETER_${pot}_SET`, "v > 0 ? 0 : 100")],
+    cw: [ev("LIGHT_POTENTIOMETER_SET", pot, ["min(100, v + 5)"])],
+    ccw: [ev("LIGHT_POTENTIOMETER_SET", pot, ["max(0, v - 5)"])],
+    push: [ev("LIGHT_POTENTIOMETER_SET", pot, ["v > 0 ? 0 : 100"])],
   },
   confidence,
   notes: `Stepless brightness knob, potentiometer ${pot} (FBW_Stepless_Potentiometer in A320_NEO_INTERIOR.xml). Rotate = +/-5 %, press = off/100 %. ${notes}`,
@@ -112,7 +112,7 @@ const orderNote =
   "K:2: multi-parameter events: `param` then `params` are in the order the FBW model pushes them (e.g. FBW's `1 r (>K:2:TAXI_LIGHTS_SET)` = index 1, then value). If the lamp does not react, try swapping param and params[0] in the GUI control editor.";
 
 // nose: OFF / TAXI / T.O  (ASOBO_LIGHTING_Switch_Light_Landing_Template, TYPE TwoSimvars, LANDING:1 + TAXI:1)
-const noseSet = (landing, taxi) => [ev("LANDING_LIGHTS_SET", 1, [landing]), ev("TAXI_LIGHTS_SET", 1, [taxi])];
+const noseSet = (landing, taxi) => [ev("LANDING_LIGHTS_SET", landing, [1]), ev("TAXI_LIGHTS_SET", taxi, [1])];
 const NOSE_TO = noseSet(1, 1);
 const NOSE_TAXI = noseSet(0, 1);
 const NOSE_OFF = noseSet(0, 0);
@@ -140,9 +140,9 @@ const landing = (side, index) => ({
   vars: { on: A(`LIGHT LANDING:${index}`, "Bool") },
   icon: { kind: "switch", legend: ["LAND", side], positions: ["ON", "OFF"], position: "on ? 0 : 1" },
   inputs: {
-    press: [ev("LANDING_LIGHTS_SET", index, ["on ? 0 : 1"])],
-    cw: [ev("LANDING_LIGHTS_SET", index, [0])],
-    ccw: [ev("LANDING_LIGHTS_SET", index, [1])],
+    press: [ev("LANDING_LIGHTS_SET", "on ? 0 : 1", [index])],
+    cw: [ev("LANDING_LIGHTS_SET", 0, [index])],
+    ccw: [ev("LANDING_LIGHTS_SET", 1, [index])],
   },
   confidence: "guess",
   notes: `FBW_Airbus_LIGHTING_Switch_Light_Landing_Template, TYPE Retractable, SIMVAR_INDEX ${index} (positions OFF / ON / RETRACT). Only ON and OFF can be driven: the RETRACT position is the Asobo template's animation/retraction state and has no public event. Replaces the earlier K:LANDING_LIGHTS_TOGGLE mapping, which toggled both lights at once. ${orderNote}`,
@@ -158,9 +158,9 @@ upsert({
   vars: { on: A("LIGHT TAXI:2", "Bool") },
   icon: { kind: "switch", legend: ["RWY", "TURN OFF"], positions: ["ON", "OFF"], position: "on ? 0 : 1" },
   inputs: {
-    press: [ev("TAXI_LIGHTS_SET", 2, ["on ? 0 : 1"]), ev("TAXI_LIGHTS_SET", 3, ["on ? 0 : 1"])],
-    cw: [ev("TAXI_LIGHTS_SET", 2, [0]), ev("TAXI_LIGHTS_SET", 3, [0])],
-    ccw: [ev("TAXI_LIGHTS_SET", 2, [1]), ev("TAXI_LIGHTS_SET", 3, [1])],
+    press: [ev("TAXI_LIGHTS_SET", "on ? 0 : 1", [2]), ev("TAXI_LIGHTS_SET", "on ? 0 : 1", [3])],
+    cw: [ev("TAXI_LIGHTS_SET", 0, [2]), ev("TAXI_LIGHTS_SET", 0, [3])],
+    ccw: [ev("TAXI_LIGHTS_SET", 1, [2]), ev("TAXI_LIGHTS_SET", 1, [3])],
   },
   confidence: "guess",
   notes: `FBW 'EXT LT RWY TURN OFF' (FBW_Switch_LeftClick_MouseWheel, SIMVAR LIGHT TAXI, TOGGLE_EVENT TAXI_LIGHTS_SET); the template's two simvar indices are not given in the XML, indices 2 and 3 (the two turn-off lights, nose taxi light is index 1) are inferred. ${orderNote}`,

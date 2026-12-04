@@ -348,7 +348,7 @@ function SlotPanel({ slot, control }: { slot: SlotInfo; control: ControlDef | un
               {control.inputs[k]!.map((a, i) => (
                 <div class="row" key={i}>
                   <code class="grow wrap-any">{describeAction(a)}</code>
-                  <button type="button" class="sm" title="Send this action to the sim now" onClick={() => send({ type: "fire-action", action: a })}>
+                  <button type="button" class="sm" title="Send this action to the sim now" onClick={() => send({ type: "fire-action", action: a, control: control.id })}>
                     Fire
                   </button>
                 </div>

@@ -80,7 +80,8 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
   private nextGetReq = REQ_GET_INPUT_EVENT_BASE;
 
   // MobiFlight
-  private mfState: "none" | "starting" | "ready" = "none";
+  private mfState: "none" | "starting" | "ready" | "unavailable" = "none";
+  private mfUnavailableAt = 0;
   private mfGen = 0;
   private rebuildTimer: NodeJS.Timeout | null = null;
   private subscribedHashes = new Set<bigint>();
@@ -201,6 +202,17 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     });
     handle.on("exception", (ex) => {
       const what = this.sendIds.get((ex as { sendId?: number }).sendId ?? -1);
+      if (what && /^mobiflight/i.test(what)) {
+        // writing to the MobiFlight client-data area failed: the WASM module is not installed in the sim
+        if (this.mfState !== "unavailable")
+          this.log.error(
+            "simconnect",
+            "MobiFlight WASM module not found in the sim: controls that need H: events or calculator code (ISIS, RMP, ...) cannot work. Install the MobiFlight WASM module (MobiFlight Connector -> Settings -> 'Install WASM module', or the 'mobiflight-event-module' package in the MSFS Community folder), restart MSFS and the bridge.",
+          );
+        this.mfState = "unavailable";
+        this.mfUnavailableAt = Date.now();
+        return;
+      }
       this.log.warn("simconnect", `SimConnect exception ${JSON.stringify(ex, (_k, v) => (typeof v === "bigint" ? String(v) : v))}${what ? ` while: ${what}` : ""}`);
     });
     // AircraftLoaded is a *filename* system event; SimStart is a plain one. Either means the
@@ -557,6 +569,11 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
 
   async calc(code: string): Promise<void> {
     if (!this.handle) throw new Error("Sim not connected");
+    if (this.mfState === "unavailable") {
+      if (Date.now() - this.mfUnavailableAt < 60000)
+        throw new Error("MobiFlight WASM module is not installed in the sim (needed for H: events / calculator code)");
+      this.mfState = "none"; // try again after a minute
+    }
     await this.mfSetup();
     this.writeMfString(MF_CLIENT_CMD_AREA_ID, `MF.SimVars.Set.${code}`);
     this.mfSent++;

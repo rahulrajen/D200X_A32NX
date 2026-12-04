@@ -64,7 +64,7 @@ export type GuiToBridge =
   | { type: "delete-control"; id: string }
   | { type: "set-var"; name: string; value: number }
   /** Manually fire an action definition (test button in the GUI). */
-  | { type: "fire-action"; action: unknown }
+  | { type: "fire-action"; action: unknown; /** Run with this control's variables so expression parameters resolve like a real key press. */ control?: string }
   | { type: "simulate-input"; slot: string; input: DeviceInput }
   | { type: "watch-var"; name: string; unit?: string }
   | { type: "unwatch-var"; name: string }

@@ -35,8 +35,11 @@
             },
             {
               "type": "event",
-              "name": "LIGHT_POTENTIOMETER_7_SET",
-              "param": 20
+              "name": "LIGHT_POTENTIOMETER_SET",
+              "param": 7,
+              "params": [
+                20
+              ]
             }
           ],
           "else": [
@@ -51,8 +54,11 @@
                 },
                 {
                   "type": "event",
-                  "name": "LIGHT_POTENTIOMETER_7_SET",
-                  "param": 0
+                  "name": "LIGHT_POTENTIOMETER_SET",
+                  "param": 7,
+                  "params": [
+                    0
+                  ]
                 }
               ],
               "else": [
@@ -63,8 +69,11 @@
                 },
                 {
                   "type": "event",
-                  "name": "LIGHT_POTENTIOMETER_7_SET",
-                  "param": 100
+                  "name": "LIGHT_POTENTIOMETER_SET",
+                  "param": 7,
+                  "params": [
+                    100
+                  ]
                 }
               ]
             }
@@ -83,8 +92,11 @@
             },
             {
               "type": "event",
-              "name": "LIGHT_POTENTIOMETER_7_SET",
-              "param": 20
+              "name": "LIGHT_POTENTIOMETER_SET",
+              "param": 7,
+              "params": [
+                20
+              ]
             }
           ],
           "else": [
@@ -99,8 +111,11 @@
                 },
                 {
                   "type": "event",
-                  "name": "LIGHT_POTENTIOMETER_7_SET",
-                  "param": 0
+                  "name": "LIGHT_POTENTIOMETER_SET",
+                  "param": 7,
+                  "params": [
+                    0
+                  ]
                 }
               ]
             }
@@ -119,8 +134,11 @@
             },
             {
               "type": "event",
-              "name": "LIGHT_POTENTIOMETER_7_SET",
-              "param": 20
+              "name": "LIGHT_POTENTIOMETER_SET",
+              "param": 7,
+              "params": [
+                20
+              ]
             }
           ],
           "else": [
@@ -135,8 +153,11 @@
                 },
                 {
                   "type": "event",
-                  "name": "LIGHT_POTENTIOMETER_7_SET",
-                  "param": 100
+                  "name": "LIGHT_POTENTIOMETER_SET",
+                  "param": 7,
+                  "params": [
+                    100
+                  ]
                 }
               ]
             }
@@ -182,8 +203,11 @@
         },
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_7_SET",
-          "param": 100
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 7,
+          "params": [
+            100
+          ]
         }
       ]
     },
@@ -225,8 +249,11 @@
         },
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_7_SET",
-          "param": 20
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 7,
+          "params": [
+            20
+          ]
         }
       ]
     },
@@ -268,8 +295,11 @@
         },
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_7_SET",
-          "param": 0
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 7,
+          "params": [
+            0
+          ]
         }
       ]
     },
@@ -303,22 +333,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_86_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 86,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_86_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 86,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_86_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 86,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -352,22 +391,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_85_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 85,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_85_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 85,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_85_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 85,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -401,22 +449,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_83_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 83,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_83_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 83,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_83_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 83,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -450,22 +507,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_84_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 84,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_84_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 84,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_84_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 84,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -499,22 +565,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_10_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 10,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_10_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 10,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_10_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 10,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -548,22 +623,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_11_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 11,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_11_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 11,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_11_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 11,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -597,22 +681,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_76_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 76,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_76_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 76,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_76_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 76,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -646,22 +739,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_87_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 87,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_87_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 87,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_87_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 87,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -695,22 +797,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_88_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 88,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_88_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 88,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_88_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 88,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -744,22 +855,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_89_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 89,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_89_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 89,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_89_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 89,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -793,22 +913,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_94_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 94,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_94_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 94,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_94_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 94,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -842,22 +971,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_90_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 90,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_90_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 90,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_90_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 90,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -891,22 +1029,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_91_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 91,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_91_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 91,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_91_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 91,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -940,22 +1087,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_95_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 95,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_95_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 95,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_95_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 95,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -989,22 +1145,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_92_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 92,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_92_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 92,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_92_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 92,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },
@@ -1038,22 +1203,31 @@
       "cw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_93_SET",
-          "param": "min(100, v + 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 93,
+          "params": [
+            "min(100, v + 5)"
+          ]
         }
       ],
       "ccw": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_93_SET",
-          "param": "max(0, v - 5)"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 93,
+          "params": [
+            "max(0, v - 5)"
+          ]
         }
       ],
       "push": [
         {
           "type": "event",
-          "name": "LIGHT_POTENTIOMETER_93_SET",
-          "param": "v > 0 ? 0 : 100"
+          "name": "LIGHT_POTENTIOMETER_SET",
+          "param": 93,
+          "params": [
+            "v > 0 ? 0 : 100"
+          ]
         }
       ]
     },

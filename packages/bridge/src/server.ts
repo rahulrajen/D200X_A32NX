@@ -317,7 +317,7 @@ export function startServer(d: ServerDeps): { server: Server; close: () => void 
         }
         return;
       case "fire-action":
-        await engine.runActions([msg.action as never]);
+        await engine.runActions([msg.action as never], msg.control ? engine.getControl(msg.control) : undefined);
         return;
       case "simulate-input": {
         const slot = engine.slotById(msg.slot);
