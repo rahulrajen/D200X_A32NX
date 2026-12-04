@@ -619,6 +619,14 @@
     "date": "2026-12-04",
     "evidence": "reacted: A32NX_VENTILATION_EXTRACT_TOGGLE"
   },
+  "ovhd.wiper.left": {
+    "date": "2026-12-04",
+    "evidence": "reacted: CIRCUIT SWITCH ON:77,Bool, CIRCUIT POWER SETTING:77,Percent"
+  },
+  "ovhd.wiper.right": {
+    "date": "2026-12-04",
+    "evidence": "reacted: CIRCUIT SWITCH ON:80,Bool, CIRCUIT POWER SETTING:80,Percent"
+  },
   "ped.atc.alt": {
     "date": "2026-12-04",
     "evidence": "reacted: A32NX_SWITCH_ATC_ALT"

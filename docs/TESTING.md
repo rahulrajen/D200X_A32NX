@@ -67,3 +67,12 @@ Plain-SimConnect assumptions worth watching in the logs (`data/logs/bridge.log`,
 ## Knob display
 
 **A32NX Knob** uses a custom layout (`layout-xl.json`): a big, framed, caption-free display with edge-to-edge numerals. It is the only knob action. If you placed the earlier `A32NX Knob` (built-in layout, with the "A32NX K" caption) or the experimental XL action, delete those and drag **A32NX Knob** onto the knobs again (re-pick the Control if you had pinned one).
+
+## MobiFlight WASM module (ISIS, RMP, ATC keypad, clock reset/set)
+
+44 controls trigger `H:` events, which plain SimConnect cannot do; they go through the MobiFlight WASM module. On the test sim the bridge tried every message size down to 64 bytes and every write to the `MobiFlight.Command` area returned `OUT_OF_BOUNDS`, which means that area does not exist: the module is not installed (or not loaded).
+
+To enable these controls:
+1. Install MobiFlight (https://www.mobiflight.com), then in MobiFlight Connector: *Settings -> MobiFlight Modules -> Install WASM module* (or copy the `mobiflight-event-module` package into the MSFS **Community** folder).
+2. Restart MSFS and the bridge. The bridge log shows `MobiFlight WASM channel ready (...)` when it works; GUI -> Dashboard -> diagnostics `simulator.details.mobiflight` shows the state.
+3. Re-run `node scripts/sim-verify.mjs --url ws://HOST:7878/gui --tier all --only "^(ip\.isis|rmp\.|ped\.atc\.key|ip\.clock)"` (aircraft on the ground).

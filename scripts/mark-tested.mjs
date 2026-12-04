@@ -13,7 +13,7 @@ if (!files.length) {
   process.exit(1);
 }
 // controls whose definition changed after they were tested: must be re-verified before they count
-const STALE = new Set(["ovhd.wiper.left", "ovhd.wiper.right"]);
+const STALE = new Set([]);
 const today = new Date().toISOString().slice(0, 10);
 const vpath = join(root, "catalog", "verified.json");
 const verified = existsSync(vpath) ? JSON.parse(readFileSync(vpath, "utf8")) : {};
