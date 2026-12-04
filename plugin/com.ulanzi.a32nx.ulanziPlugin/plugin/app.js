@@ -10,7 +10,7 @@
  * Bridge address can be changed through Studio global settings: { "bridgeUrl": "ws://host:7878/plugin" }.
  */
 const PLUGIN_UUID = 'com.ulanzi.ulanzistudio.a32nx';
-const PLUGIN_VERSION = "0.1.3";
+const PLUGIN_VERSION = "0.1.4";
 const DEFAULT_BRIDGE = 'ws://127.0.0.1:7878/plugin';
 const ICON_PX = 196;
 
@@ -114,7 +114,7 @@ function applySettings(slot, param) {
 
 function controllerOf(jsn) {
   if (jsn.controller === 'Encoder' || jsn.controller === 'Keypad') return jsn.controller;
-  return String(jsn.uuid || '').endsWith('.knob') ? 'Encoder' : 'Keypad';
+  return /\.knob(xl)?$/.test(String(jsn.uuid || '')) ? 'Encoder' : 'Keypad';
 }
 
 function sendSlot(slot) {

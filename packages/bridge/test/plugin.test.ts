@@ -136,3 +136,11 @@ test("plugin: dial svg size is honoured and setactive without a flag does not de
   assert.equal(p.icons.length, 1);
   assert.equal(p.icons[0].text, " ", "knob displays get a blank caption so the action name is not shown");
 });
+
+test("plugin: the XL knob action is also treated as an encoder", async () => {
+  const p = loadPlugin();
+  p.handlers.onAdd({ ...key, uuid: "com.ulanzi.ulanzistudio.a32nx.knobxl" });
+  await sleep(10);
+  const slotMsgs = p.bridgeSent.filter((m: any) => m.type === "slot");
+  assert.equal(slotMsgs[slotMsgs.length - 1].slot.controller, "Encoder");
+});

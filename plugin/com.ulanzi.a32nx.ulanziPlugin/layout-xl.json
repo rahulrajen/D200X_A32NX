@@ -1,0 +1,26 @@
+{
+  "id": "a32nxknobxl",
+  "items": [
+    {
+      "type": "pixmap",
+      "key": "icon",
+      "background": "transparent",
+      "enabled": true,
+      "rect": [0, 0, 126, 126],
+      "zOrder": 0,
+      "value": "assets/icons/icon.png"
+    },
+    {
+      "type": "text",
+      "key": "title",
+      "background": "transparent",
+      "enabled": false,
+      "rect": [0, 126, 126, 14],
+      "zOrder": 1,
+      "alignment": "center",
+      "color": "#000000",
+      "font": { "size": 7 },
+      "text": ""
+    }
+  ]
+}
