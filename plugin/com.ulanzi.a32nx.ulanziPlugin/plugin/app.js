@@ -10,7 +10,7 @@
  * Bridge address can be changed through Studio global settings: { "bridgeUrl": "ws://host:7878/plugin" }.
  */
 const PLUGIN_UUID = 'com.ulanzi.ulanzistudio.a32nx';
-const PLUGIN_VERSION = "0.1.2";
+const PLUGIN_VERSION = "0.1.3";
 const DEFAULT_BRIDGE = 'ws://127.0.0.1:7878/plugin';
 const ICON_PX = 196;
 
@@ -314,7 +314,10 @@ async function pump() {
         inflight[ctx] = false;
         if (pending[ctx]) continue; // a newer request arrived meanwhile: this one is stale
         lastSvg[ctx] = svg;
-        $UD.setBaseDataIcon(ctx, png);
+        // Knob displays show a caption under the icon (by default the action name, "A32NX K..."):
+        // an explicit blank caption replaces it so only the big numbers remain.
+        if (slots[ctx].controller === 'Encoder') $UD.setBaseDataIcon(ctx, png, ' ');
+        else $UD.setBaseDataIcon(ctx, png);
         await sleep(10); // be gentle with Studio: bursts of icons can be dropped
       } catch (e) {
         inflight[ctx] = false;

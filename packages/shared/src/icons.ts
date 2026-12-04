@@ -306,8 +306,9 @@ export function varsOfControl(c: ControlDef): { alias: string; name: string; uni
 }
 
 // ---------------------------------------------------------------------------
-// Dial (D200X knob display) icons: square like keys (Studio's knob layout shows a square icon
-// area), but laid out for knobs: tiny legend, one huge value, no extra chrome.
+// Dial (D200X knob display) icons. Studio's built-in knob layout shows a SQUARE icon (about
+// 100x100 px on the device), so the value is drawn edge to edge: huge condensed digits, no
+// legend, no frame. Only the managed dot (top right) and dashes/STD remain as state.
 // ---------------------------------------------------------------------------
 
 function renderDial(c: ControlDef, scope: Scope, opts: RenderOpts): string {
@@ -316,14 +317,13 @@ function renderDial(c: ControlDef, scope: Scope, opts: RenderOpts): string {
     const { s, managed } = valueText(c, scope);
     const col = LIT[c.icon.value?.color ?? (k === "readout" ? "green" : "amber")];
     const lcd = c.icon.value?.color || k === "readout" ? col : LCD;
-    let inner = `<rect x="2" y="2" width="${W - 4}" height="${W - 4}" rx="12" fill="#14161a" stroke="#000" stroke-width="2"/>`;
-    inner += legendLines([c.icon.legend.join(" ")], W / 2, 20, c.icon.legendColor ?? "#e8ecf1", 130, 20, 22);
-    inner += `<rect x="6" y="34" width="${W - 12}" height="${c.icon.value?.unit ? 82 : 100}" rx="8" fill="#050607" stroke="#2a2d33" stroke-width="2"/>`;
-    const size = Math.min(78, Math.floor(124 / (Math.max(1, s.length) * 0.6)));
-    const boxMid = 34 + (c.icon.value?.unit ? 41 : 50);
-    inner += text(s, W / 2, boxMid + size * 0.36, size, lcd, "", MONO);
-    if (managed) inner += `<circle cx="${W - 18}" cy="48" r="7" fill="${lcd}" filter="url(#glow)"/>`;
-    if (c.icon.value?.unit) inner += text(c.icon.value.unit, W / 2, 133, 14, "#8b929c");
+    const n = Math.max(1, s.length);
+    // glyphs are squeezed horizontally (textLength) so tall digits still span the full width
+    const size = Math.min(112, Math.floor(136 / (n * 0.432)));
+    const len = Math.min(136, Math.round(n * 0.6 * size));
+    let inner = `<rect width="${W}" height="${W}" fill="#050607"/>`;
+    inner += `<text x="${W / 2}" y="${72 + size * 0.36}" font-family="${MONO}" font-weight="700" font-size="${size}" fill="${lcd}" text-anchor="middle" textLength="${len}" lengthAdjust="spacingAndGlyphs">${esc(s)}</text>`;
+    if (managed) inner += `<circle cx="${W - 12}" cy="12" r="8" fill="${lcd}" filter="url(#glow)"/>`;
     return frame(inner, opts);
   }
   return renderControlIcon(c, scope, { ...opts, dial: false });

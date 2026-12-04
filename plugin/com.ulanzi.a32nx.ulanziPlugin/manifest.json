@@ -3,7 +3,7 @@
   "Name": "FlyByWire A32NX",
   "Description": "Control the FlyByWire A32NX in MSFS 2020: FCU, EFIS, glareshield, overhead and pedestal with live state icons.",
   "Icon": "assets/icons/icon.png",
-  "Version": "0.1.2",
+  "Version": "0.1.3",
   "Category": "FlyByWire A32NX",
   "CategoryIcon": "assets/icons/categoryIcon.png",
   "CodePath": "plugin/app.html",

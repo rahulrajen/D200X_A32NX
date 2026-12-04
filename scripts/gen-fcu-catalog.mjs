@@ -71,7 +71,7 @@ fcu.push(
   knob("fcu.hdg", "FCU HDG/TRK knob", ["HDG", "TRK"], "HDG_TRK", "v", "%03d", "", "m", "d", "HDG", {
     m: L("A32NX_FCU_AFS_DISPLAY_HDG_TRK_MANAGED"), d: L("A32NX_FCU_AFS_DISPLAY_HDG_TRK_DASHES"),
   }),
-  knob("fcu.alt", "FCU ALT knob", ["ALT"], "ALT", "v", "%05d", "ft", "m", null, "ALT", {
+  knob("fcu.alt", "FCU ALT knob", ["ALT"], "ALT", "v", "%d", "ft", "m", null, "ALT", {
     m: L("A32NX_FCU_AFS_DISPLAY_LVL_CH_MANAGED"),
   }),
   knob("fcu.vs", "FCU V/S-FPA knob", ["V/S", "FPA"], "VS_FPA", "v", "%04d", "", null, "d", "VS", {

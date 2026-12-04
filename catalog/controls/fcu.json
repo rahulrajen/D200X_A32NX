@@ -517,7 +517,7 @@
       ],
       "value": {
         "expr": "v",
-        "format": "%05d",
+        "format": "%d",
         "unit": "ft",
         "managed": "m"
       }

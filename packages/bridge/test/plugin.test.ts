@@ -15,7 +15,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Loads the real plugin main service into a sandbox with a fake Ulanzi API, canvas and bridge socket. */
 function loadPlugin() {
   const handlers: Record<string, (j: any) => void> = {};
-  const icons: { ctx: string; png: string }[] = [];
+  const icons: { ctx: string; png: string; text?: string }[] = [];
   const sockets: any[] = [];
   const bridgeSent: any[] = [];
   const reg = (name: string) => (fn: (j: any) => void) => {
@@ -29,8 +29,8 @@ function loadPlugin() {
     toast() {},
     showAlert() {},
     sendToPropertyInspector() {},
-    setBaseDataIcon(ctx: string, png: string) {
-      icons.push({ ctx, png });
+    setBaseDataIcon(ctx: string, png: string, text?: string) {
+      icons.push({ ctx, png, text });
     },
   };
   for (const n of [
@@ -134,4 +134,5 @@ test("plugin: dial svg size is honoured and setactive without a flag does not de
   });
   await sleep(60);
   assert.equal(p.icons.length, 1);
+  assert.equal(p.icons[0].text, " ", "knob displays get a blank caption so the action name is not shown");
 });
