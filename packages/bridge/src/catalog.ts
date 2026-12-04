@@ -67,6 +67,22 @@ export function loadCatalog(catalogDir: string, dataDir: string, log: Logger): C
   };
   load(join(catalogDir, "controls"), "default");
   load(join(dataDir, "controls"), "user");
+  // controls confirmed on a live sim (scripts/mark-tested.mjs) are shown as "tested"
+  const vp = join(catalogDir, "verified.json");
+  if (existsSync(vp)) {
+    try {
+      const verified = JSON.parse(readFileSync(vp, "utf8")) as Record<string, { date: string; evidence?: string }>;
+      for (const [id, v] of Object.entries(verified)) {
+        const e = out.controls.get(id);
+        if (e && e.source === "default") {
+          e.control.confidence = "tested";
+          e.control.notes = `${e.control.notes ?? ""}${e.control.notes ? " " : ""}[Verified on a live sim ${v.date}${v.evidence ? ": " + v.evidence : ""}]`;
+        }
+      }
+    } catch (e) {
+      log.warn("catalog", `verified.json unreadable: ${(e as Error).message}`);
+    }
+  }
   log.info("catalog", `Loaded ${out.controls.size} controls (${out.problems.length} problem(s))`);
   for (const p of out.problems) log.warn("catalog", p);
   return out;

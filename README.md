@@ -99,6 +99,6 @@ Bridge options: `--mock`, `--port 7878`, `--lan` (open the GUI from other PCs; `
 
 * Not every control can be driven by plain SimConnect. `B:` input events and `H:` events/calculator code are supported (the latter through the MobiFlight WASM module, experimental). Two-parameter `K:2:` events are not.
 * Guarded switches (IDG disconnect, fire agents, RAT) fire without their guard.
-* 16 controls are marked `guess` and 194 `source` (derived from FBW source, not yet confirmed in the sim); none is marked `tested` yet. The GUI shows the confidence per control; mark controls *tested* once you have verified them.
+* 184 of the 312 controls are confirmed (`tested`) on a live sim, see docs/VERIFICATION.md. The rest are `doc` or `source` (names taken from FBW docs and source) or `guess`; the GUI shows the confidence of every control.
 
 Not affiliated with FlyByWire Simulations, Microsoft or Ulanzi. MIT licensed.

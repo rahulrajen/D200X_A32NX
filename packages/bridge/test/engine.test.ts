@@ -202,3 +202,11 @@ test("press-and-turn on a knob does not fire push on release", async () => {
   assert.equal(get(sim, "A32NX_FCU_AFS_DISPLAY_HDG_TRK_MANAGED"), 0, "no push after press-and-turn");
   engine.stop();
 });
+
+test("controls verified on a live sim are loaded as 'tested'", () => {
+  const { engine } = setup();
+  const tested = engine.allControls().filter((c) => c.confidence === "tested");
+  assert.ok(tested.length >= 100, `expected >=100 tested controls, got ${tested.length}`);
+  assert.ok(tested.some((c) => c.id === "ovhd.intlt.dome"));
+  engine.stop();
+});
