@@ -62,6 +62,7 @@ function text(
 function defs(): string {
   return `<defs>
 <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363b43"/><stop offset="1" stop-color="#22262c"/></linearGradient>
+<linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d8de"/><stop offset="0.5" stop-color="#8f969f"/><stop offset="1" stop-color="#5d646c"/></linearGradient>
 <linearGradient id="knob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b515b"/><stop offset="1" stop-color="#1c1f24"/></linearGradient>
 <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>`;
@@ -319,13 +320,14 @@ function renderDial(c: ControlDef, scope: Scope, opts: RenderOpts): string {
     const lcd = c.icon.value?.color || k === "readout" ? col : LCD;
     const n = Math.max(1, s.length);
     // glyphs are squeezed horizontally (textLength) so tall digits still span the full width
-    const size = Math.min(104, Math.floor(124 / (n * 0.432)));
-    const len = Math.min(124, Math.round(n * 0.6 * size));
+    const size = Math.min(100, Math.floor(118 / (n * 0.432)));
+    const len = Math.min(118, Math.round(n * 0.6 * size));
     let inner = `<rect width="${W}" height="${W}" fill="#050607"/>`;
     inner += `<text x="${W / 2}" y="${72 + size * 0.36}" font-family="${MONO}" font-weight="700" font-size="${size}" fill="${lcd}" text-anchor="middle" textLength="${len}" lengthAdjust="spacingAndGlyphs">${esc(s)}</text>`;
-    // thin frame around the whole knob display
-    inner += `<rect x="4" y="4" width="${W - 8}" height="${W - 8}" rx="10" fill="none" stroke="${lcd}" stroke-opacity=".6" stroke-width="3"/>`;
-    if (managed) inner += `<circle cx="${W - 19}" cy="19" r="7" fill="${lcd}" filter="url(#glow)"/>`;
+    // A320-style metallic bezel around the whole knob display (light grey, like the FCU)
+    inner += `<rect x="4" y="4" width="${W - 8}" height="${W - 8}" rx="13" fill="none" stroke="url(#bezel)" stroke-width="8"/>`;
+    inner += `<rect x="9" y="9" width="${W - 18}" height="${W - 18}" rx="9" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="2"/>`;
+    if (managed) inner += `<circle cx="${W - 21}" cy="21" r="6" fill="${lcd}" filter="url(#glow)"/>`;
     return frame(inner, opts);
   }
   return renderControlIcon(c, scope, { ...opts, dial: false });
