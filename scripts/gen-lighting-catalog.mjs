@@ -198,8 +198,8 @@ upsert({
 // wipers (FBW_Airbus_Wiper_Knob in A32NX_Interior_Misc.xml, circuits 77/80, slow 75 %, fast 100 %)
 const wiper = (side, circuit) => {
   const on = "on";
-  const wiperSlow = [iff(`${on} == 0`, [ev("ELECTRICAL_CIRCUIT_TOGGLE", circuit)]), ev("ELECTRICAL_CIRCUIT_POWER_SETTING_SET", 75, [circuit])];
-  const wiperFast = [iff(`${on} == 0`, [ev("ELECTRICAL_CIRCUIT_TOGGLE", circuit)]), ev("ELECTRICAL_CIRCUIT_POWER_SETTING_SET", 100, [circuit])];
+  const wiperSlow = [iff(`${on} == 0`, [ev("ELECTRICAL_CIRCUIT_TOGGLE", circuit)]), ev("ELECTRICAL_CIRCUIT_POWER_SETTING_SET", circuit, [75])];
+  const wiperFast = [iff(`${on} == 0`, [ev("ELECTRICAL_CIRCUIT_TOGGLE", circuit)]), ev("ELECTRICAL_CIRCUIT_POWER_SETTING_SET", circuit, [100])];
   const wiperOff = [iff(on, [ev("ELECTRICAL_CIRCUIT_TOGGLE", circuit)])];
   const pos = "on == 0 ? 0 : (pct < 90 ? 1 : 2)";
   return {
@@ -210,9 +210,9 @@ const wiper = (side, circuit) => {
     vars: { on: A(`CIRCUIT SWITCH ON:${circuit}`, "Bool"), pct: A(`CIRCUIT POWER SETTING:${circuit}`, "Percent") },
     icon: { kind: "selector", legend: ["WIPER", side], positions: ["OFF", "SLOW", "FAST"], position: pos },
     inputs: {
-      press: [iff(`${pos} == 0`, wiperSlow, [iff(`${pos} == 1`, wiperFast, wiperOff)])],
-      cw: [iff(`${pos} == 0`, wiperSlow, [iff(`${pos} == 1`, wiperFast)])],
-      ccw: [iff(`${pos} == 2`, wiperSlow, [iff(`${pos} == 1`, wiperOff)])],
+      press: [iff(`(${pos}) == 0`, wiperSlow, [iff(`(${pos}) == 1`, wiperFast, wiperOff)])],
+      cw: [iff(`(${pos}) == 0`, wiperSlow, [iff(`(${pos}) == 1`, wiperFast)])],
+      ccw: [iff(`(${pos}) == 2`, wiperSlow, [iff(`(${pos}) == 1`, wiperOff)])],
     },
     confidence: "source",
     notes: `FBW_Airbus_Wiper_Knob: circuit ${circuit}; OFF = ELECTRICAL_CIRCUIT_TOGGLE when on; SLOW/FAST = switch on, then \`75 or 100, ${circuit} (>K:2:ELECTRICAL_CIRCUIT_POWER_SETTING_SET)\` (power first, circuit second, as pushed by the model). ${orderNote}`,

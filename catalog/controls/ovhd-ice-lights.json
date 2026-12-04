@@ -268,7 +268,7 @@
       "press": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 0",
           "then": [
             {
               "type": "if",
@@ -284,16 +284,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 77,
               "params": [
-                77
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",
@@ -309,9 +309,9 @@
                 {
                   "type": "event",
                   "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-                  "param": 100,
+                  "param": 77,
                   "params": [
-                    77
+                    100
                   ]
                 }
               ],
@@ -335,7 +335,7 @@
       "cw": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 0",
           "then": [
             {
               "type": "if",
@@ -351,16 +351,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 77,
               "params": [
-                77
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",
@@ -376,9 +376,9 @@
                 {
                   "type": "event",
                   "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-                  "param": 100,
+                  "param": 77,
                   "params": [
-                    77
+                    100
                   ]
                 }
               ]
@@ -389,7 +389,7 @@
       "ccw": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 2",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 2",
           "then": [
             {
               "type": "if",
@@ -405,16 +405,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 77,
               "params": [
-                77
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",
@@ -468,7 +468,7 @@
       "press": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 0",
           "then": [
             {
               "type": "if",
@@ -484,16 +484,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 80,
               "params": [
-                80
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",
@@ -509,9 +509,9 @@
                 {
                   "type": "event",
                   "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-                  "param": 100,
+                  "param": 80,
                   "params": [
-                    80
+                    100
                   ]
                 }
               ],
@@ -535,7 +535,7 @@
       "cw": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 0",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 0",
           "then": [
             {
               "type": "if",
@@ -551,16 +551,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 80,
               "params": [
-                80
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",
@@ -576,9 +576,9 @@
                 {
                   "type": "event",
                   "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-                  "param": 100,
+                  "param": 80,
                   "params": [
-                    80
+                    100
                   ]
                 }
               ]
@@ -589,7 +589,7 @@
       "ccw": [
         {
           "type": "if",
-          "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 2",
+          "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 2",
           "then": [
             {
               "type": "if",
@@ -605,16 +605,16 @@
             {
               "type": "event",
               "name": "ELECTRICAL_CIRCUIT_POWER_SETTING_SET",
-              "param": 75,
+              "param": 80,
               "params": [
-                80
+                75
               ]
             }
           ],
           "else": [
             {
               "type": "if",
-              "cond": "on == 0 ? 0 : (pct < 90 ? 1 : 2) == 1",
+              "cond": "(on == 0 ? 0 : (pct < 90 ? 1 : 2)) == 1",
               "then": [
                 {
                   "type": "if",

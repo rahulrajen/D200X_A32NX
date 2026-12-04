@@ -7,6 +7,7 @@ const url = all("url")[0] ?? "ws://127.0.0.1:7878/gui";
 const watch = all("watch");
 const fires = all("fire").map((s) => JSON.parse(s));
 const wait = Number(all("wait")[0] ?? 800);
+const control = all("control")[0]; // run actions in this control's context (expression params)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ws = new WebSocket(url);
 const vals = new Map();
@@ -26,7 +27,7 @@ const show = (t) => console.log(t.padEnd(10), watch.map((n) => `${n.split(",")[0
 show("before");
 for (const f of fires) {
   const l0 = log.length, e0 = events.length;
-  ws.send(JSON.stringify({ type: "fire-action", action: f }));
+  ws.send(JSON.stringify({ type: "fire-action", action: f, control }));
   await sleep(wait);
   show("after");
   const errs = events.slice(e0).filter((e) => !e.ok).map((e) => e.error);

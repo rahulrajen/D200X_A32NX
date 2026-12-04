@@ -103,11 +103,13 @@ const fire = async (actions, controlId) => {
 };
 
 const results = [];
+const firstBase = new Map(); // first value seen for each variable = the state to restore at the end
 for (const c of list) {
   const vk = Object.entries(c.vars ?? {}).map(([alias, v]) => ({ alias, ...keyOf(v) }));
   for (const v of vk) send({ type: "watch-var", name: v.kind === "A" ? `A:${v.name}` : v.kind === "B" ? `B:${v.name}` : `L:${v.name}`, unit: v.unit });
   await sleep(500);
   const base = Object.fromEntries(vk.map((v) => [v.key, vals.get(v.key)]));
+  for (const [k, v] of Object.entries(base)) if (!firstBase.has(k) && v !== undefined && v !== null) firstBase.set(k, v);
   const t0 = Date.now();
   const e0 = events.length;
   const l0 = logs.length;
@@ -146,6 +148,19 @@ for (const c of list) {
   results.push({ id: c.id, panel: c.panel, label: c.label, status, touched: [...touched], restored, evErr, simLogs, nullVars, base, final });
   const mark = { OK: "✔", ERROR: "✖", "NO-REACTION": "?", "NO-INPUT": "-" }[status];
   console.log(`${mark} ${c.id.padEnd(34)} ${status.padEnd(11)} ${touched.size ? "reacted: " + [...touched].map((k) => k.replace(/^[LAB]:/, "")).join(", ").slice(0, 60) : ""}${evErr.length ? "  ERR: " + evErr[0] : ""}${restored ? "" : "  [NOT RESTORED]"}${nullVars.length ? "  [null vars: " + nullVars.length + "]" : ""}`);
+}
+// ---- restore: put every L: variable back to its original value, report A:/B: ones that differ ----
+if (!argv.includes("--no-restore")) {
+  await sleep(500);
+  const diffs = [...firstBase].filter(([k, v]) => vals.get(k) !== undefined && vals.get(k) !== null && Math.abs(vals.get(k) - v) > 0.01);
+  for (const [k, v] of diffs.filter(([k]) => k.startsWith("L:"))) {
+    send({ type: "set-var", name: k, value: v });
+    await sleep(120);
+  }
+  const rest = diffs.filter(([k]) => !k.startsWith("L:"));
+  console.log(`
+restored ${diffs.length - rest.length} L: variables to their original values`);
+  for (const [k, v] of rest) console.log(`  MANUAL: ${k} is ${vals.get(k)}, was ${v}`);
 }
 const count = (s) => results.filter((r) => r.status === s).length;
 console.log(`\nSUMMARY ok=${count("OK")} no-reaction=${count("NO-REACTION")} error=${count("ERROR")} no-input=${count("NO-INPUT")} not-restored=${results.filter((r) => !r.restored).length}`);
