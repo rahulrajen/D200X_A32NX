@@ -35,7 +35,6 @@ const MF_CLIENT_NAME = "A32NXD200X";
 const MF_CMD_AREA_ID = 9101;
 const MF_CLIENT_CMD_AREA_ID = 9103;
 const MF_DEF_ID = 9102;
-const MF_MSG_SIZE = 1024;
 
 const norm = (n: string) => n.replace(/^B:/i, "").toLowerCase();
 
@@ -82,6 +81,10 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
   // MobiFlight
   private mfState: "none" | "starting" | "ready" | "unavailable" = "none";
   private mfUnavailableAt = 0;
+  private mfSizes = [1024, 255, 512, 256, 128, 64];
+  private mfSize = 1024;
+  private mfArray = 1;
+  private mfExc: { at: number; name: string; what: string }[] = [];
   private mfGen = 0;
   private rebuildTimer: NodeJS.Timeout | null = null;
   private subscribedHashes = new Set<bigint>();
@@ -107,7 +110,7 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
       mappedEvents: [...this.events.keys()],
       inputEventCount: this.inputEventNames.length,
       inputEventsSample: this.inputEventNames.filter((n) => /a32nx|fbw/i.test(n)).slice(0, 400),
-      mobiflight: { state: this.mfState, commandsSent: this.mfSent },
+      mobiflight: { state: this.mfState, commandsSent: this.mfSent, size: this.mfSize, arrayCount: this.mfArray, recentExceptions: this.mfExc.slice(-6) },
     };
   }
 
@@ -203,14 +206,11 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     handle.on("exception", (ex) => {
       const what = this.sendIds.get((ex as { sendId?: number }).sendId ?? -1);
       if (what && /^mobiflight/i.test(what)) {
-        // writing to the MobiFlight client-data area failed: the WASM module is not installed in the sim
-        if (this.mfState !== "unavailable")
-          this.log.error(
-            "simconnect",
-            "MobiFlight WASM module not found in the sim: controls that need H: events or calculator code (ISIS, RMP, ...) cannot work. Install the MobiFlight WASM module (MobiFlight Connector -> Settings -> 'Install WASM module', or the 'mobiflight-event-module' package in the MSFS Community folder), restart MSFS and the bridge.",
-          );
-        this.mfState = "unavailable";
-        this.mfUnavailableAt = Date.now();
+        // MobiFlight never acknowledges commands; exceptions are the only signal (see mfSetup)
+        const name = String((ex as { exceptionName?: string }).exceptionName ?? "");
+        this.mfExc.push({ at: Date.now(), name, what });
+        if (this.mfExc.length > 50) this.mfExc.shift();
+        if (this.mfState === "ready") this.mfFail(`SimConnect exception ${name} on '${what}'`);
         return;
       }
       this.log.warn("simconnect", `SimConnect exception ${JSON.stringify(ex, (_k, v) => (typeof v === "bigint" ? String(v) : v))}${what ? ` while: ${what}` : ""}`);
@@ -542,11 +542,27 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
 
   private writeMfString(areaId: number, text: string) {
     const h = this.handle!;
-    const buf = Buffer.alloc(MF_MSG_SIZE);
-    buf.write(text, 0, MF_MSG_SIZE - 1, "latin1");
-    this.track(h.setClientData(areaId, MF_DEF_ID, 0, 1, MF_MSG_SIZE, buf), `mobiflight '${text.slice(0, 60)}'`);
+    const size = this.mfSize;
+    const buf = Buffer.alloc(size);
+    buf.write(text, 0, size - 1, "latin1");
+    this.track(h.setClientData(areaId, MF_DEF_ID, 0, this.mfArray, size, buf), `mobiflight '${text.slice(0, 60)}'`);
   }
 
+  private mfFail(reason: string) {
+    if (this.mfState !== "unavailable")
+      this.log.error(
+        "simconnect",
+        `MobiFlight WASM channel unavailable (${reason}). Controls that need H: events or calculator code (ISIS, RMP, ATC keypad, clock) cannot work. Install/update the MobiFlight WASM module (MobiFlight Connector -> Settings -> 'Install WASM module'), restart MSFS and the bridge. Last tried: size ${this.mfSize}, arrayCount ${this.mfArray}.`,
+      );
+    this.mfState = "unavailable";
+    this.mfUnavailableAt = Date.now();
+  }
+
+  /**
+   * Opens the MobiFlight command channel. The WASM module never acknowledges commands, so the only
+   * feedback is SimConnect exceptions. Message size and the SetClientData array-count field are
+   * negotiated: every combination is tried until a probe command produces no exception.
+   */
   private async mfSetup() {
     const h = this.handle;
     if (!h) throw new Error("Sim not connected");
@@ -558,12 +574,49 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     this.mfState = "starting";
     const gen = this.mfGen;
     this.log.info("simconnect", "Setting up MobiFlight WASM channel (needed for H: events / calc code)");
-    this.track(h.mapClientDataNameToID("MobiFlight.Command", MF_CMD_AREA_ID), "map MobiFlight.Command");
-    this.track(h.addToClientDataDefinition(MF_DEF_ID, 0, MF_MSG_SIZE), "define MobiFlight command");
-    this.writeMfString(MF_CMD_AREA_ID, `MF.Clients.Add.${MF_CLIENT_NAME}`);
-    await new Promise((r) => setTimeout(r, 400));
-    if (gen !== this.mfGen || this.handle !== h) throw new Error("Sim connection changed during MobiFlight setup; retry");
-    this.track(h.mapClientDataNameToID(`${MF_CLIENT_NAME}.Command`, MF_CLIENT_CMD_AREA_ID), "map client command area");
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    let ok = false;
+    let lastErr = "no attempt";
+    outer: for (const size of this.mfSizes) {
+      for (const arr of [1, 0]) {
+        if (gen !== this.mfGen || this.handle !== h) throw new Error("Sim connection changed during MobiFlight setup; retry");
+        this.mfSize = size;
+        this.mfArray = arr;
+        try {
+          h.clearClientDataDefinition(MF_DEF_ID);
+        } catch {
+          /* first time */
+        }
+        this.track(h.mapClientDataNameToID("MobiFlight.Command", MF_CMD_AREA_ID), "map MobiFlight.Command");
+        this.track(h.addToClientDataDefinition(MF_DEF_ID, 0, size), "define MobiFlight command");
+        const t0 = Date.now();
+        this.writeMfString(MF_CMD_AREA_ID, `MF.Clients.Add.${MF_CLIENT_NAME}`);
+        await sleep(450);
+        let bad = this.mfExc.filter((e) => e.at >= t0);
+        if (bad.length) {
+          lastErr = `${bad[0].name} (size ${size}, arrayCount ${arr})`;
+          if (bad[0].name !== "OUT_OF_BOUNDS") break outer; // area missing: no size will help
+          continue;
+        }
+        this.track(h.mapClientDataNameToID(`${MF_CLIENT_NAME}.Command`, MF_CLIENT_CMD_AREA_ID), "map client command area");
+        const t1 = Date.now();
+        this.writeMfString(MF_CLIENT_CMD_AREA_ID, "MF.SimVars.Set.0 (>L:A32NXD200X_MF_PING)");
+        await sleep(350);
+        bad = this.mfExc.filter((e) => e.at >= t1);
+        if (bad.length) {
+          lastErr = `${bad[0].name} on client area (size ${size}, arrayCount ${arr})`;
+          if (bad[0].name !== "OUT_OF_BOUNDS") break outer;
+          continue;
+        }
+        ok = true;
+        this.log.info("simconnect", `MobiFlight WASM channel ready (message size ${size}, arrayCount ${arr})`);
+        break outer;
+      }
+    }
+    if (!ok) {
+      this.mfFail(lastErr);
+      throw new Error(`MobiFlight WASM module not available (${lastErr})`);
+    }
     this.mfState = "ready";
   }
 
@@ -571,15 +624,12 @@ export class SimConnectAdapter extends EventEmitter implements SimAdapter {
     if (!this.handle) throw new Error("Sim not connected");
     if (this.mfState === "unavailable") {
       if (Date.now() - this.mfUnavailableAt < 60000)
-        throw new Error("MobiFlight WASM module is not installed in the sim (needed for H: events / calculator code)");
+        throw new Error("MobiFlight WASM module is not available (needed for H: events / calculator code); see the bridge log");
       this.mfState = "none"; // try again after a minute
     }
     await this.mfSetup();
     this.writeMfString(MF_CLIENT_CMD_AREA_ID, `MF.SimVars.Set.${code}`);
     this.mfSent++;
-    this.log.info(
-      "simconnect",
-      `Sent calculator code via MobiFlight WASM: ${code} (no confirmation is possible; if nothing happens the MobiFlight WASM module is not installed)`,
-    );
+    this.log.info("simconnect", `Sent calculator code via MobiFlight WASM: ${code} (MobiFlight never acknowledges; check the aircraft)`);
   }
 }

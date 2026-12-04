@@ -12,7 +12,7 @@ import { MockAdapter } from "./sim/mock.js";
 import { SimConnectAdapter } from "./sim/simconnect.js";
 import type { SimAdapter } from "./sim/types.js";
 
-const VERSION = "0.1.4";
+const VERSION = "0.1.5";
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..", "..", "..");
 
